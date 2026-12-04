@@ -1,0 +1,4 @@
+S1 URL after no-JS submit: http://127.0.0.1:41263/en/index.html?name=Test+User&email=t%40example.com&topic=Internship+or+job&message=hello+there+amina
+R1 URL after switching from #plans by scrolling: http://127.0.0.1:41263/ru/index.html
+A1 camCap aria-live: polite | changed without user action: True
+A4 boot visible after Tab then Escape (within 2 s): True
