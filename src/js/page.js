@@ -9,7 +9,6 @@
   document.querySelectorAll('.js-email').forEach(function (el) {
     var a = document.createElement('a'); a.href = 'mailto:' + email; a.textContent = email; el.textContent = ''; el.appendChild(a);
   });
-  var lang = document.documentElement.getAttribute('lang'); if (lang) store('lang', lang);
   document.querySelectorAll('.langs a[data-lang]').forEach(function (a) { a.addEventListener('click', function () { store('lang', a.dataset.lang); }); });
   var pb = document.getElementById('printBtn');
   if (pb) pb.addEventListener('click', function () { window.print(); });

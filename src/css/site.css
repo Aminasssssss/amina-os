@@ -374,8 +374,6 @@ section{scroll-margin-top:70px;position:relative}
 .gp-year{position:absolute;z-index:2;color:#fff;font-family:var(--sans);font-weight:800;font-size:clamp(12px,2vw,26px)}
 .tabrow{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 30px;flex-wrap:wrap;margin:44px 0 28px}
 .tabrow .ftabs{margin:0}
-.ctabs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
-.ctl{width:100%;font-family:var(--mono);font-size:13px;color:var(--soft);margin-bottom:2px}
 .ctab{font-family:var(--sans);font-weight:700;font-size:14px;padding:10px 16px 9px;border-radius:12px 12px 0 0;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
 .ftab.ctab.done{background:#fff;color:#0F7A5C;box-shadow:inset 0 0 0 2px #9FDCCB;cursor:default}
 .ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:44px 0 28px}
@@ -806,9 +804,9 @@ footer a{color:#fff}
 /* 404 */
 .page-404{background:var(--blush);background-image:var(--grain)}
 .nf{max-width:900px;margin:0 auto;padding:60px max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.nf-code{grid-column:1/-1;font-family:var(--pixel);font-size:clamp(110px,20vw,220px);line-height:.8;color:var(--ink)}
+.nf-code{font-weight:400;margin:0;grid-column:1/-1;font-family:var(--pixel);font-size:clamp(110px,20vw,220px);line-height:.8;color:var(--ink)}
 .nf-code span{color:var(--hot-ink)}
-.nf-lang h1{font-family:var(--sans);font-weight:800;font-size:24px;letter-spacing:-.02em}
+.nf-lang h2{font-family:var(--sans);font-weight:800;font-size:24px;letter-spacing:-.02em}
 .nf-lang p{color:var(--soft)}
 
 @media (max-width:980px){
@@ -841,3 +839,17 @@ footer a{color:#fff}
 }
 footer.cv-foot{background:none;color:var(--soft)}
 .cv .cv-links{padding-left:0}
+
+/* review fixes */
+html:not(.js) .letter{display:none}
+.cam-top{gap:10px}
+.cam-pause{font-family:var(--vhs);font-size:18px;line-height:1;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:6px 10px;min-height:32px;cursor:pointer}
+.cam-pause[aria-pressed="true"]{background:var(--lime);color:#1d2a00}
+.pv-mail{margin-top:24px;font-weight:700}
+.pv-mail a{color:var(--hot-ink)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .desk.go .pol-in{animation:none}
+  .js .desk:not(.go) .pol-in{opacity:1}
+  .js .gw span,.js .gridposter:not(.in) .gw span{transition:none;transform:none;opacity:1}
+}

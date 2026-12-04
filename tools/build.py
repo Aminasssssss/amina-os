@@ -5,7 +5,7 @@
 Content lives in content/*.json, markup in src/templates, styles and scripts in src/css and src/js.
 The build renders one page per language (kk, ru, en) for index, cv and privacy, plus the root
 language chooser, the 404 page, robots.txt, sitemap.xml and .htaccess."""
-import argparse, datetime, hashlib, json, pathlib, shutil, sys
+import argparse, datetime, hashlib, json, math, pathlib, shutil, sys
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from PIL import Image
@@ -39,6 +39,47 @@ def check_keys(ref, other, lang, path=""):
     return problems
 
 
+def walk(obj, path=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from walk(v, f"{path}{k}.")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from walk(v, f"{path}{i}.")
+    else:
+        yield path[:-1], obj
+
+
+ALLOWED_TAGS = {"em", "br", "span", "small"}
+
+
+def check_markup(t, lang):
+    """Only keys ending in _html may contain markup, and only <em>, <br>, <span class>, <small>."""
+    import re
+    problems = []
+    for k, v in walk(t):
+        if not isinstance(v, str):
+            continue
+        tags = re.findall(r"<\s*/?\s*([a-zA-Z0-9]+)([^>]*)>", v)
+        is_html = any(part.endswith("_html") for part in k.split("."))
+        if tags and not is_html:
+            problems.append(f"{lang}: markup in non-_html key {k}")
+        for name, attrs in tags:
+            if name.lower() not in ALLOWED_TAGS:
+                problems.append(f"{lang}: tag <{name}> not allowed in {k}")
+            if attrs.strip() and not re.fullmatch(r'\s*class="[\w -]+"\s*', attrs):
+                problems.append(f"{lang}: attribute not allowed in {k}: {attrs.strip()}")
+    return list(dict.fromkeys(problems))
+
+
+def check_lengths(site, en):
+    """Lists in site.json are paired with lists in the language files by index."""
+    pairs = [("polaroids", en["hero"]["polaroids"]), ("tapes", en["lore"]["tapes"]), ("frames", en["roll"]["frames"]),
+             ("folders", en["projects"]["folders"]), ("subjects_now", en["education"]["now"]), ("stack", en["shop"]["descs"]),
+             ("needs", en["sims"]["needs"]), ("funnel", en["soul"]["funnel"]), ("ticket_colors", en["pitch"]["tickets"])]
+    return [f"length of site.{name} ({len(site[name])}) != content ({len(lst)})" for name, lst in pairs if len(site[name]) != len(lst)]
+
+
 def js_json(obj):
     """JSON for a <script type="application/json"> block: '<' is escaped so '</script>' cannot appear."""
     return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -52,10 +93,12 @@ def main():
 
     site = load("site.json")
     all_t = {l["code"]: load(f"{l['code']}.json") for l in site["langs"]}
-    problems = []
+    problems = [f"en: empty string at {k}" for k, v in walk(all_t["en"]) if isinstance(v, str) and not v.strip() and not k.endswith("href")]
     for code, t in all_t.items():
         if code != "en":
             problems += check_keys(all_t["en"], t, code)
+        problems += check_markup(t, code)
+    problems += check_lengths(site, all_t["en"])
     if problems:
         print("\n".join(problems))
         sys.exit("i18n check failed")
@@ -82,14 +125,16 @@ def main():
     env = Environment(loader=FileSystemLoader(SRC / "templates"), autoescape=select_autoescape(["html"]),
                       undefined=StrictUndefined, trim_blocks=False, lstrip_blocks=False)
     fmax = max(site["funnel"])
-    import math
     fw = [round(max(18, math.log10(n) / math.log10(fmax) * 100), 1) for n in site["funnel"]]
 
     for lang in site["langs"]:
         t = all_t[lang["code"]]
+        ui_keys = ["copied", "selected", "toast_sleep", "time_up", "play_demo", "pause", "playing", "open_diary", "close_diary", "cam_pause", "cam_play"]
+        contact_keys = ["err_required", "err_email", "err_short", "err_long", "subject_prefix"]
         js_data = {
-            "ui": t["ui"], "tapes": t["lore"]["tapes"], "contact": t["contact"],
-            "tracks": t["work"]["tracks"], "email_user": site["email_user"], "email_domain": site["email_domain"],
+            "ui": {k: t["ui"][k] for k in ui_keys}, "tapes": [{"alt": x["alt"], "cap": x["cap"]} for x in t["lore"]["tapes"]],
+            "contact": {k: t["contact"][k] for k in contact_keys},
+            "tracks": [{"k": x["k"], "h": x["h"], "p": x["p"], "tags": x["tags"]} for x in t["work"]["tracks"]], "email_user": site["email_user"], "email_domain": site["email_domain"],
         }
         out_dir = DIST / lang["code"]
         out_dir.mkdir()
@@ -107,7 +152,7 @@ def main():
 
     (DIST / "index.html").write_text(env.get_template("root.html").render(site=site, all_t=all_t, base_url=base_url, dims=dims, v=v), encoding="utf-8")
     (DIST / "404.html").write_text(env.get_template("notfound.html").render(site=site, all_t=all_t, v=v), encoding="utf-8")
-    shutil.copy(SRC / "htaccess.txt", DIST / ".htaccess")
+    (DIST / ".htaccess").write_text((SRC / "htaccess.txt").read_text().replace("{{ csp }}", site["csp"]))
 
     robots = "User-agent: *\nAllow: /\n"
     if base_url:

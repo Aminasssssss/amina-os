@@ -183,5 +183,22 @@ class T13_AltText(unittest.TestCase):
         self.assertGreater(len(meaningful), 40)
 
 
+class T21_ContentRules(unittest.TestCase):
+    """Review finding M3: markup only in _html keys with allowed tags, no empty English strings,
+    paired lists have equal length (same checks as tools/build.py)."""
+
+    def test_build_checks(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build", ROOT / "tools" / "build.py")
+        build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build)
+        site = json.loads((CONTENT / "site.json").read_text())
+        for lang in LANGS:
+            self.assertEqual(build.check_markup(load(lang), lang), [])
+        self.assertEqual(build.check_lengths(site, load("en")), [])
+        self.assertEqual(build.check_markup({"x": "<b>bold</b>"}, "t"), ["t: markup in non-_html key x", "t: tag <b> not allowed in x"])
+        self.assertEqual(build.check_markup({"a_html": '<img src=x onerror="1">'}, "t")[0], "t: tag <img> not allowed in a_html")
+
+
 if __name__ == "__main__":
     unittest.main()

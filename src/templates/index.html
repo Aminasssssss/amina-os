@@ -64,13 +64,13 @@
       </div>
       <div class="cam" data-pop style="--dl:.12s">
         <div class="cam-body">
-          <div class="cam-top"><b>{{ t.lore.cam_name }}</b><span>{{ t.lore.cam_mode }}</span></div>
+          <div class="cam-top"><b>{{ t.lore.cam_name }}</b><span>{{ t.lore.cam_mode }}</span><button type="button" class="cam-pause" id="camPause" aria-pressed="false">{{ t.ui.cam_pause }}</button></div>
           <div class="cam-screen flashable" id="camScreen">
             <div class="fill" id="camFill" style="background-image:url({{ root }}media/kid-tiara.jpg)"></div>{{ img('kid-tiara', t.lore.tapes[0].alt, extra=' id="camImg"') }}
             <div class="cam-ui" aria-hidden="true"><span class="rec">● REC</span><span class="tc" id="tc">00:00:00</span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><span class="mode">PLAY ▶ SP</span><span class="bat">▮▮▮▯</span></div>
           </div>
         </div>
-        <div class="cam-cap" id="camCap" aria-live="polite">{{ t.lore.tapes[0].cap }}</div>
+        <div class="cam-cap" id="camCap">{{ t.lore.tapes[0].cap }}</div>
         <div class="cam-thumbs" id="camThumbs">
           {%- for tp in site.tapes %}
           <button type="button" data-i="{{ loop.index0 }}" data-src="{{ root }}media/{{ tp.img }}.jpg" aria-pressed="{{ 'true' if loop.first else 'false' }}" style="--r:{{ tp.r }}deg" aria-label="{{ t.lore.tapes[loop.index0].label }}"><img src="{{ root }}media/{{ tp.img }}.jpg" alt="" loading="lazy" width="56" height="56"></button>
@@ -186,7 +186,7 @@
       <div class="label">{{ t.roll.label }}</div>
       <h2 class="h-sec" id="rollTitle">{{ t.roll.title_html|safe }}</h2>
     </div>
-    <div class="film" id="film" tabindex="0" role="group" aria-labelledby="rollTitle">
+    <div class="film" id="film" role="group" aria-labelledby="rollTitle">
       {%- for f in site.frames %}{% set tf = t.roll.frames[loop.index0] %}
       <figure class="frame{% if f.get("wide") %} wide{% endif %}"><span class="fn" aria-hidden="true">{{ '%02d'|format(loop.index) }}A ▸{% if loop.first %} KODAK 400{% endif %}</span><div class="ph flashable">{{ img(f.img, tf.alt) }}</div><figcaption>{{ tf.cap }}</figcaption></figure>
       {%- endfor %}
@@ -219,7 +219,7 @@
         <div class="status"><span id="st">{{ t.ui.ready }}</span><span>{{ t.work.role }}</span></div>
       </div>
       <div class="controls">
-        <button class="cbtn" type="button" id="playBtn" aria-label="{{ t.work.play }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#8a2c5e"/></svg></button>
+        <button class="cbtn" type="button" id="playBtn" aria-pressed="false" aria-label="{{ t.work.autoplay }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#8a2c5e"/></svg></button>
         <button class="cbtn sm" type="button" id="prevBtn" aria-label="{{ t.work.prev }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M20 5L9 12l11 7z" fill="#8a2c5e" stroke="#8a2c5e" stroke-width="2"/></svg></button>
         <button class="cbtn sm" type="button" id="nextBtn" aria-label="{{ t.work.next }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M4 5l11 7-11 7z" fill="#8a2c5e" stroke="#8a2c5e" stroke-width="2"/></svg></button>
         <div class="bar"><i id="prog"></i></div>
@@ -462,7 +462,7 @@
         <div class="board-hd"><span>{{ t.plans.board }}</span><span class="clock" id="boardClock" aria-hidden="true">12:00</span></div>
         <div class="board-scroll">
           <table class="board-t">
-            <thead><tr>{% for c in t.plans.cols %}<th scope="col">{{ c }}</th>{% endfor %}<th scope="col" class="vh">status</th></tr></thead>
+            <thead><tr>{% for c in t.plans.cols %}<th scope="col">{{ c }}</th>{% endfor %}<th scope="col" class="vh">{{ t.ui.status_col }}</th></tr></thead>
             <tbody>
               {%- for r in t.plans.rows %}
               <tr><td class="w">{{ r.when }}</td><td class="to"><span class="vh">{{ r.to }}</span><span class="flap" aria-hidden="true" data-flap="{{ r.to }}">{{ r.to }}</span></td><td class="why">{{ r.why }}</td><td class="st"><span class="st-{{ loop.index0 }}">{{ r.status }}</span></td></tr>

@@ -1,5 +1,5 @@
 """Browser tests with Playwright (Chromium) against dist/ served on localhost.
-Each test class name starts with its test ID from docs/traceability.md."""
+Each test class name starts with its test ID from docs/06_testing.md."""
 import json, re, unittest
 from urllib.parse import unquote
 
@@ -21,6 +21,17 @@ def tearDownModule():
     BROWSER.close()
     PW.stop()
     SRV.__exit__()
+
+
+def settle(p, rounds=30):
+    """Wait until smooth scrolling has stopped (polling; the CSP blocks wait_for_function)."""
+    last = None
+    for _ in range(rounds):
+        y = p.evaluate("scrollY")
+        if y == last:
+            return
+        last = y
+        p.wait_for_timeout(150)
 
 
 def page(width=1280, height=860, **kw):
@@ -79,6 +90,7 @@ class T08_LanguageSwitching(unittest.TestCase):
     def test_keeps_section_and_remembers(self):
         ctx, p = page()
         p.goto(SRV.url + "/en/index.html#projects")
+        settle(p)
         p.click(".langs a[data-lang='ru']")
         p.wait_for_url(re.compile(r".*/ru/index\.html#projects$"))
         self.assertEqual(p.evaluate("document.documentElement.lang"), "ru")
@@ -87,6 +99,17 @@ class T08_LanguageSwitching(unittest.TestCase):
         p.wait_for_url("**/ru/index.html")
         p.goto(SRV.url + "/index.html?choose")
         self.assertEqual(p.locator(".root-langs a").count(), 3)
+        ctx.close()
+
+
+    def test_section_kept_after_scrolling(self):
+        """Review finding R1: the section on screen is kept even when the URL has no hash."""
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html")
+        p.evaluate("document.getElementById('plans').scrollIntoView()")
+        settle(p)
+        p.click(".langs a[data-lang='kk']")
+        p.wait_for_url(re.compile(r".*/kk/index\.html#plans$"))
         ctx.close()
 
 
@@ -203,6 +226,26 @@ class T12_Accessibility(unittest.TestCase):
         self.assertEqual(report, {}, json.dumps(report, indent=1, ensure_ascii=False)[:3000])
 
 
+    def test_axe_animated(self):
+        """Review finding M1: also audit the animated page that visitors see (no test mode, no reduced motion)."""
+        report = {}
+        ctx, p = page(width=1280, height=860, bypass_csp=True)
+        for lang in LANGS:
+            p.goto(f"{SRV.url}/{lang}/index.html?anim=1", wait_until="networkidle")
+            p.keyboard.press("Escape")
+            for y in range(0, 40000, 700):
+                p.evaluate(f"window.scrollTo(0, {y})")
+                p.wait_for_timeout(60)
+            p.wait_for_timeout(800)
+            p.add_script_tag(content=AXE)
+            res = p.evaluate("""async () => { const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+                return r.violations.filter(v => ['serious','critical'].includes(v.impact)).map(v => ({id: v.id, n: v.nodes.length, t: v.nodes.slice(0,3).map(n => n.target.join(' '))})); }""")
+            if res:
+                report[lang] = res
+        ctx.close()
+        self.assertEqual(report, {}, json.dumps(report, ensure_ascii=False)[:2000])
+
+
 class T14_Keyboard(unittest.TestCase):
     """AC-05.5: the page works with a keyboard: skip link first, diary opens with Enter, focus is visible."""
 
@@ -219,6 +262,40 @@ class T14_Keyboard(unittest.TestCase):
         p.keyboard.press("Enter")
         after = p.get_attribute("#bkCover", "aria-expanded")
         self.assertNotEqual(before, after)
+        ctx.close()
+
+
+    def test_boot_closes_with_any_key(self):
+        """Review finding A4: Tab first, then Escape, still closes the intro overlay."""
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        p.wait_for_timeout(200)
+        p.keyboard.press("Tab")
+        p.wait_for_timeout(900)
+        self.assertFalse(p.is_visible("#boot"))
+        ctx.close()
+
+
+class T22_Camcorder(unittest.TestCase):
+    """Review finding A1 (WCAG 2.2.2): the camcorder caption is not a live region, rotation can be paused,
+    and choosing a tape stops the rotation."""
+
+    def test_pause(self):
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        p.keyboard.press("Escape")
+        self.assertIsNone(p.get_attribute("#camCap", "aria-live"))
+        p.evaluate("document.getElementById('camScreen').scrollIntoView({block:'center'})")
+        p.wait_for_timeout(300)
+        p.click("#camPause")
+        self.assertEqual(p.get_attribute("#camPause", "aria-pressed"), "true")
+        a = p.inner_text("#camCap"); p.wait_for_timeout(3600)
+        self.assertEqual(a, p.inner_text("#camCap"))
+        p.click("#camPause")
+        p.click("#camThumbs button[data-i='3']")
+        self.assertEqual(p.get_attribute("#camPause", "aria-pressed"), "true")
+        a = p.inner_text("#camCap"); p.wait_for_timeout(3600)
+        self.assertEqual(a, p.inner_text("#camCap"))
         ctx.close()
 
 
@@ -247,6 +324,7 @@ class T16_NoJavaScript(unittest.TestCase):
             self.assertIn(t["education"]["school_name"], p.inner_text("#education"))
             self.assertIn("[at]", p.inner_text("#em"))
             self.assertTrue(p.is_visible(".langs"))
+            self.assertFalse(p.is_visible("#letter"), "form must be hidden without JS (review finding S1)")
         ctx.close()
 
 

@@ -11,6 +11,7 @@
   {%- for s in t.privacy.sections %}
   <section><h2>{{ s.h }}</h2><p>{{ s.p }}</p></section>
   {%- endfor %}
+  <p class="pv-mail"><span class="js-email">{{ site.email_user }} [at] {{ site.email_domain }}</span></p>
 </main>
 <footer class="cv-foot"><span>{{ t.ui.footer_right }}</span><a href="cv.html">{{ t.ui.cv_link }}</a></footer>
 {% endblock %}

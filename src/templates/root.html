@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="{{ site.csp }}">
 <title>amina.os · Amina Zhumatayeva</title>
 <meta name="description" content="{{ all_t.en.meta.index_desc }}">
 {% if base_url %}{% for l in site.langs %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ base_url }}/{{ l.code }}/index.html">
@@ -14,6 +14,7 @@
 </head>
 <body class="page-root">
 <main id="main" class="root">
+  <h1 class="vh">amina.os · Amina Zhumatayeva</h1>
   <div class="root-logo" aria-hidden="true">amina<span>.os</span></div>
   <img class="root-ph" src="media/chair.jpg" alt="" width="{{ dims['chair'][0] }}" height="{{ dims['chair'][1] }}">
   <div class="root-hello">
