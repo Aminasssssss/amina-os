@@ -30,6 +30,7 @@ with Server() as srv, sync_playwright() as pw:
         p = ctx.new_page()
         p.goto(srv.url + path, wait_until="networkidle")
         if sel:
+            p.evaluate("document.documentElement.style.scrollBehavior='auto'")
             p.evaluate(f"document.querySelector('{sel}').scrollIntoView({{block:'start'}})")
             p.evaluate("window.scrollBy(0, -70)")
             if "errors" in name:

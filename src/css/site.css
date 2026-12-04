@@ -674,7 +674,8 @@ html:not(.js) .bk-left{display:none}
 .noscript{position:relative;z-index:60;margin:0;padding:12px 16px;background:var(--yellow);text-align:center;font-weight:700}
 .shadowstar{filter:drop-shadow(2px 4px 0 rgba(0,0,0,.35))}
 :lang(kk) .h-sec,:lang(ru) .h-sec,:lang(kk) .hero h1,:lang(ru) .hero h1{letter-spacing:-.035em}
-:lang(kk) .hero h1,:lang(ru) .hero h1{max-width:12ch}
+:lang(kk) .hero h1,:lang(ru) .hero h1{max-width:min(12ch,46vw);font-size:clamp(40px,5.6vw,92px)}
+@media (max-width:620px){:lang(kk) .hero h1,:lang(ru) .hero h1{max-width:none;font-size:clamp(36px,10.5vw,52px)}}
 
 /* education: school passes + planner */
 .edu{padding-top:110px}
