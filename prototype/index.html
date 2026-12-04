@@ -488,6 +488,72 @@ section{scroll-margin-top:70px;position:relative}
 footer{background:var(--ink);color:#fff}
 footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:14px}
 
+/* ============ SOUL CAMP: Hixwood pink & lime ============ */
+.soul{background:#FBE3EF;background-image:var(--grain);overflow:hidden}
+.soul .label{color:#9A2766}
+.soul .h-sec{color:#2A0F1E}
+.soul-top{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.soul-lead{font-size:19px;max-width:50ch;color:#4A2A3C;margin:22px 0 0}
+.soul-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.soul-chips span{font-family:var(--sans);font-weight:800;font-size:14px;padding:9px 15px;border-radius:999px;background:#fff;color:#2A0F1E;box-shadow:inset 0 0 0 2px #2A0F1E}
+.soul-chips span.fin{background:var(--lime);box-shadow:inset 0 0 0 2px #2A0F1E,3px 3px 0 #2A0F1E}
+.soul-chips span.pk{background:var(--hot);color:#fff;box-shadow:none}
+.strip-wrap{position:relative;justify-self:center;width:min(250px,100%)}
+.strip{position:relative;background:#fff;padding:14px 14px 18px;box-shadow:0 26px 50px rgba(150,20,90,.25);transform:rotate(3deg);background-image:linear-gradient(180deg,#CFE6FA 0 46px,#fff 46px)}
+.strip .sh{display:flex;justify-content:space-between;align-items:center;height:32px;font-family:var(--sans);font-weight:900;font-size:17px;letter-spacing:-.01em;color:var(--hot)}
+.strip .sh small{font-family:var(--mono);font-size:12px;color:#2A0F1E}
+.strip .fr{aspect-ratio:4/3;margin-top:10px;background:#eee}
+.strip .fr img{width:100%;height:100%;object-fit:cover}
+.strip .sf{margin-top:12px;font-family:var(--sans);font-weight:900;font-size:22px;line-height:.9;color:var(--hot);letter-spacing:-.02em}
+.strip .tape{top:-12px;left:50%;translate:-50% 0;rotate:-5deg}
+.dino{position:absolute;z-index:6;right:-58px;bottom:-18px;width:88px;image-rendering:pixelated;filter:drop-shadow(3px 4px 0 rgba(42,15,30,.25))}
+.hx{margin-top:80px;display:grid;grid-template-columns:1.45fr .55fr;gap:28px;align-items:start}
+.hx-win{background:#fff;border-radius:16px;box-shadow:0 0 0 2px #2A0F1E,8px 8px 0 #2A0F1E;overflow:hidden}
+.hx-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#2A0F1E;color:#fff;font-family:var(--mono);font-size:13px}
+.hx-bar i{width:11px;height:11px;border-radius:50%;background:var(--hot)}
+.hx-bar i:nth-child(2){background:var(--yellow)}.hx-bar i:nth-child(3){background:var(--lime)}
+.hx-bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx-vid{position:relative;aspect-ratio:16/9;background:#F2F1EC}
+.hx-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hx-play{position:absolute;right:12px;bottom:12px;z-index:2;min-width:44px;height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--lime);color:#1d2a00;font-family:var(--sans);font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 0 0 2px #2A0F1E}
+.hx-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;font-size:14.5px;color:#4A2A3C;border-top:2px solid #2A0F1E}
+.hx-cap b{font-family:var(--sans);font-weight:900;color:#2A0F1E;font-size:16px}
+.hx-side h3{font-family:var(--sans);font-weight:900;font-size:clamp(40px,4.4vw,60px);line-height:.9;letter-spacing:-.04em;color:var(--hot)}
+.hx-side .tl{font-size:17px;color:#2A0F1E;margin:10px 0 0;font-weight:700}
+.hx-steps{list-style:none;margin:18px 0 0;padding:0;counter-reset:h}
+.hx-steps li{counter-increment:h;display:grid;grid-template-columns:30px 1fr;gap:4px;padding:7px 0;border-bottom:1.5px dashed #E7A9C9;font-size:15px;line-height:1.35;color:#3c1d2f}
+.hx-steps li::before{content:counter(h);font-family:var(--sans);font-weight:900;color:var(--hot)}
+.hx-pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:40px}
+.hx-pipe div{background:#fff;border-radius:12px;padding:12px 10px;box-shadow:inset 0 0 0 2px #2A0F1E;font-family:var(--sans);font-weight:800;font-size:15px;color:#2A0F1E;text-align:center}
+.hx-pipe div small{display:block;font-family:var(--mono);font-weight:400;font-size:12.5px;color:#7a5468;margin-top:4px;line-height:1.3}
+.hx-pipe div.ai{background:var(--lime)}
+.hx-pipe div.ok{background:var(--hot);color:#fff;box-shadow:none}.hx-pipe div.ok small{color:#ffe3f0}
+.hx-key{font-family:var(--mono);font-size:13px;color:#7a5468;margin-top:10px}
+.hx-key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--lime);box-shadow:inset 0 0 0 1.5px #2A0F1E;vertical-align:-1px;margin-right:6px}
+.hx-res{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px;align-items:stretch}
+.funnel{background:#2A0F1E;color:#fff;border-radius:18px;padding:26px 24px}
+.funnel h4{font-family:var(--sans);font-weight:900;font-size:28px;letter-spacing:-.03em}
+.funnel .fsub{font-size:14.5px;color:#f3c9de;margin-top:6px}
+#funnel{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:10px 12px;align-items:center;margin-top:16px}
+.frow{display:contents}
+.frow .fb{height:30px;border-radius:999px;background:var(--hot);width:var(--w)}
+.frow.lv .fb{background:var(--lime)}
+.frow span{font-family:var(--mono);font-size:14px;white-space:nowrap;color:#ffe3f0}
+.frow span b{font-family:var(--sans);font-weight:900;font-size:17px;color:#fff;margin-right:4px}
+.insight{position:relative;background:var(--lime);border-radius:18px;padding:26px 24px;box-shadow:inset 0 0 0 2px #2A0F1E;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.insight .big{font-family:var(--sans);font-weight:900;font-size:clamp(54px,6.4vw,92px);line-height:.85;letter-spacing:-.05em;color:#2A0F1E}
+.insight p{margin:0;font-size:16.5px;color:#2A0F1E;max-width:44ch}
+.insight .slog{font-family:var(--marker);font-size:clamp(22px,2.4vw,30px);color:var(--hot);line-height:1.1}
+.soul-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;margin-top:80px}
+.spic{position:relative;margin:0;background:#fff;padding:10px 10px 40px;box-shadow:0 14px 30px rgba(150,20,90,.18)}
+.spic:nth-child(odd){transform:rotate(-1.6deg)}.spic:nth-child(even){transform:rotate(1.4deg)}
+.spic .ph{aspect-ratio:3/4;background:#eee}
+.spic img{width:100%;height:100%;object-fit:cover}
+.spic figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--hand);font-size:23px;color:#333;line-height:1}
+.soul-note{font-family:var(--mono);font-size:13px;color:#7a5468;margin-top:28px}
+@media (max-width:980px){.soul-top,.hx,.hx-res{grid-template-columns:1fr}.hx-pipe{grid-template-columns:repeat(4,minmax(0,1fr))}.strip-wrap{width:min(250px,70%)}.hx-pipe div.ok{grid-column:span 2}}
+@media (max-width:620px){.soul-pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.spic{padding:7px 7px 32px}.spic:first-child{grid-column:span 2}.spic:first-child .ph{aspect-ratio:4/3}.spic figcaption{font-size:19px}.hx-pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.dino{right:-34px;width:68px}.hx-win{box-shadow:0 0 0 2px #2A0F1E,5px 5px 0 #2A0F1E}}
+
 @media (max-width:980px){
   .posters{grid-template-columns:1fr;gap:18px;padding-inline:16px}
   .poster{min-height:320px;transform:none!important}
@@ -550,7 +616,7 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
 </div>
 
 <nav class="nav" aria-label="Sections">
-  <a href="#top">amina z.</a><a href="#lore">lore</a><a href="#roll">camera roll</a><a href="#work">work</a><a href="#pitch">on stage</a><a href="#projects">projects</a><a href="#shop">stack</a><a href="#mail">mail</a>
+  <a href="#top">amina z.</a><a href="#lore">lore</a><a href="#roll">camera roll</a><a href="#work">work</a><a href="#pitch">on stage</a><a href="#soulcamp">soul camp</a><a href="#projects">projects</a><a href="#shop">stack</a><a href="#mail">mail</a>
 </nav>
 
 <!-- HERO: draggable polaroid desk -->
@@ -574,7 +640,7 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
   </div>
 </header>
 
-<div class="mq" aria-hidden="true"><div class="row"><span>full-stack</span><span>✦</span><span>machine learning</span><span>hackathons</span><span>✦</span><span>pitch decks</span><span>olympiad math</span><span>✦</span><span>Enactus KBTU</span><span>Almaty → Seoul</span><span>✦</span><span>always shipping</span><span>full-stack</span><span>✦</span><span>machine learning</span><span>hackathons</span><span>✦</span><span>pitch decks</span><span>olympiad math</span><span>✦</span><span>Enactus KBTU</span><span>Almaty → Seoul</span><span>✦</span><span>always shipping</span></div></div>
+<div class="mq" aria-hidden="true"><div class="row"><span>full-stack</span><span>✦</span><span>machine learning</span><span>hackathons</span><span>✦</span><span>Higgsfield SOUL CAMP finalist</span><span>pitch decks</span><span>olympiad math</span><span>✦</span><span>Enactus KBTU</span><span>Almaty → Seoul</span><span>✦</span><span>always shipping</span><span>full-stack</span><span>✦</span><span>machine learning</span><span>hackathons</span><span>✦</span><span>Higgsfield SOUL CAMP finalist</span><span>pitch decks</span><span>olympiad math</span><span>✦</span><span>Enactus KBTU</span><span>Almaty → Seoul</span><span>✦</span><span>always shipping</span></div></div>
 
 <!-- LORE -->
 <section class="sec lore" id="lore">
@@ -772,6 +838,7 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
         <h3>SETLIST ✦ tour 2025–26</h3>
         <div class="sub">stages, pitches &amp; data battles</div>
         <ol>
+          <li><div><b>Higgsfield SOUL CAMP · IT GIRLS 2026</b><span>finalist, tech track · Hixwood</span></div></li>
           <li><div><b>AI &amp; Digital Bridge · AI Awards 2026</b><span>Truckdriver+: the driver speaks, AI files it</span></div></li>
           <li><div><b>Astana Hub Battle</b><span>Truckdriver+ · Growth Engine</span></div></li>
           <li><div><b>Pizza Pitch</b><span>a 3-minute startup pitch to investors</span></div></li>
@@ -801,10 +868,92 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
   <div class="bandtext">forever young<span>forever building</span></div>
 </section>
 
+<!-- SOUL CAMP -->
+<section class="sec soul" id="soulcamp">
+  <div class="wrap">
+    <div class="soul-top">
+      <div>
+        <div class="label">05 · soul camp</div>
+        <h2 class="h-sec">100 girls. <em>one final.</em> Hixwood.</h2>
+        <p class="soul-lead">Higgsfield SOUL CAMP · IT GIRLS 2026 in Almaty: a hackathon for girls by Higgsfield. I made it to the final in the tech track, out of 100 participants, and defended our project on stage. We built it on the Higgsfield Supercomputer.</p>
+        <div class="soul-chips"><span class="fin">finalist · tech track</span><span>Team 12 · Elvira, Amina, Aitalina</span><span class="pk">built on Higgsfield Supercomputer</span></div>
+      </div>
+      <div class="strip-wrap" data-pop style="--dl:.1s">
+        <div class="strip">
+          <span class="tape pk"></span>
+          <div class="sh">SOUL CAMP<small>by Higgsfield</small></div>
+          <div class="fr flashable"><img src="media/soul-booth.jpg" alt="SOUL CAMP photo booth screen with a GENERATE button"></div>
+          <div class="fr flashable"><img src="media/soul-stage.jpg" alt="SOUL CAMP opening on stage under blue lights"></div>
+          <div class="fr flashable"><img src="media/soul-bag.jpg" alt="A furry AI-designed handbag sculpture at the SOUL CAMP venue"></div>
+          <div class="sf">IT GIRLS<br>2026</div>
+        </div>
+        <img class="dino" src="media/hixwood-dino.png" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+    <div class="hx">
+      <div class="hx-win" data-pop>
+        <div class="hx-bar" aria-hidden="true"><i></i><i></i><i></i><span>hixwood · studio</span></div>
+        <div class="hx-vid">
+          <video id="hxVid" src="media/hixwood-demo.mp4" poster="media/hixwood-poster.jpg" muted loop playsinline preload="metadata" aria-label="28-second demo of the Hixwood app: projects, shot list with consistency check, client review on a phone and approval record"></video>
+          <button class="hx-play" type="button" id="hxPlay" aria-pressed="false">play demo</button>
+        </div>
+        <div class="hx-cap"><b>live demo · 28 s</b><span>the real MVP, recorded for the final pitch</span></div>
+      </div>
+      <div class="hx-side" data-pop style="--dl:.1s">
+        <h3>Hixwood</h3>
+        <p class="tl">From references to an approved cut. One style, every shot.</p>
+        <ol class="hx-steps">
+          <li>Drop cafe references</li>
+          <li>Style DNA card appears</li>
+          <li>Shot list from one line</li>
+          <li>Style guard: day in shot 2, night in shot 5</li>
+          <li>Generate after a price confirmation</li>
+          <li>Client asks for a change on the phone</li>
+          <li>Notes become a per-shot list, conflict flagged</li>
+          <li>Approval record: who, when, which version</li>
+          <li>Client taste memory saved</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="hx-pipe" aria-label="Hixwood pipeline">
+      <div class="ai">Taste<small>references → Style DNA</small></div>
+      <div class="ai">Shots<small>3-10 shots from one line</small></div>
+      <div>Generate<small>on Higgsfield models</small></div>
+      <div class="ai">Style check<small>drift caught before credits</small></div>
+      <div class="ai">Client<small>notes → per-shot list</small></div>
+      <div>Edit<small>hand-off to Higgsfield Editor</small></div>
+      <div class="ok">Approved<small>logged: who, when, version</small></div>
+    </div>
+    <div class="hx-key"><i></i>AI only where judgment is needed. Rounds, links and approvals are plain logic.</div>
+
+    <div class="hx-res">
+      <div class="funnel" data-pop>
+        <h4>we asked &amp; counted</h4>
+        <div class="fsub">Reddit, 12 months, every post read and tagged by hand · plus 8 interviews with people who make AI video</div>
+        <div id="funnel"></div>
+      </div>
+      <div class="insight" data-pop style="--dl:.1s">
+        <div class="big">taste<br>first</div>
+        <p>People start from taste: references and a feeling. Competitors start from a script. The biggest pain in paid work was client review: style drift, lost edits and rounds that never end.</p>
+        <div class="slog">Higgsfield generates. Hixwood approves.</div>
+      </div>
+    </div>
+
+    <div class="soul-pics">
+      <figure class="spic" data-pop><div class="ph flashable"><img src="media/soul-strips.jpg" alt="Photo booth strips that say IT GIRLS 2026 and SOUL CAMP" loading="lazy"></div><figcaption>it girls, 2026 ♡</figcaption></figure>
+      <figure class="spic" data-pop style="--dl:.06s"><div class="ph flashable"><img src="media/soul-room.jpg" alt="The SOUL CAMP hall during a talk, tables of participants" loading="lazy"></div><figcaption>build day</figcaption></figure>
+      <figure class="spic" data-pop style="--dl:.12s"><div class="ph flashable"><img src="media/soul-generate.jpg" alt="Lime pillows printed with GENERATE" loading="lazy"></div><figcaption>naps? generate.</figcaption></figure>
+    </div>
+    <p class="soul-note">Pitch figures come from our team's research for the final. Photos: my own, from the camp.</p>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section class="sec mag" id="projects">
   <div class="wrap">
-    <div class="masthead"><div class="mt">the <em>projects</em> issue</div><div class="issue">05 · amina.os magazine<br>12 repos · ML, MLOps, full-stack<br>github.com/Aminasssssss</div></div>
+    <div class="masthead"><div class="mt">the <em>projects</em> issue</div><div class="issue">06 · amina.os magazine<br>12 repos · ML, MLOps, full-stack<br>github.com/Aminasssssss</div></div>
     <div class="gridposter" id="gp">
       <div class="gp-inner">
         <img src="media/autumn.jpg" alt="">
@@ -843,7 +992,7 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
 
 <section class="sec shopsec" id="shop">
   <div class="wrap">
-    <div class="label">06 · checkout</div>
+    <div class="label">07 · checkout</div>
     <h2 class="h-sec">my stack, <em>itemized</em></h2>
     <div style="height:56px"></div>
     <div class="shop">
@@ -910,7 +1059,7 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
       </div>
     </div>
     <div class="simstext">
-      <div class="label">07 · choose an action</div>
+      <div class="label">08 · choose an action</div>
       <div class="big2">what should <em>Amina</em> do next?</div>
       <p>Pick an action. Most of them end with a new project, and one of them never happens.</p>
       <div class="needs" aria-label="Amina's needs">
@@ -935,7 +1084,7 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
       <div class="mb-env"><div class="stamp"><img src="media/sunny.jpg" alt=""></div>aminazhumataeva6@gmail.com</div>
     </div>
     <div>
-      <div class="label">08 · mailbox service</div>
+      <div class="label">09 · mailbox service</div>
       <h2>let’s build <em>something</em> together</h2>
       <div class="clinks">
         <div class="clink"><div><div class="k">email</div><div class="v" id="em">aminazhumataeva6@gmail.com</div></div><button class="copy" type="button" id="copyEm">copy</button></div>
@@ -1067,6 +1216,17 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
   btns.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});
   $('playBtn').addEventListener('click',function(){show(cur+1)});$('nextBtn').addEventListener('click',function(){show(cur+1)});$('prevBtn').addEventListener('click',function(){show(cur-1)});
   show(0);
+
+  /* ---------- soul camp: research funnel + demo video ---------- */
+  var fsteps=[[5754,'posts found'],[1390,'AI + pain signal'],[832,'read by hand'],[196,'real pains'],[154,'paid client work'],[73,'client review']];
+  var fmax=Math.log10(fsteps[0][0]);
+  $('funnel').innerHTML=fsteps.map(function(f,i){var w=Math.max(18,Math.log10(f[0])/fmax*100);return '<div class="frow'+(i===fsteps.length-1?' lv':'')+'"><div class="fb" style="--w:'+w.toFixed(1)+'%"></div><span><b>'+f[0].toLocaleString('en-US')+'</b>'+f[1]+'</span></div>'}).join('');
+  var hv=$('hxVid'),hp=$('hxPlay'),hvOn=!reduce&&!bot;
+  function hxSet(play){if(play){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()}
+  hv.addEventListener('play',function(){hp.textContent='pause';hp.setAttribute('aria-pressed','true')});
+  hv.addEventListener('pause',function(){hp.textContent='play demo';hp.setAttribute('aria-pressed','false')});
+  hp.addEventListener('click',function(){hvOn=hv.paused;hxSet(hv.paused)});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting){if(hvOn)hxSet(true)}else if(!hv.paused)hv.pause()},{threshold:.35}).observe(hv)}
 
   /* ---------- folders ---------- */
   var tabs=document.querySelectorAll('.ftab'),fs=document.querySelectorAll('.folder');
