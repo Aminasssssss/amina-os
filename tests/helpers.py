@@ -1,5 +1,5 @@
 """Shared helpers: paths, a local HTTP server for dist/, and page lists."""
-import functools, http.server, json, pathlib, socketserver, threading
+import functools, http.server, json, os, pathlib, socketserver, threading
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -20,9 +20,15 @@ class _Quiet(http.server.SimpleHTTPRequestHandler):
 
 class Server:
     """Serves dist/ on a free localhost port. Unknown paths get dist/404.html with status 404,
-    like the ErrorDocument rule in .htaccess."""
+    like the ErrorDocument rule in .htaccess.
+    If the environment variable AMINA_BASE_URL is set (for example https://name.free.nf),
+    no local server is started and the browser tests run against the deployed site."""
 
     def __enter__(self):
+        remote = os.environ.get("AMINA_BASE_URL", "").rstrip("/")
+        if remote:
+            self.httpd, self.url = None, remote
+            return self
         handler = functools.partial(_Handler, directory=str(DIST))
         self.httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
         self.httpd.daemon_threads = True
@@ -32,6 +38,8 @@ class Server:
         return self
 
     def __exit__(self, *a):
+        if self.httpd is None:
+            return
         self.httpd.shutdown()
         self.httpd.server_close()
 

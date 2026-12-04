@@ -1,0 +1,34 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant H as InfinityFree (Apache)
+  participant JS as site.js
+  participant LS as localStorage
+  V->>B: open http://<subdomain>/
+  B->>H: GET /
+  H-->>B: 301 to https (.htaccess)
+  B->>H: GET https://<subdomain>/
+  H-->>B: index.html + root.js
+  B->>LS: read "lang"
+  alt saved language exists
+    B->>H: GET /ru/index.html
+  else first visit
+    V->>B: click "Русский"
+    B->>LS: save "ru"
+    B->>H: GET /ru/index.html
+  end
+  H-->>B: HTML (lang=ru, CSP, i18n JSON) + CSS + fonts
+  B->>JS: run (defer)
+  V->>B: open the projects section, then click ҚАЗ
+  JS->>LS: save "kk"
+  JS->>B: add the current section hash to the link
+  B->>H: GET /kk/index.html (with the hash)
+  H-->>B: Kazakh page, scrolled to the same section
+  V->>B: fill the contact form, submit
+  JS->>JS: validate (messages from i18n JSON)
+  alt invalid
+    JS-->>V: errors next to fields, focus first error
+  else valid
+    JS-->>B: mailto: link with subject and body
+    B-->>V: mail app opens, confirmation shown
+  end

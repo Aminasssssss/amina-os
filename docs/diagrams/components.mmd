@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph SRC["Source (Git repository)"]
+    C1["content/site.json<br/>images, links, layout data"]
+    C2["content/kk.json · ru.json · en.json<br/>all visible text"]
+    T["src/templates/*.html<br/>Jinja2: base, index, cv, privacy, root, 404"]
+    CSS["src/css/site.css<br/>src/css/fonts.css"]
+    JSS["src/js/site.js · page.js · root.js"]
+    F["src/fonts/*.woff2 (OFL)"]
+    M["src/media/*.jpg, mp4"]
+    HT["src/htaccess.txt"]
+  end
+  B["tools/build.py<br/>key check, render, copy, sitemap"]
+  C1 --> B
+  C2 --> B
+  T --> B
+  CSS --> B
+  JSS --> B
+  F --> B
+  M --> B
+  HT --> B
+  B --> D["dist/<br/>/kk /ru /en pages, assets, media,<br/>index.html, 404.html, .htaccess, robots.txt, sitemap.xml"]
+  D -->|File Manager / FTP upload| H["InfinityFree htdocs<br/>HTTPS subdomain"]
+  subgraph RT["Browser runtime (site.js)"]
+    J1["i18n JSON reader"]
+    J2["language links + localStorage"]
+    J3["3D: desk, diary, tiles, folders, holo"]
+    J4["contact form validation + mailto"]
+    J5["player, camcorder, film, timer, board"]
+  end
+  H --> RT
+  TS["tests/ (unittest + Playwright + axe-core)"] --> D
