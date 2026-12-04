@@ -1,0 +1,310 @@
+"""Browser tests with Playwright (Chromium) against dist/ served on localhost.
+Each test class name starts with its test ID from docs/traceability.md."""
+import json, re, unittest
+from urllib.parse import unquote
+
+from playwright.sync_api import sync_playwright
+
+from helpers import ALL_PAGES, LANGS, PAGES, ROOT, Server, load
+
+AXE = (ROOT / "node_modules" / "axe-core" / "axe.min.js").read_text()
+
+
+def setUpModule():
+    global SRV, PW, BROWSER
+    SRV = Server().__enter__()
+    PW = sync_playwright().start()
+    BROWSER = PW.chromium.launch()
+
+
+def tearDownModule():
+    BROWSER.close()
+    PW.stop()
+    SRV.__exit__()
+
+
+def page(width=1280, height=860, **kw):
+    ctx = BROWSER.new_context(viewport={"width": width, "height": height}, **kw)
+    return ctx, ctx.new_page()
+
+
+class T07_Navigation(unittest.TestCase):
+    """AC-01.2: every section link in the menu leads to an existing section and scrolls to it."""
+
+    def test_nav_links(self):
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html")
+        hrefs = p.eval_on_selector_all(".nav a", "els => els.map(e => e.getAttribute('href'))")
+        self.assertGreaterEqual(len(hrefs), 10)
+        for h in hrefs:
+            if h.startswith("#"):
+                self.assertEqual(p.locator(h).count(), 1, h)
+        p.click(".nav a[href='#projects']")
+        top = 9999
+        for _ in range(40):  # smooth scroll; poll instead of wait_for_function, which the CSP (no eval) blocks
+            p.wait_for_timeout(200)
+            top = p.evaluate("document.getElementById('projects').getBoundingClientRect().top")
+            if abs(top) < 120:
+                break
+        self.assertLess(abs(top), 120)
+        self.assertTrue(p.url.endswith("#projects"))
+        ctx.close()
+
+    def test_cv_and_back(self):
+        ctx, p = page()
+        p.goto(SRV.url + "/kk/index.html")
+        p.click(".nav a.nav-cv")
+        p.wait_for_url("**/kk/cv.html")
+        p.click(".cv-back")
+        p.wait_for_url("**/kk/index.html")
+        ctx.close()
+
+
+class T08_LanguageSwitching(unittest.TestCase):
+    """AC-05.3: the visitor can switch language on every page, stays on the same page and section,
+    and the choice is remembered by the root page."""
+
+    def test_switch_on_every_page(self):
+        ctx, p = page()
+        for lang in LANGS:
+            for pg in PAGES:
+                p.goto(f"{SRV.url}/{lang}/{pg}")
+                links = p.eval_on_selector_all(".langs a", "els => els.map(e => [e.dataset.lang, e.getAttribute('href'), e.getAttribute('aria-current')])")
+                self.assertEqual([l[0] for l in links], LANGS, f"{lang}/{pg}")
+                self.assertEqual([l[0] for l in links if l[2]], [lang])
+                for code, href, _ in links:
+                    self.assertEqual(href, f"../{code}/{pg}")
+        ctx.close()
+
+    def test_keeps_section_and_remembers(self):
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html#projects")
+        p.click(".langs a[data-lang='ru']")
+        p.wait_for_url(re.compile(r".*/ru/index\.html#projects$"))
+        self.assertEqual(p.evaluate("document.documentElement.lang"), "ru")
+        self.assertEqual(p.evaluate("localStorage.getItem('lang')"), "ru")
+        p.goto(SRV.url + "/index.html")
+        p.wait_for_url("**/ru/index.html")
+        p.goto(SRV.url + "/index.html?choose")
+        self.assertEqual(p.locator(".root-langs a").count(), 3)
+        ctx.close()
+
+
+class T09_Responsive(unittest.TestCase):
+    """AC-04.1: no horizontal page scroll on phone, tablet and desktop widths for all pages."""
+
+    def test_no_horizontal_scroll(self):
+        for w in (360, 768, 1280):
+            ctx, p = page(width=w, height=800)
+            for rel in ALL_PAGES:
+                p.goto(f"{SRV.url}/{rel}")
+                sw = p.evaluate("document.documentElement.scrollWidth")
+                self.assertLessEqual(sw, w, f"{rel} at {w}px: scrollWidth {sw}")
+            ctx.close()
+
+    def test_language_menu_visible_on_phone(self):
+        ctx, p = page(width=360, height=740)
+        for lang in LANGS:
+            p.goto(f"{SRV.url}/{lang}/index.html")
+            box = p.locator(".langs").bounding_box()
+            self.assertTrue(box and box["x"] >= 0 and box["x"] + box["width"] <= 360, lang)
+        ctx.close()
+
+
+class T10_NoFailedRequests(unittest.TestCase):
+    """AC-06.4: loading and scrolling each page gives no 4xx/5xx responses and no script errors."""
+
+    def test_clean_load(self):
+        for rel in ALL_PAGES:
+            ctx, p = page()
+            bad, errors = [], []
+            p.on("response", lambda r: bad.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+            p.on("pageerror", lambda e: errors.append(str(e)))
+            p.goto(f"{SRV.url}/{rel}", wait_until="networkidle")
+            p.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            p.wait_for_timeout(400)
+            self.assertEqual(bad, [], rel)
+            self.assertEqual(errors, [], rel)
+            ctx.close()
+
+
+class T11_ContactForm(unittest.TestCase):
+    """AC-03.1..3: the contact form validates input in the page language and prepares an email."""
+
+    def test_validation_messages_in_each_language(self):
+        ctx, p = page()
+        for lang in LANGS:
+            c = load(lang)["contact"]
+            p.goto(f"{SRV.url}/{lang}/index.html#mail")
+            p.click("#letter button[type=submit]")
+            self.assertEqual(p.inner_text("#e-name"), c["err_required"])
+            self.assertEqual(p.inner_text("#e-email"), c["err_required"])
+            self.assertEqual(p.inner_text("#e-msg"), c["err_required"])
+            self.assertTrue(p.is_visible("#errSum"))
+            self.assertEqual(p.evaluate("document.activeElement.id"), "f-name")
+            self.assertEqual(p.get_attribute("#f-name", "aria-invalid"), "true")
+            p.fill("#f-name", "Test")
+            p.fill("#f-email", "not-an-email")
+            p.fill("#f-msg", "short")
+            p.click("#letter button[type=submit]")
+            self.assertEqual(p.inner_text("#e-email"), c["err_email"])
+            self.assertEqual(p.inner_text("#e-msg"), c["err_short"])
+            self.assertFalse(p.is_visible("#e-name"))
+        ctx.close()
+
+    def test_valid_submit_builds_mailto(self):
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html#mail")
+        p.fill("#f-name", "Aru")
+        p.fill("#f-email", "aru@example.com")
+        p.select_option("#f-topic", index=1)
+        p.fill("#f-msg", "Hello Amina, we would like to talk about an internship.")
+        p.click("#letter button[type=submit]")
+        self.assertTrue(p.is_visible("#okBox"))
+        href = unquote(p.get_attribute("#okMail", "href"))
+        self.assertTrue(href.startswith("mailto:aminazhumataeva6@gmail.com?subject=From amina.os: Freelance project"), href)
+        self.assertIn("aru@example.com", href)
+        ctx.close()
+
+    def test_validate_function_cases(self):
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html")
+        cases = [
+            ({"name": "", "email": "", "message": ""}, ["name", "email", "message"]),
+            ({"name": "A", "email": "a@b.co", "message": "1234567890"}, []),
+            ({"name": "A", "email": "a@b", "message": "1234567890"}, ["email"]),
+            ({"name": "A", "email": "a b@c.com", "message": "1234567890"}, ["email"]),
+            ({"name": "A", "email": "a@b.co", "message": "x" * 1001}, ["message"]),
+            ({"name": "<script>", "email": "a@b.co", "message": "<img src=x onerror=alert(1)>"}, []),
+        ]
+        for values, expected in cases:
+            got = p.evaluate("v => Object.keys(window.__aminaValidate(v)).sort()", values)
+            self.assertEqual(got, sorted(expected), values)
+        ctx.close()
+
+
+class T12_Accessibility(unittest.TestCase):
+    """AC-05.4: axe-core finds no serious or critical WCAG 2.1 A/AA problems on any page."""
+
+    def test_axe(self):
+        report = {}
+        for w in (1280, 390):
+            ctx, p = page(width=w, height=860, reduced_motion="reduce", bypass_csp=True)
+            for rel in ALL_PAGES:
+                p.goto(f"{SRV.url}/{rel}", wait_until="networkidle")
+                p.add_script_tag(content=AXE)
+                res = p.evaluate("""async () => { const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+                    return r.violations.filter(v => ['serious','critical'].includes(v.impact)).map(v => ({id: v.id, n: v.nodes.length, t: v.nodes.slice(0,3).map(n => n.target.join(' '))})); }""")
+                if res:
+                    report[f"{rel}@{w}"] = res
+            ctx.close()
+        (ROOT / "docs" / "evidence").mkdir(parents=True, exist_ok=True)
+        (ROOT / "docs" / "evidence" / "axe_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+        self.assertEqual(report, {}, json.dumps(report, indent=1, ensure_ascii=False)[:3000])
+
+
+class T14_Keyboard(unittest.TestCase):
+    """AC-05.5: the page works with a keyboard: skip link first, diary opens with Enter, focus is visible."""
+
+    def test_keyboard(self):
+        ctx, p = page(reduced_motion="no-preference")
+        p.goto(SRV.url + "/ru/index.html?anim=1")
+        p.keyboard.press("Escape")
+        p.keyboard.press("Tab")
+        self.assertEqual(p.evaluate("document.activeElement.className"), "skip")
+        outline = p.evaluate("getComputedStyle(document.activeElement).outlineStyle")
+        self.assertNotEqual(outline, "none")
+        p.focus("#bkCover")
+        before = p.get_attribute("#bkCover", "aria-expanded")
+        p.keyboard.press("Enter")
+        after = p.get_attribute("#bkCover", "aria-expanded")
+        self.assertNotEqual(before, after)
+        ctx.close()
+
+
+class T15_ReducedMotion(unittest.TestCase):
+    """NFR-01: with reduced motion the diary is open, folders stand, video does not autoplay."""
+
+    def test_reduced(self):
+        ctx, p = page(reduced_motion="reduce")
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        self.assertEqual(p.get_attribute("#bkCover", "aria-expanded"), "true")
+        self.assertTrue(p.evaluate("[...document.querySelectorAll('.folder')].every(f => f.classList.contains('up'))"))
+        self.assertTrue(p.evaluate("document.getElementById('hxVid').paused"))
+        ctx.close()
+
+
+class T16_NoJavaScript(unittest.TestCase):
+    """NFR-05: without JavaScript all essential text is still readable."""
+
+    def test_no_js(self):
+        ctx, p = page(java_script_enabled=False)
+        for lang in LANGS:
+            t = load(lang)
+            p.goto(f"{SRV.url}/{lang}/index.html")
+            self.assertTrue(p.is_visible("#diaryPage"))
+            self.assertTrue(p.is_visible("#education"))
+            self.assertIn(t["education"]["school_name"], p.inner_text("#education"))
+            self.assertIn("[at]", p.inner_text("#em"))
+            self.assertTrue(p.is_visible(".langs"))
+        ctx.close()
+
+
+class T17_NotFound(unittest.TestCase):
+    """AC-06.5: unknown addresses show a trilingual 404 page with links home."""
+
+    def test_404(self):
+        ctx, p = page()
+        r = p.goto(SRV.url + "/no-such-page")
+        self.assertEqual(r.status, 404)
+        self.assertEqual(p.locator(".nf-lang").count(), 3)
+        p.click(".nf-lang[lang='kk'] a")
+        p.wait_for_url("**/kk/index.html")
+        ctx.close()
+
+
+class T18_PrintCV(unittest.TestCase):
+    """AC-02.2: the CV prints cleanly: toolbar hidden, all sections present."""
+
+    def test_print(self):
+        ctx, p = page()
+        p.goto(SRV.url + "/en/cv.html")
+        p.emulate_media(media="print")
+        self.assertFalse(p.is_visible(".cv-bar"))
+        self.assertGreaterEqual(p.locator(".cv h2").count(), 7)
+        pdf = p.pdf(format="A4")
+        self.assertGreater(len(pdf), 10000)
+        ctx.close()
+
+
+class T19_EmailNotPlainInHtml(unittest.TestCase):
+    """NFR-03: the email address is assembled by script; the HTML source only has the [at] form."""
+
+    def test_email(self):
+        raw = (ROOT / "dist" / "en" / "index.html").read_text()
+        self.assertNotIn("aminazhumataeva6@gmail.com", raw)
+        ctx, p = page()
+        p.goto(SRV.url + "/en/index.html")
+        self.assertEqual(p.inner_text("#em"), "aminazhumataeva6@gmail.com")
+        ctx.close()
+
+
+
+class T20_FirstLoadWeight(unittest.TestCase):
+    """NFR-05: the first screen does not download all photos; lower images load lazily."""
+
+    def test_weight(self):
+        for w in (1280, 390):
+            ctx, p = page(width=w, height=860)
+            sizes = []
+            p.on("response", lambda r: sizes.append(len(r.body())) if r.status == 200 and "mp4" not in r.url else None)
+            p.goto(SRV.url + "/en/index.html", wait_until="networkidle")
+            total = sum(sizes)
+            self.assertLess(total, 3_000_000, f"{w}px first load {total} bytes")
+            lazy = p.evaluate("[...document.images].filter(i => i.loading === 'lazy').length")
+            self.assertGreater(lazy, 40)
+            ctx.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

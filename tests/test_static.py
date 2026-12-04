@@ -1,0 +1,187 @@
+"""Static checks on content files and the built site (no browser needed).
+Run: python3 tools/build.py && python3 -m unittest discover -s tests -v"""
+import html.parser, json, pathlib, re, unittest, urllib.parse
+
+from helpers import ALL_PAGES, CONTENT, DIST, LANGS, PAGES, ROOT, load, walk_strings
+
+# Strings allowed to be identical to English in ru/kk: names, brands, tech terms, codes.
+SAME_OK = re.compile(r"^(amina\.os|AMINA-CAM|github|linkedin|full-stack|MLOps|Hixwood|hixwood · studio|Windows Media Player|"
+                     r"Higgsfield SOUL CAMP · IT GIRLS 2026|IT GIRLS<br>2026|soul camp|06 · soul camp|Enactus KBTU|Kariyer Kz|"
+                     r"Travel Planner KZ|Astana Hub Battle|Pizza Pitch|Mastercard Data Quest 2026|Scholar's Cup|AI and Digital Bridge · AI Awards 2026|"
+                     r"amina v0\.1 \(.*\)|ALA|OSR|2028|LINKER LOGISTICS|Enactus KBTU · Kariyer Kz|Hixwood\.?|F1 95\.83% · AUC 99\.37%|"
+                     r"Qwen2\.5-VL|Ollama|TypeScript|Express|Playwright|PostgreSQL|API|CI/CD|Truckdriver\+ · Growth Engine|"
+                     r"track 0\d · LINKER LOGISTICS|трек 0\d · LINKER LOGISTICS|✦|Digital Bridge AI|.*@.*|[\d\s:·%.,+-]+)$")
+
+
+# Fields that are lists of technology names or in-page anchors, identical in every language by design.
+SAME_OK_KEYS = {"education.portfolio.0.href", "cv.skills.2", "cv.skills.3"}
+
+
+class _Collector(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs, self.imgs, self.blank_targets, self.scripts, self.meta = [], [], [], [], {}
+        self.lang = None
+        self.title = ""
+        self._in_title = False
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag == "html":
+            self.lang = a.get("lang")
+        for k in ("href", "src", "poster"):
+            if k in a and a[k]:
+                self.refs.append((tag, k, a[k]))
+        if tag == "img":
+            self.imgs.append(a)
+        if tag == "a" and a.get("target") == "_blank":
+            self.blank_targets.append(a)
+        if tag == "script":
+            self.scripts.append(a)
+        if tag == "meta":
+            key = a.get("name") or a.get("property") or a.get("http-equiv") or ("charset" if "charset" in a else None)
+            if key:
+                self.meta[key] = a.get("content", a.get("charset"))
+        if tag == "title":
+            self._in_title = True
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+
+
+def parse(rel):
+    c = _Collector()
+    c.feed((DIST / rel).read_text(encoding="utf-8"))
+    return c
+
+
+class T01_ContentCompleteness(unittest.TestCase):
+    """AC-05.1: every English string exists in Kazakh and Russian, is not empty and is translated."""
+
+    def test_same_keys_and_no_untranslated(self):
+        en = dict(walk_strings(load("en")))
+        for lang in ("kk", "ru"):
+            other = dict(walk_strings(load(lang)))
+            self.assertEqual(set(en), set(other), f"{lang}: key sets differ")
+            untranslated = [k for k, v in en.items() if v and other[k] == v and not SAME_OK.match(v.strip()) and k not in SAME_OK_KEYS]
+            self.assertEqual(untranslated, [], f"{lang}: identical to English: {untranslated[:10]}")
+
+
+class T02_BuildOutput(unittest.TestCase):
+    """AC-01.1: every main page exists in all three languages, plus root chooser, 404 and server config."""
+
+    def test_pages_exist(self):
+        for rel in ALL_PAGES + [".htaccess", "robots.txt", "favicon.svg"]:
+            self.assertTrue((DIST / rel).exists(), rel)
+
+
+class T03_LanguageMetadata(unittest.TestCase):
+    """AC-05.2: lang attribute, UTF-8, translated title and description on every page."""
+
+    def test_meta_per_language(self):
+        for p in PAGES:
+            titles = set()
+            for lang in LANGS:
+                c = parse(f"{lang}/{p}")
+                self.assertEqual(c.lang, lang, f"{lang}/{p} lang")
+                self.assertEqual(c.meta.get("charset", "").lower(), "utf-8")
+                self.assertTrue(c.meta.get("description"), f"{lang}/{p} description")
+                self.assertTrue(c.title.strip())
+                titles.add(c.title.strip())
+            self.assertEqual(len(titles), 3, f"{p}: titles must differ per language")
+
+    def test_kazakh_letters_present(self):
+        text = (DIST / "kk/index.html").read_text(encoding="utf-8")
+        for ch in "әғқңөұүі":
+            self.assertIn(ch, text)
+
+
+class T04_LinksAndAssets(unittest.TestCase):
+    """AC-06.4: no broken internal links or missing assets on any page."""
+
+    def test_internal_refs_resolve(self):
+        missing = []
+        for rel in ALL_PAGES:
+            c = parse(rel)
+            base = (DIST / rel).parent
+            for tag, attr, ref in c.refs:
+                u = urllib.parse.urlparse(ref)
+                if u.scheme in ("http", "https", "mailto") or ref.startswith("#"):
+                    if ref.startswith("#") and len(ref) > 1 and ref[1:] not in c.ids:
+                        missing.append(f"{rel}: anchor {ref}")
+                    continue
+                path = u.path
+                target = (DIST / path.lstrip("/")) if path.startswith("/") else (base / path)
+                if not target.exists():
+                    missing.append(f"{rel}: {ref}")
+                if u.fragment and target.suffix == ".html":
+                    if u.fragment not in parse(str(target.relative_to(DIST))).ids:
+                        missing.append(f"{rel}: anchor {ref}")
+        self.assertEqual(missing, [])
+
+    def test_css_urls_resolve(self):
+        for css in (DIST / "assets/css").glob("*.css"):
+            for ref in re.findall(r"url\(['\"]?(?!data:)([^)'\"]+)", css.read_text()):
+                if ref.startswith(("%23", "#")):
+                    continue  # filter references inside inline SVG data URIs
+                self.assertTrue((css.parent / ref).resolve().exists(), f"{css.name}: {ref}")
+
+
+class T05_SecurityStatic(unittest.TestCase):
+    """AC-06.6 / NFR-04: CSP on every page, no third-party requests, safe new-tab links, no secrets."""
+
+    def test_csp_and_no_external_resources(self):
+        for rel in ALL_PAGES:
+            c = parse(rel)
+            self.assertIn("default-src 'self'", c.meta.get("Content-Security-Policy", ""), rel)
+            for tag, attr, ref in c.refs:
+                if tag != "a" and urllib.parse.urlparse(ref).scheme in ("http", "https"):
+                    self.fail(f"{rel}: external resource {ref}")
+            for s in c.scripts:
+                self.assertTrue(s.get("src") or s.get("type") == "application/json", f"{rel}: inline executable script")
+
+    def test_blank_targets_have_noopener(self):
+        for rel in ALL_PAGES:
+            for a in parse(rel).blank_targets:
+                self.assertIn("noopener", a.get("rel", ""), f"{rel}: {a.get('href')}")
+
+    def test_no_secrets_or_raw_template_text(self):
+        bad = re.compile(r"(api[_-]?key|secret|password|token)\s*[:=]|\{\{|\{%|built-in method|undefined</", re.I)
+        for f in list(DIST.rglob("*.html")) + list(DIST.rglob("*.js")) + list((ROOT / "content").glob("*.json")):
+            self.assertIsNone(bad.search(f.read_text(encoding="utf-8")), str(f))
+
+    def test_json_block_cannot_close_script(self):
+        for lang in LANGS:
+            text = (DIST / f"{lang}/index.html").read_text(encoding="utf-8")
+            block = re.search(r'<script type="application/json" id="i18n">(.*?)</script>', text, re.S).group(1)
+            self.assertNotIn("<", block)
+            json.loads(block)
+
+    def test_no_private_identifiers(self):
+        """NFR-03: no student ID, phone number or GPA anywhere in the published files."""
+        pat = re.compile(r"\d{2}[A-Z]\d{6}|\+7\s?\d{3}|GPA")
+        for f in DIST.rglob("*.html"):
+            self.assertIsNone(pat.search(f.read_text(encoding="utf-8")), str(f))
+
+
+class T13_AltText(unittest.TestCase):
+    """AC-05.4: every image has an alt attribute; meaningful photos have non-empty alt."""
+
+    def test_alt_present(self):
+        for rel in ALL_PAGES:
+            for img in parse(rel).imgs:
+                self.assertIn("alt", img, f"{rel}: {img.get('src')}")
+        meaningful = [i for i in parse("kk/index.html").imgs if i.get("alt")]
+        self.assertGreater(len(meaningful), 40)
+
+
+if __name__ == "__main__":
+    unittest.main()
