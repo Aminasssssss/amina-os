@@ -1,0 +1,1088 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>amina.os</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Permanent+Marker&family=Jacquard+12&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Instrument+Serif:ital@0;1&family=VT323&display=swap">
+<style>
+/* v3: her photos are the material. Each section is its own world:
+   cherry-night desk (hero) · VHS baby-blue (lore) · wheatpaste wall · pink diary · night-city film (camera roll)
+   · chrome Y2K (work) · black stage (pitch) · cream magazine (projects) · blush shop · sims green · grey mailbox. */
+:root{
+  --ink:#141114; --soft:#5B5158; --paper:#F5EFE6; --white:#FFFFFF;
+  --hot:#FF4FA8; --pink:#F06BB7; --bubble:#FFC6E3; --blush:#FFE3F0;
+  --lime:#C8F23A; --yellow:#F6E83A; --mint:#CDEEE8; --baby:#C4D9F2; --manila:#F3E2B5; --wall:#2F3A33;
+  --cherry:#1A0710; --night:#080C22;
+  --sans:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --marker:"Permanent Marker","Comic Sans MS",cursive;
+  --pixel:"Jacquard 12","Courier New",monospace;
+  --vhs:"VT323","Courier New",monospace;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  --mono:"Courier Prime","Courier New",monospace;
+  --serif:"Instrument Serif",Georgia,serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grainw:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --crumple:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feDiffuseLighting lighting-color='white' surfaceScale='3.2'><feDistantLight azimuth='45' elevation='58'/></feDiffuseLighting><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1.05 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);background-image:var(--grain);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+section{scroll-margin-top:70px;position:relative}
+.sec{padding-block:100px}
+.label{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-transform:lowercase;color:var(--soft)}
+.h-sec{font-family:var(--sans);font-weight:500;font-size:clamp(44px,6vw,88px);line-height:.92;letter-spacing:-.045em;margin:10px 0 0}
+.h-sec em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--hot)}
+
+/* film grain over everything */
+.grainfx{position:fixed;inset:-60%;z-index:70;pointer-events:none;background-image:var(--grain);opacity:.55}
+@media (prefers-reduced-motion:no-preference){.grainfx{animation:gr 1s steps(5) infinite}@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,6%)}80%{transform:translate(5%,1%)}}}
+
+/* boot */
+.boot{position:fixed;inset:0;z-index:90;background:#0A0A0F;color:#FFC6E3;display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer}
+.boot[hidden]{display:none}
+.boot-in{width:min(520px,100%);font-family:var(--vhs);font-size:clamp(20px,4.6vw,26px);line-height:1.25}
+.boot-logo{font-family:var(--pixel);font-size:clamp(64px,16vw,112px);line-height:.8;color:#fff;margin-bottom:22px}
+.boot-logo span{color:var(--hot)}
+.boot-lines div{opacity:0}
+.boot-lines div.on{opacity:1}
+.boot-lines b{color:var(--lime);font-weight:400}
+.boot-bar{margin-top:22px;height:26px;border:2px solid #FFC6E3;padding:3px;display:flex;gap:3px}
+.boot-bar i{flex:1;background:var(--hot);opacity:0}
+.boot-bar i.on{opacity:1}
+.boot-skip{margin-top:12px;font-size:16px;opacity:.6}
+.boot.flash{animation:bootflash .7s ease-out forwards}
+@keyframes bootflash{0%{background:#fff;color:transparent}100%{background:#fff;opacity:0;visibility:hidden}}
+.boot.flash .boot-in{visibility:hidden}
+
+/* nav */
+.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 6px 24px rgba(20,17,20,.18);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
+.nav a{font-family:var(--sans);font-weight:700;font-size:13px;text-decoration:none;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.nav a:first-child{background:var(--ink);color:#fff}
+.nav a:hover{background:var(--bubble)}
+.nav a:first-child:hover{background:var(--hot)}
+
+/* star cursor trail */
+.trail{position:fixed;z-index:80;pointer-events:none;font-size:14px;line-height:1;translate:-50% -50%;animation:trail .8s ease-out forwards}
+@keyframes trail{to{opacity:0;transform:translateY(26px) scale(.2) rotate(120deg)}}
+
+/* flash on photos */
+.flashable{position:relative;overflow:hidden}
+.flashable::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.flashable.flash::after{animation:flash .55s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+
+/* sticker slap reveal */
+.js [data-pop]:not(.in){opacity:0}
+[data-pop].in{animation:slap .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--dl,0s)}
+@keyframes slap{0%{opacity:0;scale:1.22;rotate:7deg}60%{opacity:1;scale:.97}100%{opacity:1;scale:1;rotate:0deg}}
+.tape{position:absolute;z-index:5;width:96px;height:28px;background:rgba(255,236,170,.72);box-shadow:0 1px 2px rgba(0,0,0,.12);mix-blend-mode:multiply}
+.tape.pk{background:rgba(255,170,210,.7)}
+.tape.bl{background:rgba(170,205,255,.7)}
+[data-pop].in .tape{animation:tape .4s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--dl,0s) + .35s)}
+@keyframes tape{0%{opacity:0;scale:1.8}100%{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.js [data-pop]:not(.in){opacity:1}[data-pop].in,[data-pop].in .tape{animation:none}}
+
+/* ============ HERO: the desk ============ */
+.hero{position:relative;height:100svh;min-height:680px;max-height:980px;overflow:hidden;background:var(--cherry);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 78% 22%,rgba(255,79,168,.45),transparent 70%),radial-gradient(50% 50% at 12% 88%,rgba(255,140,60,.35),transparent 70%),radial-gradient(40% 40% at 45% 40%,rgba(160,60,255,.18),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;background:var(--grainw);pointer-events:none}
+.hero-txt{position:absolute;z-index:2;left:max(16px,4vw);right:max(16px,4vw);bottom:max(40px,6vh)}
+.hero .tag{font-family:var(--vhs);font-size:22px;color:var(--bubble);display:flex;gap:10px;align-items:center}
+.hero .tag i{width:10px;height:10px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 12px #ff3b5c}
+.hero h1{font-family:var(--sans);font-weight:500;font-size:clamp(52px,8.6vw,138px);line-height:.9;letter-spacing:-.05em;max-width:9.5ch;margin-top:12px}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--hot)}
+.hero-cap{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin-top:26px;font-family:var(--mono);font-size:15px;color:rgba(255,255,255,.85)}
+.hero-cap b{font-family:var(--sans);font-weight:800;letter-spacing:.04em;color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{font-family:var(--sans);font-weight:800;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:999px;background:#fff;color:var(--ink);border:0;cursor:pointer}
+.btn.hot{background:var(--hot);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.desk{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pol{position:absolute;left:0;top:0;width:var(--w,clamp(124px,13.5vw,198px));pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.pol:active{cursor:grabbing}
+.pol-in{background:#fff;padding:9px 9px 34px;box-shadow:0 14px 30px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);border-radius:2px}
+.pol-in .ph{aspect-ratio:4/5;background:#ddd}
+.pol-in img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pol-in .pc{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-size:clamp(17px,1.5vw,22px);color:#333;line-height:1}
+.pol.big{--w:clamp(170px,19vw,280px)}
+.pol.big .pc{font-size:clamp(20px,1.8vw,26px)}
+.pol.stick .pol-in{background:none;padding:0;box-shadow:none}
+.pol.stick{width:auto}
+.desk.go .pol-in{animation:drop .9s cubic-bezier(.2,1.25,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes drop{0%{opacity:0;transform:translateY(-110vh) rotate(-40deg)}60%{opacity:1}100%{transform:none}}
+.js .desk:not(.go) .pol-in{opacity:0}
+.hint{position:absolute;z-index:4;right:max(16px,4vw);bottom:max(40px,6vh);display:flex;gap:8px;align-items:center;font-family:var(--hand);font-size:24px;color:var(--bubble)}
+.hint button{font-family:var(--sans);font-weight:800;font-size:13px;border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+.hint button:hover{background:var(--hot)}
+.ring svg{display:block}
+@media (prefers-reduced-motion:no-preference){.ring svg{animation:spin 16s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+
+/* marquee */
+.mq{background:var(--hot);color:#fff;overflow:hidden;padding-block:14px;border-block:2px solid var(--ink)}
+.mq .row{display:inline-flex;gap:28px;white-space:nowrap;font-family:var(--sans);font-weight:800;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.01em;text-transform:uppercase}
+.mq .row span:nth-child(3n+2){font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none}
+@media (prefers-reduced-motion:no-preference){.mq .row{animation:mq 38s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}}
+
+/* ============ LORE: VHS baby blue ============ */
+.lore{background:#CFE2F6;background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.22) 0 2px,transparent 2px 5px),var(--grain);overflow:hidden}
+.lore .label{color:#3A4E7A}
+.lore .h-sec{color:#13204A}
+.lore-intro{font-size:19px;max-width:52ch;color:#2c3a62;margin:22px 0 0}
+.lore-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:56px}
+.tn{position:relative;aspect-ratio:3/5;max-height:640px;max-width:400px;width:100%;justify-self:center;background:#fff;padding:12px 12px 52px;box-shadow:0 28px 50px rgba(19,32,74,.28);transform:rotate(-2deg)}
+.tn-frame{position:relative;width:100%;height:100%;overflow:hidden;--pos:50%}
+.tn-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn-frame .then{clip-path:inset(0 calc(100% - var(--pos)) 0 0);filter:saturate(1.15)}
+.tn-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);z-index:2;box-shadow:0 0 12px rgba(0,0,0,.35)}
+.tn-knob{position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;transform:translate(-50%,-50%);font-weight:900;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.tn-lab{position:absolute;top:12px;z-index:3;font-family:var(--vhs);font-size:20px;color:#fff;background:rgba(0,0,0,.45);padding:0 8px}
+.tn-lab.l{left:12px}.tn-lab.r{right:12px}
+.tn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0;touch-action:pan-y}
+.tn-cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--hand);font-size:26px;color:#333;line-height:1}
+.tn .tape{top:-12px;left:50%;translate:-50% 0;rotate:-4deg}
+.cam{position:relative}
+.cam-body{background:linear-gradient(180deg,#3a3d46,#1c1e24);border-radius:26px;padding:18px;box-shadow:0 30px 60px rgba(19,32,74,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.cam-top{display:flex;justify-content:space-between;align-items:center;color:#C9CCD6;font-family:var(--vhs);font-size:20px;padding:0 6px 12px}
+.cam-top b{font-family:var(--sans);font-weight:900;font-size:14px;letter-spacing:.24em}
+.cam-screen{aspect-ratio:4/3;border-radius:10px;background:#000}
+.cam-screen .fill{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) saturate(1.3) brightness(.7)}
+.cam-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:saturate(1.2) contrast(1.05) sepia(.12)}
+.cam-screen::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.cam-ui{position:absolute;inset:0;z-index:3;font-family:var(--vhs);color:#fff;font-size:clamp(18px,2.2vw,26px);text-shadow:0 0 6px rgba(255,255,255,.6),2px 2px 0 rgba(0,0,0,.4);pointer-events:none}
+.cam-ui span{position:absolute}
+.cam-ui .rec{top:12px;left:16px;color:#ff4d5e}
+.cam-ui .tc{top:12px;right:16px}
+.cam-ui .mode{bottom:12px;left:16px}
+.cam-ui .bat{bottom:12px;right:16px}
+.cam-ui .corner{width:26px;height:26px;border:2px solid #fff;opacity:.8}
+.cam-ui .c1{top:46px;left:16px;border-right:0;border-bottom:0}.cam-ui .c2{top:46px;right:16px;border-left:0;border-bottom:0}
+.cam-ui .c3{bottom:46px;left:16px;border-right:0;border-top:0}.cam-ui .c4{bottom:46px;right:16px;border-left:0;border-top:0}
+@media (prefers-reduced-motion:no-preference){.cam-ui .rec{animation:blink 1.1s steps(2) infinite}@keyframes blink{50%{opacity:0}}}
+.cam-screen.glitch img{animation:glitch .38s steps(3)}
+@keyframes glitch{0%{transform:translateX(-14px) skewX(8deg);filter:hue-rotate(90deg) saturate(3)}50%{transform:translateX(10px);filter:hue-rotate(-60deg) saturate(2) contrast(1.6)}100%{transform:none}}
+.cam-cap{margin-top:16px;font-family:var(--hand);font-size:clamp(26px,2.6vw,34px);color:#13204A;line-height:1.1;min-height:2.2em}
+.cam-thumbs{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cam-thumbs button{width:64px;height:64px;padding:4px;background:#fff;border:0;border-radius:3px;box-shadow:0 4px 10px rgba(19,32,74,.2);cursor:pointer;transform:rotate(var(--r,0deg))}
+.cam-thumbs button img{width:100%;height:100%;object-fit:cover}
+.cam-thumbs button[aria-pressed="true"]{outline:3px solid var(--hot);outline-offset:2px}
+
+/* wheatpaste wall */
+.wallsec{background:var(--wall);background-image:var(--grain),radial-gradient(circle at 20% 10%,rgba(200,242,58,.12),transparent 40%),radial-gradient(circle at 85% 90%,rgba(255,79,168,.12),transparent 40%);padding-block:70px;overflow:hidden}
+.posters{display:grid;grid-template-columns:1fr 1.15fr 1fr;max-width:1180px;margin:0 auto}
+.poster{position:relative;min-height:460px;padding:34px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background-image:var(--crumple);background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.2);overflow:hidden}
+.poster.blk{background-color:#151215;color:#fff;transform:rotate(-1.2deg) translateX(10px)}
+.poster.pnk{z-index:2;color:#fff;padding:0}
+.poster.pnk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.poster.pnk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(240,107,183,.25),rgba(240,107,183,.85)),var(--crumple);background-size:cover;mix-blend-mode:normal}
+.poster.pnk .pt{position:relative;z-index:2;padding:30px;text-shadow:0 2px 18px rgba(120,0,60,.35)}
+.poster.ylw{background-color:var(--yellow);transform:rotate(1.4deg) translateX(-10px)}
+.poster .pt{font-family:var(--sans);font-weight:700;font-size:clamp(34px,4.2vw,58px);line-height:.98;letter-spacing:-.03em}
+.poster .ps{position:absolute;z-index:2;bottom:22px;left:0;right:0;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.06em;padding-inline:16px}
+.poster.blk .pt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,4.8vw,66px);letter-spacing:-.01em}
+.poster.ylw .pt{font-family:var(--pixel);font-weight:400;font-size:clamp(60px,7vw,104px);line-height:.8;color:#1F3B1A;letter-spacing:0}
+.poster.ylw .pt span{display:block;color:var(--hot);transform:translateY(-.08em)}
+
+/* dear diary */
+.diarysec{background:var(--blush);background-image:var(--grain)}
+.diary{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.cover{position:relative;aspect-ratio:1;background:#F0479D;background-image:var(--grain);border-radius:6px;box-shadow:0 26px 50px rgba(150,20,90,.25),0 2px 0 rgba(0,0,0,.08);overflow:hidden}
+.letters{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.letters div{display:flex;gap:8px}
+.cl{font-family:var(--sans);font-weight:900;font-size:clamp(52px,7.4vw,104px);line-height:1;color:#FFC6E3;text-shadow:3px 3px 0 rgba(120,0,60,.22);display:inline-block}
+.cl:nth-child(odd){transform:rotate(-5deg)}.cl:nth-child(even){transform:rotate(4deg) translateY(4px)}
+@media (prefers-reduced-motion:no-preference){.cover:hover .cl{animation:wig .5s ease-in-out}.cover:hover .cl:nth-child(2n){animation-delay:.08s}@keyframes wig{50%{translate:0 -10px}}}
+.stk{position:absolute;z-index:2}
+.gem{width:var(--s,30px);height:var(--s,30px);border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 8%,var(--g1) 18%,var(--g2) 62%,rgba(0,0,0,.35) 100%);box-shadow:0 3px 6px rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.35)}
+.paperstar{filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
+.pagewrap{position:relative}
+.page{position:relative;background:#FFFEFA;background-image:repeating-linear-gradient(180deg,transparent 0 33px,#CFE0F5 33px 34px),var(--grain);border-radius:4px 14px 14px 4px;box-shadow:0 22px 44px rgba(0,0,0,.14);padding:46px 34px 34px 70px;font-family:var(--hand);font-size:25px;line-height:34px;color:#2A2A55}
+.page::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:2px;background:#F3A0C8}
+.spiral{position:absolute;left:-14px;top:24px;bottom:24px;width:28px;background:repeating-linear-gradient(180deg,transparent 0 16px,#B8BCC8 16px 22px,transparent 22px 34px);border-radius:8px}
+.page .date{font-family:var(--mono);font-size:14px;color:var(--hot);line-height:1;margin-bottom:12px}
+.page p{margin:0}
+.page .hl{background:linear-gradient(transparent 55%,rgba(246,232,58,.7) 55%)}
+.diary-ph{position:absolute;z-index:3;right:-18px;top:-46px;width:150px;background:#fff;padding:7px 7px 28px;box-shadow:0 12px 24px rgba(0,0,0,.2);transform:rotate(7deg)}
+.diary-ph .ph{aspect-ratio:4/5}
+.diary-ph img{width:100%;height:100%;object-fit:cover}
+.diary-ph span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-family:var(--hand);font-size:19px;color:#333}
+.diary-ph .tape{top:-12px;left:28px;width:70px;rotate:-8deg}
+
+/* now enrolled: planner tabs */
+.sched{position:relative;margin-top:70px;background:#fff;background-image:var(--grain);border-radius:18px;padding:26px;box-shadow:0 20px 40px rgba(150,20,90,.14)}
+.sched-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sched-hd b{font-family:var(--sans);font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em}
+.sched-hd b em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--hot)}
+.sched-hd span{font-family:var(--mono);font-size:14px;color:var(--soft)}
+.subjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.subj{position:relative;border-radius:14px;padding:18px 16px 16px;background:var(--sc);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.subj:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.subj svg{width:34px;height:34px}
+.subj h4{font-family:var(--sans);font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.02em;margin-top:18px}
+.subj small{font-family:var(--mono);font-size:12.5px;color:rgba(20,17,20,.65)}
+.sched .tape{top:-12px;right:60px;rotate:5deg}
+.subj.done{background:repeating-linear-gradient(135deg,var(--sc) 0 14px,#DDF4EF 14px 28px)}
+.passed{position:absolute;top:14px;right:12px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;color:#0F7A5C;border:2px solid #0F7A5C;border-radius:6px;padding:3px 7px;transform:rotate(-8deg);background:rgba(255,255,255,.6)}
+@media (max-width:760px){.subjs{grid-template-columns:1fr}.subj{min-height:0}.subj h4{margin-top:10px}}
+@media (max-width:620px){.sched{padding:20px 16px}.subj{padding:14px 12px}.subj h4{font-size:16px;overflow-wrap:anywhere}}
+/* ============ CAMERA ROLL: night film ============ */
+.roll{background:var(--night);color:#fff}
+.roll-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px;background:radial-gradient(60% 50% at 80% 10%,rgba(90,60,200,.35),transparent 70%),radial-gradient(50% 40% at 10% 100%,rgba(255,79,168,.22),transparent 70%)}
+.roll-sticky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 76% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 30%,#fff,transparent),radial-gradient(1px 1px at 44% 90%,#fff,transparent),radial-gradient(1px 1px at 6% 70%,#fff,transparent);opacity:.7;pointer-events:none}
+.roll-head{position:relative}
+.roll .label{color:#B9B3FF}
+.roll .h-sec{color:#fff}
+.roll .h-sec em{color:#FFB8DA}
+.film{display:flex;gap:0;width:max-content;background:#111;padding:30px 0;position:relative;will-change:transform;margin-left:max(16px,4vw)}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#F4EFE6 10px 22px,transparent 22px 34px);opacity:.9;border-radius:2px}
+.film::before{top:8px}.film::after{bottom:8px}
+.frame{--fw:clamp(180px,20vw,290px);position:relative;margin:0 10px;width:var(--fw);flex:none}
+.frame .ph{aspect-ratio:3/4;background:#222}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .fn{position:absolute;top:-24px;left:0;font-family:var(--vhs);font-size:17px;color:#F2A43A;letter-spacing:.06em}
+.frame figcaption{position:absolute;left:0;right:0;bottom:-26px;font-family:var(--mono);font-size:13px;color:#F2A43A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame.wide{width:calc(var(--fw) * 16 / 9)}
+.frame.wide .ph{aspect-ratio:4/3}
+.roll-end{flex:none;width:clamp(220px,26vw,340px);display:flex;align-items:center;justify-content:center;font-family:var(--pixel);font-size:clamp(46px,5vw,72px);line-height:.85;text-align:center;color:#FFB8DA;padding:0 20px}
+.roll-hint{font-family:var(--hand);font-size:24px;color:#FFB8DA}
+
+/* ============ WORK: chrome Y2K ============ */
+.chrome{background:linear-gradient(180deg,#EEF0F5 0%,#D5DAE4 45%,#F4F5F8 100%);background-image:var(--grain),linear-gradient(180deg,#EEF0F5 0%,#D5DAE4 45%,#F4F5F8 100%);overflow:hidden}
+.chrome::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,#cfd5e2 20%,#8e97ab 55%,#e9ecf2 70%,#7c8598 100%);opacity:.55;filter:blur(1px)}
+.chrome::after{content:"";position:absolute;width:300px;height:300px;left:-90px;bottom:80px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,#ffd6ea 20%,#e5a2c4 55%,#fff0f7 70%,#c88aa8 100%);opacity:.5}
+.chrome .wrap{position:relative;z-index:1}
+.wmp{max-width:1000px;margin:0 auto;border-radius:22px;padding:6px;background:linear-gradient(180deg,#FF8CC8,#E2338E);box-shadow:0 30px 60px rgba(200,30,120,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.wmp .title{display:flex;align-items:center;gap:10px;padding:8px 10px;color:#fff;font-family:"Trebuchet MS",var(--sans);font-weight:700;font-size:19px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.wmp .title .ico{width:24px;height:24px;border-radius:50%;background:conic-gradient(#3cb4ff,#7be35b,#ffd23c,#ff6a3c,#3cb4ff);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.wmp .title .sp{flex:1}
+.wbtn{width:30px;height:28px;border-radius:7px;background:linear-gradient(180deg,#FFB5DA,#F05BA8);border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.wbtn.x{background:linear-gradient(180deg,#FF8B8B,#D93A55)}
+.wmp .menu{display:flex;gap:22px;padding:6px 14px;background:#FBEAF3;border-radius:10px 10px 0 0;font-family:"Trebuchet MS",var(--sans);font-size:15px;color:#4a2a3c}
+.screenwrap{background:#FBEAF3;padding:0 10px 10px}
+.seekline{height:22px;background:linear-gradient(180deg,#fff,#F6D3E5);border:1px solid #E7A9C9;border-bottom:0;border-radius:6px 6px 0 0}
+.screen{position:relative;aspect-ratio:16/8;background:#0d0b1a;border:1px solid #2a1430;overflow:hidden}
+.scr-bg{position:absolute;inset:0;background:radial-gradient(70% 90% at 85% 10%,rgba(255,79,168,.55),transparent 60%),radial-gradient(60% 80% at 10% 100%,rgba(120,70,255,.5),transparent 60%),linear-gradient(160deg,#1b0c2e,#0b0716 70%);overflow:hidden}
+.scr-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px}
+.scr-bg span{position:absolute;right:4%;top:-6%;font-family:var(--pixel);font-size:clamp(160px,26vw,340px);line-height:1;color:rgba(200,242,58,.13)}
+.viz{position:absolute;left:0;right:0;bottom:0;height:40%;z-index:1;display:flex;align-items:flex-end;gap:3px;padding:0 3%;opacity:.55;pointer-events:none}
+.viz i{flex:1;background:linear-gradient(0deg,var(--hot),var(--lime));height:20%;border-radius:2px 2px 0 0}
+@media (prefers-reduced-motion:no-preference){.viz i{animation:eq 1s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -.13s)}@keyframes eq{0%{height:12%}100%{height:var(--h,70%)}}}
+.screen .scr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6% 7%;z-index:2}
+.screen .scr .k{font-family:var(--marker);color:var(--lime);font-size:clamp(20px,2.6vw,30px);transform:rotate(-3deg);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.screen .scr h3{font-family:var(--marker);font-weight:400;color:var(--lime);font-size:clamp(38px,6.4vw,82px);line-height:.95;transform:rotate(-3deg);text-shadow:0 3px 0 rgba(0,0,0,.45);max-width:14ch}
+.screen .scr p{color:#fff;font-size:clamp(14px,1.5vw,17px);max-width:56ch;margin:18px 0 0;background:rgba(0,0,0,.4);padding:10px 14px;border-radius:8px;backdrop-filter:blur(4px)}
+.screen .scr .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.screen .scr .tg span{font-family:var(--mono);font-size:12.5px;background:var(--lime);color:#1d2a00;padding:2px 8px;border-radius:4px}
+.status{background:#120d14;color:#ffd1e8;font-family:"Trebuchet MS",var(--sans);font-size:15px;padding:8px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.controls{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(180deg,#FFC2E1,#F07AB9)}
+.cbtn{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F6C7DF 60%,#E58DBA);border:1px solid rgba(255,255,255,.8);box-shadow:0 2px 4px rgba(120,0,60,.3);display:grid;place-items:center;cursor:pointer}
+.cbtn.sm{width:34px;height:34px}
+.bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.55);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:var(--p,8%);background:#fff;border-radius:9px;transition:width .6s ease}
+.playlist{background:#FBEAF3;padding:4px 10px 12px;border-radius:0 0 18px 18px}
+.trk{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;font:inherit;background:transparent;border:0;border-bottom:1px dashed #E7A9C9;padding:13px 8px;cursor:pointer;color:#3c1d2f}
+.trk:hover{background:#fff}
+.trk[aria-pressed="true"]{background:#fff;box-shadow:inset 4px 0 0 var(--hot)}
+.trk .n{font-family:var(--mono);font-size:15px;color:var(--hot)}
+.trk b{display:block;font-size:16.5px}
+.trk small{color:#8a6278;font-size:13.5px}
+.trk .d{font-family:var(--mono);font-size:13px;color:#8a6278}
+.members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:1000px;margin:64px auto 0}
+.mcard{position:relative;background:#fff;border-radius:12px;padding:20px 18px 18px;box-shadow:0 14px 30px rgba(0,0,0,.12);border:1px solid #eee}
+.mcard::before{content:"";position:absolute;top:-22px;left:50%;width:22px;height:30px;transform:translateX(-50%);border:4px solid #C9CBD3;border-radius:12px 12px 0 0;border-bottom:0}
+.mcard::after{content:"";position:absolute;top:8px;left:50%;width:46px;height:8px;border-radius:9px;background:#eee;transform:translateX(-50%);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.mcard .mt{font-family:var(--sans);font-weight:900;font-size:22px;line-height:.95;letter-spacing:-.02em;margin-top:12px;color:#1E3B8F}
+.mcard .who{font-family:var(--hand);font-size:24px;color:var(--hot);line-height:1;margin-top:8px}
+.mcard p{margin:8px 0 0;font-size:14.5px;color:var(--soft);line-height:1.45}
+
+/* ============ PITCH: black stage ============ */
+.stage{background:#060608;color:#fff}
+.stage-hero{position:relative;height:min(100svh,900px);min-height:600px}
+.stage-hero .imgbox{position:absolute;inset:0}
+.stage-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.stage-hero .ov{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(6,6,8,.95) 0%,rgba(6,6,8,.9) 34%,rgba(6,6,8,.4) 52%,transparent 68%),linear-gradient(0deg,#060608 0%,transparent 30%)}
+.stage-txt{position:absolute;z-index:3;left:max(16px,4vw);top:50%;transform:translateY(-50%);max-width:min(560px,calc(100% - 32px))}
+.stage .label{color:#9fa3b5}
+.stage h2{font-family:var(--sans);font-weight:500;font-size:clamp(52px,7.4vw,116px);line-height:.88;letter-spacing:-.05em;margin-top:14px}
+.stage h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--lime);letter-spacing:-.02em}
+.timer{display:inline-flex;align-items:baseline;gap:14px;margin-top:28px;font-family:var(--sans);font-weight:900;font-size:clamp(56px,8vw,112px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 30px rgba(200,242,58,.35)}
+.timer.low{color:#ff4d5e;text-shadow:0 0 30px rgba(255,77,94,.5)}
+.timer-cap{font-family:var(--mono);font-size:14px;color:#b9bccb;margin-top:8px;max-width:40ch}
+.timer-cap i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d5e;margin-right:6px}
+.setgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-block:40px 90px}
+.setlist{position:relative;background:#FBF8F1;background-image:var(--grain);color:var(--ink);padding:34px 34px 30px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+.setlist .tape{top:-14px;left:40px;rotate:-6deg}
+.setlist .tape.r{left:auto;right:40px;rotate:5deg}
+.setlist h3{font-family:var(--marker);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:.01em}
+.setlist .sub{font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:6px}
+.setlist ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:s}
+.setlist li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:6px;padding:12px 0;border-bottom:2px dashed #ddd}
+.setlist li::before{content:counter(s,decimal-leading-zero);font-family:var(--marker);font-size:22px;color:var(--hot)}
+.setlist li b{font-family:var(--sans);font-weight:800;font-size:19px;letter-spacing:-.01em;display:block;line-height:1.15}
+.setlist li span{font-family:var(--hand);font-size:23px;color:#555;line-height:1.1}
+.pz{position:relative;justify-self:center;width:min(380px,100%);background:#fff;padding:12px 12px 52px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform:rotate(3deg)}
+.pz .ph{aspect-ratio:616/844}
+.pz img{width:100%;height:100%;object-fit:cover}
+.pz span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--hand);font-size:28px;color:#333;line-height:1}
+.pz .tape{top:-14px;left:50%;translate:-50% 0;rotate:3deg}
+.olys{padding-bottom:110px}
+.olys .label{color:#9fa3b5}
+.olys h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;margin:8px 0 40px}
+.tickets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.ticket{position:relative;color:var(--ink);background:var(--tc,#F7A9CF);background-image:var(--grain);padding:20px 18px 18px;border-radius:6px;text-align:center;-webkit-mask:radial-gradient(circle 10px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 64%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 64%,transparent 98%,#000) right/51% 100% no-repeat;transition:translate .25s}
+.ticket:nth-child(odd){transform:rotate(-1.5deg)}.ticket:nth-child(even){transform:rotate(1.5deg)}
+.ticket:hover{translate:0 -8px}
+.ticket .tt{font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.24em}
+.ticket .tb{font-family:var(--serif);font-style:italic;font-size:40px;line-height:1;margin:10px 0 4px}
+.ticket .tw{font-weight:700;font-size:15.5px;line-height:1.25}
+.ticket .tn{font-size:13px;color:rgba(20,17,20,.7);margin-top:4px}
+.ticket .perf{border-top:2px dashed rgba(20,17,20,.35);margin:14px -18px 10px}
+.ticket .stars{letter-spacing:4px;font-size:14px}
+.ticket .bcs{height:26px;margin-top:8px;background:repeating-linear-gradient(90deg,rgba(20,17,20,.85) 0 2px,transparent 2px 4px,rgba(20,17,20,.85) 4px 5px,transparent 5px 8px)}
+.olys .note{font-family:var(--hand);font-size:27px;color:#d8d6e2;margin:44px 0 0;text-align:center}
+
+/* star cut paper */
+.starband{position:relative;height:440px;overflow:hidden;background:#222}
+.starband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.starband svg.mask{position:absolute;inset:0;width:100%;height:100%}
+.starband .bandtext{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--pixel);font-size:clamp(46px,9vw,128px);color:var(--ink);text-align:center;line-height:.8;width:94%}
+.starband .bandtext span{color:var(--hot);display:block}
+
+/* ============ PROJECTS: cream magazine ============ */
+.mag{background:#F3EDE2;background-image:var(--grain)}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:34px}
+.masthead .mt{font-family:var(--serif);font-size:clamp(64px,11vw,170px);line-height:.8;letter-spacing:-.03em}
+.masthead .mt em{color:var(--hot)}
+.masthead .issue{font-family:var(--mono);font-size:14px;text-align:right;line-height:1.5}
+.gridposter{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:16/8;background:#fff;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.gp-inner{position:relative;width:100%;height:100%;overflow:hidden}
+.gp-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(1.05) contrast(1.05)}
+.gp-inner::before{content:"";position:absolute;inset:0;z-index:1;background-image:linear-gradient(#111 1.5px,transparent 1.5px),linear-gradient(90deg,#111 1.5px,transparent 1.5px);background-size:calc(100%/16) calc(100%/8)}
+.gw{position:absolute;z-index:2;display:flex}
+.gw span{flex:1;aspect-ratio:1;background:var(--bubble);display:grid;place-items:center;font-family:var(--sans);font-weight:500;font-size:clamp(14px,3.2vw,44px);letter-spacing:.02em;box-shadow:inset 0 0 0 1px #111}
+.js .gw span{transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s;transition-delay:calc(var(--i) * 45ms)}
+.js .gridposter:not(.in) .gw span{transform:scale(0);opacity:0}
+.gp-year{position:absolute;z-index:2;color:#fff;font-family:var(--sans);font-weight:800;font-size:clamp(12px,2vw,26px)}
+.tabrow{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 30px;flex-wrap:wrap;margin:44px 0 28px}
+.tabrow .ftabs{margin:0}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.ctl{width:100%;font-family:var(--mono);font-size:13px;color:var(--soft);margin-bottom:2px}
+.ctab{font-family:var(--sans);font-weight:700;font-size:14px;padding:10px 16px 9px;border-radius:12px 12px 0 0;box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+.ftab.ctab.done{background:#fff;color:#0F7A5C;box-shadow:inset 0 0 0 2px #9FDCCB;cursor:default}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin:44px 0 28px}
+.ftab{font-family:var(--sans);font-weight:700;font-size:14px;border:0;cursor:pointer;padding:10px 18px 9px;border-radius:12px 12px 0 0;background:var(--manila);color:var(--ink);box-shadow:inset 0 -2px 0 rgba(0,0,0,.06)}
+.ftab:nth-child(2){background:var(--bubble)}.ftab:nth-child(3){background:var(--baby)}.ftab:nth-child(4){background:var(--mint)}
+.ftab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:62px 28px;padding-top:34px}
+.folder{position:relative;min-width:0;height:300px}
+.folder[hidden]{display:none}
+.folder .back{position:absolute;inset:0;border-radius:4px 16px 16px 16px;background:var(--fc,var(--manila))}
+.folder .back::before{content:attr(data-tab);position:absolute;top:-30px;left:0;height:32px;padding:7px 18px 0;border-radius:12px 12px 0 0;background:inherit;font-family:var(--mono);font-size:13px;white-space:nowrap;max-width:80%;overflow:hidden;text-overflow:ellipsis}
+.folder .sheet{position:absolute;left:16px;right:16px;top:-6px;bottom:30px;background:#fff;background-image:var(--grain);border-radius:4px;padding:18px 18px 0;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:transform .35s cubic-bezier(.2,.8,.3,1.2);overflow:hidden}
+.folder:hover .sheet,.folder:focus-within .sheet{transform:translateY(-34px) rotate(-1.5deg)}
+.folder .sheet h3{font-family:var(--sans);font-weight:800;font-size:22px;line-height:1.05;letter-spacing:-.02em}
+.folder .sheet p{margin:8px 0 0;font-size:14.5px;color:var(--soft);line-height:1.45}
+.folder .front{position:absolute;left:0;right:0;bottom:0;height:46%;border-radius:14px;background:var(--fc,var(--manila));background-image:var(--grain);box-shadow:0 -6px 14px rgba(0,0,0,.08);padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.folder .front .tg{display:flex;gap:6px;flex-wrap:wrap}
+.folder .front .tg span{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.75);padding:2px 8px;border-radius:4px}
+.folder .front a{font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;align-self:flex-start;border-bottom:2px solid var(--ink)}
+.folder .front a:hover{color:var(--hot);border-color:var(--hot)}
+.clipper{position:absolute;top:-16px;right:30px;width:16px;height:52px;border:3px solid #9DA3B4;border-radius:10px;z-index:3}
+.stat{position:absolute;top:-14px;left:22px;z-index:3;font-family:var(--mono);font-size:12.5px;background:var(--yellow);padding:4px 10px;transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.12)}
+
+/* receipt + paint */
+.shopsec{background:var(--blush);background-image:var(--grain)}
+.shop{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.receipt{position:relative;background:#fff;font-family:var(--mono);font-size:15px;padding:34px 30px 40px;box-shadow:0 20px 40px rgba(0,0,0,.12);transform:rotate(-1.5deg);max-width:440px;justify-self:center;width:100%}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:14px;background:linear-gradient(-45deg,transparent 7px,#fff 7px) 0 0/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,#fff 7px) 0 0/14px 14px repeat-x}
+.receipt::before{top:-13px;transform:rotate(180deg)}
+.receipt::after{bottom:-13px}
+.receipt .hd{text-align:center;font-weight:700;font-size:22px;letter-spacing:.04em}
+.receipt .sub{text-align:center;font-size:13px;color:var(--soft);margin-top:4px}
+.receipt hr{border:0;border-top:2px dashed #bbb;margin:16px 0}
+.ln{display:flex;gap:6px;align-items:baseline;margin:5px 0}
+.ln .dots{flex:1;min-width:12px;border-bottom:2px dotted #c9c9c9;transform:translateY(-4px)}
+.receipt .cat{font-weight:700;margin-top:14px;font-size:13px;letter-spacing:.08em;color:var(--hot)}
+.receipt .tot{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:17px}
+.receipt .bc2{height:54px;margin:18px 0 6px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 8px,#111 8px 9px,transparent 9px 12px,#111 12px 15px,transparent 15px 16px)}
+.receipt .thx{text-align:center;font-size:13px}
+.paint{border-radius:22px;border:2px solid #1b1b1b;background:#FFD6E6;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.12);min-width:0}
+.paint .ptitle{display:flex;align-items:center;gap:10px;padding:6px 8px 10px;font-family:"Trebuchet MS",var(--sans);font-size:19px}
+.paint .ptitle .sp{flex:1}
+.paint .pbtn{width:44px;height:26px;border-radius:6px;background:linear-gradient(180deg,#F5D9E4,#E7B4C8);border:1px solid #b9839a;display:grid;place-items:center;font-size:13px}
+.paint .pbtn.x{background:linear-gradient(180deg,#F59393,#C9363E);color:#fff}
+.paint .pmenu{display:flex;gap:20px;padding:6px 12px;background:linear-gradient(180deg,#F4F7FB,#DFE8F3);border:1px solid #9aa5b5;font-family:"Trebuchet MS",var(--sans);font-size:16px;overflow:hidden}
+.paint .pbody{display:grid;grid-template-columns:90px 1fr;background:#fff;border:1px solid #9aa5b5;border-top:0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 10px;border-right:1px solid #ccd;background:#F6F6F8;align-content:start}
+.tools i{height:30px;border:1px solid #c7c7d0;border-radius:4px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;color:#555}
+.tools i.on{background:#DCE6F5;border-color:#7c95c0}
+.canvas{padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.canvas .head{grid-column:1/-1;font-family:var(--hand);font-size:30px;line-height:1;color:var(--hot)}
+.tile{display:grid;gap:6px;text-align:center;font-family:Arial,sans-serif;font-size:14px}
+.tile .box{aspect-ratio:1.15;border-radius:10px;background:#B5D43F;display:grid;place-items:center;border:1px solid #93ad2a;transition:transform .25s}
+.tile:hover .box{transform:rotate(-4deg) scale(1.05)}
+.tile .box svg{width:48%;height:auto}
+.paint-ph{position:absolute;z-index:6;right:-26px;bottom:-60px;width:170px;background:#fff;padding:8px 8px 32px;box-shadow:0 14px 28px rgba(0,0,0,.22);transform:rotate(5deg)}
+.paint-ph .ph{aspect-ratio:4/5}
+.paint-ph img{width:100%;height:100%;object-fit:cover}
+.paint-ph>span:last-child{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--hand);font-size:19px;color:#333;line-height:1}
+.paint-ph .tape{top:-12px;left:40px;width:70px;rotate:-6deg}
+.palette{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;padding:10px;background:#F1F1F4;border:1px solid #9aa5b5;border-top:0;border-radius:0 0 12px 12px}
+.palette i{aspect-ratio:1.2;border:1px solid #aab}
+
+/* sims */
+.simsec{background:linear-gradient(180deg,#D7F2DC,#F0FAF1);background-image:var(--grain),linear-gradient(180deg,#D7F2DC,#F0FAF1)}
+.sims{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.simsphoto{position:relative;aspect-ratio:3/4;max-width:440px;justify-self:center;width:100%;background:#ddd;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.simsphoto .ph{position:absolute;inset:0}
+.simsphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.plumbob{position:absolute;left:57%;top:23%;width:10%;margin-left:-5%;filter:drop-shadow(0 6px 12px rgba(80,220,90,.65));z-index:5}
+@media (prefers-reduced-motion:no-preference){.plumbob{animation:bob 3s ease-in-out infinite}@keyframes bob{0%,100%{translate:0 0;rotate:y 0deg}50%{translate:0 -10px;rotate:y 180deg}}}
+.pill{position:absolute;z-index:5;display:inline-flex;align-items:center;gap:8px;font-family:Arial,var(--sans);font-weight:700;font-size:15px;color:#1E3270;text-decoration:none;padding:9px 16px;border-radius:999px;background:linear-gradient(180deg,#fff,#DCE6F7);border:1px solid #A9BCE3;box-shadow:0 3px 0 #8FA6D6,0 10px 20px rgba(30,50,112,.25);white-space:nowrap;cursor:pointer}
+.pill:hover{background:linear-gradient(180deg,#fff,#FFDDEE);border-color:#F4A3CA;color:#9A1F5E}
+.pill svg{width:16px;height:16px}
+.pills-m{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pills-m .pill{position:static}
+.simstext .big2{font-family:var(--sans);font-weight:500;font-size:clamp(44px,5.6vw,80px);line-height:.92;letter-spacing:-.045em}
+.simstext .big2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--hot)}
+.simstext p{color:var(--soft);font-size:18px;max-width:42ch;margin:20px 0 0}
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:26px;max-width:420px}
+.need{font-family:Arial,var(--sans);font-size:14px;font-weight:700;color:#1E3270}
+.need div{height:12px;border-radius:9px;background:#fff;border:1px solid #A9BCE3;margin-top:4px;overflow:hidden}
+.need i{display:block;height:100%;width:var(--v);background:linear-gradient(90deg,#5ED36A,#A8F06A)}
+.need.lo i{background:linear-gradient(90deg,#FF6A6A,#FFB36A)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;font-family:var(--mono);font-size:15px;padding:12px 18px;border-radius:12px;z-index:85;box-shadow:4px 4px 0 var(--hot);max-width:calc(100% - 32px)}
+
+/* mailbox */
+.mailsec{background:#ECECEA;background-image:var(--grain)}
+.mailgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.mailbox{position:relative;height:460px;max-width:440px;width:100%;justify-self:center}
+.mb-sheet{position:absolute;left:4%;top:8%;width:62%;height:62%;background:#f6f6f6;border:1px solid #ddd;transform:rotate(-8deg);padding:20px;font-family:var(--sans);font-weight:800;font-size:64px;color:#9a9a9a;letter-spacing:-.04em;line-height:1}
+.mb-sheet small{display:block;font-size:11px;font-weight:500;letter-spacing:0;color:#888;margin-top:8px;line-height:1.4}
+.mb-tall{position:absolute;left:52%;top:0;width:70px;height:300px;background:#fff;border:1px solid #ddd;transform:rotate(4deg);writing-mode:vertical-rl;font-family:var(--sans);font-weight:900;font-size:58px;letter-spacing:-.04em;display:flex;align-items:center;padding-top:16px}
+.mb-grey{position:absolute;left:62%;top:22%;width:120px;height:170px;background:#9E9A90;transform:rotate(12deg);color:#fff;font-family:var(--sans);font-size:11px;padding:12px;line-height:1.4}
+.mb-grey b{display:inline-block;border:1.5px solid #fff;border-radius:50%;padding:6px 5px;font-size:12px;margin-bottom:8px}
+.mb-pink{position:absolute;left:28%;top:46%;width:170px;height:96px;background:#F7C9D6;transform:rotate(-6deg);font-family:var(--sans);font-weight:900;font-size:26px;line-height:.95;padding:14px;letter-spacing:-.02em;z-index:2}
+.mb-env{position:absolute;left:8%;right:4%;bottom:0;height:46%;background:#BFE9E2;z-index:3;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 22px;font-family:var(--sans);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center;word-break:break-all}
+.mb-env::before{content:"";position:absolute;top:-38px;left:0;right:0;height:40px;background:#B2E1D9;clip-path:polygon(0 100%,8% 0,92% 0,100% 100%)}
+.stamp{position:absolute;right:10px;top:12px;width:70px;padding:5px;background:#fff;transform:rotate(6deg);-webkit-mask:radial-gradient(circle 3px,transparent 97%,#000) -3px -3px/9px 9px;mask:radial-gradient(circle 3px,transparent 97%,#000) -3px -3px/9px 9px}
+.stamp img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.contact h2{font-family:var(--sans);font-weight:500;font-size:clamp(44px,5.8vw,82px);line-height:.92;letter-spacing:-.045em}
+.contact h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--hot)}
+.clinks{display:grid;gap:12px;margin-top:30px}
+.clink{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:#fff;padding:16px 18px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.clink:hover{background:var(--blush)}
+.clink .k{font-family:var(--mono);font-size:13px;color:var(--hot)}
+.clink .v{font-weight:700;font-size:17px;word-break:break-all}
+.copy{font-family:var(--mono);font-size:13px;border:0;background:var(--yellow);padding:7px 11px;border-radius:8px;cursor:pointer;color:var(--ink);flex-shrink:0}
+.forever{background:var(--yellow);background-image:var(--grain);overflow:hidden;padding-block:26px}
+.forever .row{display:inline-flex;gap:40px;white-space:nowrap;font-family:var(--pixel);font-size:clamp(54px,8vw,110px);line-height:.9;color:#1F3B1A}
+.forever .row span:nth-child(even){color:var(--hot)}
+@media (prefers-reduced-motion:no-preference){.forever .row{animation:mq 30s linear infinite}}
+footer{background:var(--ink);color:#fff}
+footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:14px}
+
+@media (max-width:980px){
+  .posters{grid-template-columns:1fr;gap:18px;padding-inline:16px}
+  .poster{min-height:320px;transform:none!important}
+  .lore-grid,.diary,.shop,.sims,.mailgrid,.setgrid{grid-template-columns:1fr}
+  .members{grid-template-columns:1fr;gap:44px}
+  .folders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tickets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diary-ph{right:-6px;top:-60px;width:120px}
+  .paint-ph{right:-4px;bottom:-70px;width:130px}
+  .shop{padding-bottom:40px}
+}
+@media (max-width:620px){
+  .folders,.tickets{grid-template-columns:1fr}
+  .sec{padding-block:76px}
+  .hero{min-height:720px}
+  .hero h1{font-size:clamp(46px,13.4vw,64px)}
+  .hint{left:max(16px,4vw);right:auto;bottom:14px;font-size:19px}
+  .hero-txt{bottom:64px}
+  .pol{--w:100px}
+  .pol.big{--w:136px}
+  .pol.ring{display:none}
+  .pol.stick svg{width:52px;height:52px}
+  .page{padding:36px 22px 26px 52px;font-size:22px}
+  .page::before{left:36px}
+  .canvas{padding:14px}
+  .paint .pbody{grid-template-columns:60px 1fr}
+  .wmp .menu{gap:12px;font-size:13px}
+  .screen{aspect-ratio:4/5}
+  .mailbox{height:380px}
+  .gridposter{padding:10px}
+  .stage-hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .stage-hero .imgbox{position:relative;height:62svh}
+  .stage-hero .ov{background:linear-gradient(0deg,#060608 0%,transparent 40%)}
+  .stage-txt{position:relative;top:auto;transform:none;padding:0 0 10px;margin-top:-80px}
+  .stage-hero img{object-position:72% 50%}
+  .tn{max-width:320px}
+  .setlist{padding:28px 22px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .roll-sticky{position:relative;height:auto;padding-block:90px}
+  .film{overflow-x:auto;max-width:100%;width:auto;margin-left:0}
+}
+</style>
+
+<div class="grainfx" aria-hidden="true"></div>
+
+<div class="boot" id="boot" role="status" aria-label="Loading amina.os" hidden>
+  <div class="boot-in">
+    <div class="boot-logo">amina<span>.os</span></div>
+    <div class="boot-lines" id="bootLines">
+      <div>&gt; loading personality ......... <b>ok</b></div>
+      <div>&gt; mounting github/Aminasssssss .. <b>ok</b></div>
+      <div>&gt; training models ............. <b>ok</b></div>
+      <div>&gt; compiling ambition .......... <b>ok</b></div>
+      <div>&gt; adding glitter .............. <b>ok</b></div>
+    </div>
+    <div class="boot-bar" id="bootBar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="boot-skip">tap to skip ✦</div>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#top">amina z.</a><a href="#lore">lore</a><a href="#roll">camera roll</a><a href="#work">work</a><a href="#pitch">on stage</a><a href="#projects">projects</a><a href="#shop">stack</a><a href="#mail">mail</a>
+</nav>
+
+<!-- HERO: draggable polaroid desk -->
+<header class="hero" id="top">
+  <div class="hero-txt">
+    <div class="tag"><i></i>REC · hi, I'm Amina ✦</div>
+    <h1>I literally always <em>build</em> what I want.</h1>
+    <div class="hero-cap"><b>AMINA ZHUMATAYEVA</b><span>full-stack &amp; ML engineer</span><span>KBTU</span><span>Almaty, KZ</span></div>
+    <div class="btns"><a class="btn hot" href="#projects">see projects</a><a class="btn" href="#mail">hire me</a></div>
+  </div>
+  <div class="hint"><span>drag &amp; throw the photos ✦</span><button type="button" id="shuffle">shuffle ↻</button></div>
+  <div class="desk" id="desk" aria-label="Photo desk">
+    <div class="pol" data-x="14" data-y="16" data-mx="17" data-my="19" data-r="-6" style="--d:0.05s"><div class="pol-in"><div class="ph flashable"><img src="media/levis.jpg" alt="Amina in a grey blazer and Levi’s tee"></div><span class="pc">uni days</span></div></div>
+    <div class="pol" data-x="45" data-y="18" data-mx="83" data-my="20" data-r="5" style="--d:0.15s"><div class="pol-in"><div class="ph flashable"><img src="media/bows.jpg" alt="Amina in sunlight, black top with crystal bows"></div><span class="pc">golden hour</span></div></div>
+    <div class="pol" data-x="82" data-y="17" data-mx="20" data-my="38" data-r="6" style="--d:0.25s"><div class="pol-in"><div class="ph flashable"><img src="media/hanbok.jpg" alt="Amina in a hanbok in Seoul"></div><span class="pc">seoul ♡</span></div></div>
+    <div class="pol" data-x="93" data-y="45" data-mx="84" data-my="40" data-r="-5" style="--d:0.35s"><div class="pol-in"><div class="ph flashable"><img src="media/river.jpg" alt="Amina by the river at night in Seoul"></div><span class="pc">night walks</span></div></div>
+    <div class="pol" data-x="85" data-y="72" data-mx="50" data-my="15" data-r="7" style="--d:0.45s"><div class="pol-in"><div class="ph flashable"><img src="media/polka.jpg" alt="Amina on a night street, looking back"></div><span class="pc">night flash</span></div></div>
+    <div class="pol big" data-x="65" data-y="42" data-mx="52" data-my="33" data-r="-3" style="--d:0.6s"><div class="pol-in"><div class="ph flashable"><img src="media/chair.jpg" alt="Black and white studio portrait of Amina on a chair"></div><span class="pc">studio day</span></div></div>
+    <div class="pol stick ring" data-x="55" data-y="70" data-mx="12" data-my="58" data-r="0" style="--d:.8s"><div class="pol-in"><svg viewBox="0 0 120 120" width="112" height="112" aria-label="Open to work"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="58" fill="#F6E83A"/><text font-family="Archivo, Arial" font-weight="800" font-size="13" letter-spacing="3" fill="#141114"><textPath href="#circ">OPEN TO WORK ✦ OPEN TO WORK ✦ </textPath></text><path d="M60 44l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#FF4FA8"/></svg></div></div>
+    <div class="pol stick" data-x="63" data-y="90" data-mx="90" data-my="49" data-r="-10" style="--d:.9s"><div class="pol-in"><svg viewBox="0 0 24 24" width="74" height="74" aria-hidden="true" style="filter:drop-shadow(2px 4px 0 rgba(0,0,0,.35))"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#FFC6E3"/></svg></div></div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="row"><span>full-stack</span><span>✦</span><span>machine learning</span><span>hackathons</span><span>✦</span><span>pitch decks</span><span>olympiad math</span><span>✦</span><span>Enactus KBTU</span><span>Almaty → Seoul</span><span>✦</span><span>always shipping</span><span>full-stack</span><span>✦</span><span>machine learning</span><span>hackathons</span><span>✦</span><span>pitch decks</span><span>olympiad math</span><span>✦</span><span>Enactus KBTU</span><span>Almaty → Seoul</span><span>✦</span><span>always shipping</span></div></div>
+
+<!-- LORE -->
+<section class="sec lore" id="lore">
+  <div class="wrap">
+    <div class="label">01 · lore</div>
+    <h2 class="h-sec">main character <em>since day one</em></h2>
+    <p class="lore-intro">Same girl, bigger stage. I've loved microphones, hard problems and pretty things since kindergarten. Now it's pitches, ML models and products people use every day.</p>
+    <div class="lore-grid">
+      <div class="tn" data-pop>
+        <span class="tape pk"></span>
+        <div class="tn-frame" id="tnFrame">
+          <img class="now" src="media/stage-face.jpg" alt="Amina pitching at Digital Bridge AI, 2026">
+          <img class="then" src="media/kid-mic.jpg" alt="Little Amina singing with a microphone at a kindergarten party">
+          <div class="tn-line"><span class="tn-knob">↔</span></div>
+          <span class="tn-lab l">THEN</span><span class="tn-lab r">NOW</span>
+          <input type="range" min="0" max="100" value="50" id="tnRange" aria-label="Slide to compare little Amina and Amina today">
+        </div>
+        <div class="tn-cap">first mic → Digital Bridge AI</div>
+      </div>
+      <div class="cam" data-pop style="--dl:.12s">
+        <div class="cam-body">
+          <div class="cam-top"><b>AMINA-CAM</b><span>HI8 · archive</span></div>
+          <div class="cam-screen flashable" id="camScreen">
+            <div class="fill" id="camFill" style="background-image:url(media/kid-tiara.jpg)"></div><img id="camImg" src="media/kid-tiara.jpg" alt="Little Amina in a tiara">
+            <div class="cam-ui" aria-hidden="true"><span class="rec">● REC</span><span class="tc" id="tc">00:00:00</span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><span class="mode">PLAY ▶ SP</span><span class="bat">▮▮▮▯</span></div>
+          </div>
+        </div>
+        <div class="cam-cap" id="camCap" aria-live="polite">princess era: already the main character</div>
+        <div class="cam-thumbs" id="camThumbs">
+          <button type="button" data-i="0" aria-pressed="true" style="--r:-4deg" aria-label="Tiara"><img src="media/kid-tiara.jpg" alt=""></button>
+          <button type="button" data-i="1" aria-pressed="false" style="--r:3deg" aria-label="Birthday cake"><img src="media/kid-cake.jpg" alt=""></button>
+          <button type="button" data-i="2" aria-pressed="false" style="--r:-2deg" aria-label="White bows"><img src="media/kid-bows.jpg" alt=""></button>
+          <button type="button" data-i="3" aria-pressed="false" style="--r:5deg" aria-label="Lilac party"><img src="media/kid-lilac.jpg" alt=""></button>
+          <button type="button" data-i="4" aria-pressed="false" style="--r:-5deg" aria-label="Yellow costume"><img src="media/kid-yellow.jpg" alt=""></button>
+          <button type="button" data-i="5" aria-pressed="false" style="--r:2deg" aria-label="Winter coat"><img src="media/kid-penguin.jpg" alt=""></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wallsec" aria-label="Posters">
+  <div class="posters">
+    <div class="poster blk" data-pop><div class="pt">full-stack by day,<br>ML by night</div><div class="ps">KBTU · INFORMATION SYSTEMS</div></div>
+    <div class="poster pnk" data-pop style="--dl:.1s"><img src="media/park.jpg" alt=""><div class="pt">busy being<br>that engineer</div><div class="ps"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style="display:block;margin:0 auto"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#fff"/></svg></div></div>
+    <div class="poster ylw" data-pop style="--dl:.2s"><div class="pt">forever<span>curious</span></div><div class="ps">NEW PROJECTS AT GITHUB.COM/AMINASSSSSS</div></div>
+  </div>
+</section>
+
+<section class="sec diarysec" id="diary">
+  <div class="wrap diary">
+    <div class="cover" data-pop>
+      <div class="letters" aria-label="Dear diary"><div><span class="cl">D</span><span class="cl">E</span><span class="cl">A</span><span class="cl">R</span></div><div><span class="cl">D</span><span class="cl">i</span><span class="cl">A</span><span class="cl">R</span><span class="cl">Y</span></div></div>
+      <svg class="stk paperstar" style="left:6%;top:8%" width="86" height="86" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#F6E83A"/></svg>
+      <svg class="stk paperstar" style="right:8%;bottom:9%" width="74" height="74" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#F6E83A"/></svg>
+      <div class="stk gem" style="--s:34px;--g1:#7fe0ff;--g2:#1e8fc9;left:14%;top:30%"></div>
+      <div class="stk gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:16%;top:12%"></div>
+      <div class="stk gem" style="--s:40px;--g1:#ff6b6b;--g2:#a10d1d;left:20%;bottom:16%"></div>
+      <div class="stk gem" style="--s:24px;--g1:#c9ff8a;--g2:#4c9a12;right:30%;bottom:8%"></div>
+      <div class="stk gem" style="--s:22px;--g1:#d9b8ff;--g2:#6a2fc2;right:8%;top:42%"></div>
+      <svg class="stk" style="left:24%;bottom:28%" width="160" height="22" viewBox="0 0 160 22" aria-hidden="true"><path d="M2 11 Q12 1 22 11 T42 11 T62 11 T82 11 T102 11 T122 11 T142 11 T158 11" fill="none" stroke="#3E4FC4" stroke-width="4" stroke-linecap="round"/></svg>
+      <svg class="stk" style="left:66%;top:22%" width="44" height="40" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 019-3 5 5 0 019 3c0 6.4-9 12-9 12z" fill="#B85BD6" opacity=".8"/></svg>
+    </div>
+    <div class="pagewrap" data-pop style="--dl:.12s">
+      <div class="diary-ph"><span class="tape"></span><div class="ph flashable"><img src="media/gingham.jpg" alt="Amina selfie in a café"></div><span>me ♡</span></div>
+      <div class="page">
+        <div class="spiral" aria-hidden="true"></div>
+        <div class="date">entry #01 · Almaty</div>
+        <p>dear diary, my name is Amina and I study <span class="hl">Information Systems at KBTU</span>.</p>
+        <p>I grew up solving olympiad math, so hard problems are my comfort zone.</p>
+        <p>Now I solve them with <span class="hl">machine learning and backend</span>.</p>
+        <p>At work I build real products for logistics, and people use them every day.</p>
+        <p>After classes: hackathons, pitches, Enactus, and too many fashion boards on Pinterest.</p>
+        <p>I learn fast, I love teams, and I want things to <span class="hl">look good, not only work</span>. ♡</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sched" data-pop>
+      <span class="tape"></span>
+      <div class="sched-hd"><b>now <em>enrolled</em> ✦</b><span>KBTU · fall 2026</span></div>
+      <div class="subjs">
+        <div class="subj" style="--sc:#FFC6E3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><div><h4>Cybersecurity</h4><small>security · threats · defense</small></div></div>
+        <div class="subj" style="--sc:#C4D9F2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg><div><h4>Software Engineering</h4><small>design · process · quality</small></div></div>
+        <div class="subj" style="--sc:#F6E83A"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16l3-4 3 2 5-7"/></svg><div><h4>Data Mining</h4><small>patterns · clustering · models</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMERA ROLL -->
+<section class="roll" id="roll" aria-label="Camera roll">
+  <div class="roll-sticky">
+    <div class="wrap roll-head">
+      <div class="label">02 · camera roll</div>
+      <h2 class="h-sec">life <em>outside</em> the IDE</h2>
+    </div>
+    <div class="film" id="film">
+      <figure class="frame"><span class="fn">01A ▸ KODAK 400</span><div class="ph flashable"><img src="media/river.jpg" alt="Amina by the river at night in Seoul" loading="lazy"></div><figcaption>seoul · night river</figcaption></figure>
+      <figure class="frame"><span class="fn">02A ▸</span><div class="ph flashable"><img src="media/hanbok.jpg" alt="Amina in a hanbok in Seoul" loading="lazy"></div><figcaption>seoul · hanbok day</figcaption></figure>
+      <figure class="frame"><span class="fn">03A ▸</span><div class="ph flashable"><img src="media/locks.jpg" alt="Amina at night by love locks" loading="lazy"></div><figcaption>seoul · love locks</figcaption></figure>
+      <figure class="frame"><span class="fn">04A ▸</span><div class="ph flashable"><img src="media/park.jpg" alt="Amina in a park at golden hour" loading="lazy"></div><figcaption>golden hour in the park</figcaption></figure>
+      <figure class="frame wide"><span class="fn">05A ▸</span><div class="ph flashable"><img src="media/mosaic2.jpg" alt="Amina in front of a mosaic wall" loading="lazy"></div><figcaption>mosaic walls</figcaption></figure>
+      <figure class="frame"><span class="fn">06A ▸</span><div class="ph flashable"><img src="media/orange.jpg" alt="Amina in an amber-lit café" loading="lazy"></div><figcaption>amber café</figcaption></figure>
+      <figure class="frame"><span class="fn">07A ▸</span><div class="ph flashable"><img src="media/polka.jpg" alt="Amina on a night street, looking back" loading="lazy"></div><figcaption>night flash</figcaption></figure>
+      <figure class="frame"><span class="fn">08A ▸</span><div class="ph flashable"><img src="media/chair.jpg" alt="Black and white studio portrait of Amina" loading="lazy"></div><figcaption>studio day</figcaption></figure>
+      <figure class="frame"><span class="fn">09A ▸</span><div class="ph flashable"><img src="media/green.jpg" alt="Amina in a café with green shelves" loading="lazy"></div><figcaption>green shelves café</figcaption></figure>
+      <figure class="frame"><span class="fn">10A ▸</span><div class="ph flashable"><img src="media/bows.jpg" alt="Amina in sunlight with crystal bows" loading="lazy"></div><figcaption>crystal bows</figcaption></figure>
+      <figure class="frame wide"><span class="fn">11A ▸</span><div class="ph flashable"><img src="media/autumn.jpg" alt="Amina selfie in autumn mountains" loading="lazy"></div><figcaption>autumn up in the hills</figcaption></figure>
+      <figure class="frame"><span class="fn">12A ▸</span><div class="ph flashable"><img src="media/painting.jpg" alt="Amina painting at an art café" loading="lazy"></div><figcaption>art café, my landscape</figcaption></figure>
+      <figure class="frame"><span class="fn">13A ▸</span><div class="ph flashable"><img src="media/umbrella.jpg" alt="Amina with an umbrella in a lit garden" loading="lazy"></div><figcaption>rainy garden lights</figcaption></figure>
+      <figure class="frame"><span class="fn">14A ▸</span><div class="ph flashable"><img src="media/olive.jpg" alt="Amina in an olive sweater in a café" loading="lazy"></div><figcaption>soft afternoon</figcaption></figure>
+      <figure class="frame"><span class="fn">15A ▸</span><div class="ph flashable"><img src="media/amina.jpg" alt="Amina at an event in red light" loading="lazy"></div><figcaption>red light event</figcaption></figure>
+      <figure class="frame wide"><span class="fn">16A ▸</span><div class="ph flashable"><img src="media/lake.jpg" alt="Amina by a mountain lake in a cap" loading="lazy"></div><figcaption>lake day, white tee</figcaption></figure>
+      <figure class="frame"><span class="fn">17A ▸</span><div class="ph flashable"><img src="media/floral.jpg" alt="Amina in a gold floral top" loading="lazy"></div><figcaption>gold florals</figcaption></figure>
+      <figure class="frame"><span class="fn">18A ▸</span><div class="ph flashable"><img src="media/levis.jpg" alt="Amina in a grey blazer" loading="lazy"></div><figcaption>uni days</figcaption></figure>
+      <figure class="frame"><span class="fn">19A ▸</span><div class="ph flashable"><img src="media/amber.jpg" alt="Amina laughing in a café" loading="lazy"></div><figcaption>laughing too loud</figcaption></figure>
+      <figure class="frame"><span class="fn">20A ▸</span><div class="ph flashable"><img src="media/mosaic.jpg" alt="Amina in a mosaic booth" loading="lazy"></div><figcaption>paper chains &amp; mosaics</figcaption></figure>
+      <figure class="frame"><span class="fn">21A ▸</span><div class="ph flashable"><img src="media/sunny.jpg" alt="Amina on a sunny street" loading="lazy"></div><figcaption>sunny blazer day</figcaption></figure>
+      <figure class="frame wide"><span class="fn">22A ▸</span><div class="ph flashable"><img src="media/cardigan.jpg" alt="Amina in a grey cardigan in a café" loading="lazy"></div><figcaption>grey cardigan season</figcaption></figure>
+      <figure class="frame"><span class="fn">23A ▸</span><div class="ph flashable"><img src="media/wallpaper.jpg" alt="Amina by vintage wallpaper" loading="lazy"></div><figcaption>vintage wallpaper</figcaption></figure>
+      <figure class="frame"><span class="fn">24A ▸</span><div class="ph flashable"><img src="media/gingham.jpg" alt="Amina in a café, black top" loading="lazy"></div><figcaption>café selfie</figcaption></figure>
+      <figure class="frame"><span class="fn">25A ▸</span><div class="ph flashable"><img src="media/pizza.jpg" alt="Amina at Pizza Pitch" loading="lazy"></div><figcaption>pizza pitch night</figcaption></figure>
+      <figure class="frame"><span class="fn">26A ▸</span><div class="ph flashable"><img src="media/yellowcafe.jpg" alt="Amina at dinner under yellow lights" loading="lazy"></div><figcaption>yellow lights dinner</figcaption></figure>
+      <figure class="frame"><span class="fn">27A ▸</span><div class="ph flashable"><img src="media/car.jpg" alt="Amina in a car with wired earphones" loading="lazy"></div><figcaption>wired earphones forever</figcaption></figure>
+      <figure class="frame"><span class="fn">28A ▸</span><div class="ph flashable"><img src="media/beanie.jpg" alt="Amina in a studded beanie" loading="lazy"></div><figcaption>studded beanie</figcaption></figure>
+      <figure class="frame wide"><span class="fn">29A ▸</span><div class="ph flashable"><img src="media/stage.jpg" alt="Amina pitching on the AI &amp; Digital Bridge stage" loading="lazy"></div><figcaption>on stage · digital bridge</figcaption></figure>
+      <figure class="frame"><span class="fn">30A ▸</span><div class="ph flashable"><img src="media/rug.jpg" alt="Amina on a checker rug" loading="lazy"></div><figcaption>checker floors</figcaption></figure>
+      <figure class="frame"><span class="fn">31A ▸</span><div class="ph flashable"><img src="media/exit.jpg" alt="Amina in a blazer by an exit sign" loading="lazy"></div><figcaption>blazer era</figcaption></figure>
+      <div class="roll-end">end of<br>roll ✦</div>
+    </div>
+    <div class="wrap"><div class="roll-hint">keep scrolling, the film moves →</div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="sec chrome" id="work">
+  <div class="wrap">
+    <div class="label">03 · now playing</div>
+    <h2 class="h-sec">things I build <em>at work</em></h2>
+    <div style="height:40px"></div>
+    <div class="wmp" data-pop>
+      <div class="title"><span class="ico"></span><span>Windows Media Player</span><span class="sp"></span><span class="wbtn">–</span><span class="wbtn">□</span><span class="wbtn x">×</span></div>
+      <div class="menu"><span>File</span><span>View</span><span>Play</span><span>Tools</span><span>Help</span></div>
+      <div class="screenwrap">
+        <div class="seekline"></div>
+        <div class="screen">
+          <div class="scr-bg" aria-hidden="true"><span id="scrNum">01</span></div>
+          <div class="viz" aria-hidden="true" id="viz"></div>
+          <div class="scr">
+            <div class="k" id="sk">track 01 · LINKER LOGISTICS</div>
+            <h3 id="sh">Truckdriver+ app</h3>
+            <p id="sp">A B2B mobile app for international truck carriers in five Central Asian countries.</p>
+            <div class="tg" id="stg"></div>
+          </div>
+        </div>
+        <div class="status"><span id="st">Ready</span><span>Full-stack &amp; ML Developer · 2025 - now</span></div>
+      </div>
+      <div class="controls">
+        <button class="cbtn" type="button" id="playBtn" aria-label="Play next track"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#8a2c5e"/></svg></button>
+        <button class="cbtn sm" type="button" id="prevBtn" aria-label="Previous track"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M20 5L9 12l11 7z" fill="#8a2c5e" stroke="#8a2c5e" stroke-width="2"/></svg></button>
+        <button class="cbtn sm" type="button" id="nextBtn" aria-label="Next track"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M4 5l11 7-11 7z" fill="#8a2c5e" stroke="#8a2c5e" stroke-width="2"/></svg></button>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+      <div class="playlist">
+        <button class="trk" type="button" aria-pressed="true" data-i="0"><span class="n">01</span><span><b>Truckdriver+ app</b><small>B2B mobile app for truck carriers</small></span><span class="d">6 mo</span></button>
+        <button class="trk" type="button" aria-pressed="false" data-i="1"><span class="n">02</span><span><b>CRM × government portals</b><small>integrations and e-signature</small></span><span class="d">live</span></button>
+        <button class="trk" type="button" aria-pressed="false" data-i="2"><span class="n">03</span><span><b>AI document recognition</b><small>local vision-language model</small></span><span class="d">live</span></button>
+        <button class="trk" type="button" aria-pressed="false" data-i="3"><span class="n">04</span><span><b>Transfer logistics platform</b><small>ride-hailing style app</small></span><span class="d">loading…</span></button>
+      </div>
+    </div>
+    <div class="members">
+      <div class="mcard" data-pop><div class="mt">MEMBER<br>CARD</div><div class="who">Enactus KBTU</div><p>Full-stack developer on Kariyer Kz, a career platform for students: auth, job listings, application tracking. Angular + Django REST, agile team.</p></div>
+      <div class="mcard" data-pop style="--dl:.1s"><div class="mt">TECH<br>LEAD</div><div class="who">3 projects at once</div><p>Led ML, web and OOP university projects: architecture and code review across the teams.</p></div>
+      <div class="mcard" data-pop style="--dl:.2s"><div class="mt">SIDE<br>QUEST</div><div class="who">tutor</div><p>In the evenings I teach math and English to school students.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PITCH -->
+<section class="stage" id="pitch">
+  <div class="stage-hero">
+    <div class="imgbox"><img src="media/stage.jpg" alt="Amina pitching Truckdriver+ on the AI &amp; Digital Bridge stage, with her face on the big screen"><div class="ov"></div></div>
+    <div class="stage-txt">
+      <div class="label">04 · on stage</div>
+      <h2>3 minutes.<br><em>one stage.</em><br>go.</h2>
+      <div class="timer" id="timer" aria-live="off">03:00</div>
+      <div class="timer-cap"><i></i>live pitch clock · AI &amp; Digital Bridge 2026</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="setgrid">
+      <div class="setlist" data-pop>
+        <span class="tape"></span><span class="tape r pk"></span>
+        <h3>SETLIST ✦ tour 2025–26</h3>
+        <div class="sub">stages, pitches &amp; data battles</div>
+        <ol>
+          <li><div><b>AI &amp; Digital Bridge · AI Awards 2026</b><span>Truckdriver+: the driver speaks, AI files it</span></div></li>
+          <li><div><b>Astana Hub Battle</b><span>Truckdriver+ · Growth Engine</span></div></li>
+          <li><div><b>Pizza Pitch</b><span>a 3-minute startup pitch to investors</span></div></li>
+          <li><div><b>Mastercard Data Quest 2026</b><span>ML ensemble + live demo</span></div></li>
+          <li><div><b>hackathons &amp; case championships</b><span>many, many weekends</span></div></li>
+        </ol>
+      </div>
+      <div class="pz" data-pop style="--dl:.15s"><span class="tape bl"></span><div class="ph flashable"><img src="media/pizza.jpg" alt="Amina at Pizza Pitch holding a participant certificate"></div><span>pizza pitch night 🍕</span></div>
+    </div>
+  </div>
+  <div class="wrap olys">
+    <div class="label">olympiad era</div>
+    <h3>before the stages, there was math</h3>
+    <div class="tickets">
+      <div class="ticket" data-pop style="--tc:#E3D2FA"><div class="tt">OLYMPIAD · 2023</div><div class="tb">3rd place</div><div class="tw">Republican Math Olympiad</div><div class="tn">Kazakhstan</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+      <div class="ticket" data-pop style="--tc:#F7A9CF;--dl:.08s"><div class="tt">OLYMPIAD · 2023</div><div class="tb">2nd place</div><div class="tw">Iranian Geometry Olympiad</div><div class="tn">international</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+      <div class="ticket" data-pop style="--tc:#F6E83A;--dl:.16s"><div class="tt">OLYMPIAD · 2022-23</div><div class="tb">2nd × 2</div><div class="tw">Regional Math Olympiad</div><div class="tn">two years in a row</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+      <div class="ticket" data-pop style="--tc:#C4D9F2;--dl:.24s"><div class="tt">DEBATE</div><div class="tb">finalist</div><div class="tw">Scholar’s Cup</div><div class="tn">English debate · Owlypia</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+    </div>
+    <p class="note">+ a page in the republican book of talented youth «Жас дарын»</p>
+  </div>
+</section>
+
+<section class="starband" aria-label="Forever young">
+  <img src="media/lake.jpg" alt="">
+  <svg class="mask" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0 H1200 V420 H0 Z M110.0 36.0 L119.0 57.6 L142.3 59.5 L124.6 74.7 L130.0 97.5 L110.0 85.3 L90.0 97.5 L95.4 74.7 L77.7 59.5 L101.0 57.6 Z M270.0 270.0 L277.9 289.1 L298.5 290.7 L282.8 304.2 L287.6 324.3 L270.0 313.5 L252.4 324.3 L257.2 304.2 L241.5 290.7 L262.1 289.1 Z M420.0 86.0 L426.3 101.3 L442.8 102.6 L430.3 113.3 L434.1 129.4 L420.0 120.8 L405.9 129.4 L409.7 113.3 L397.2 102.6 L413.7 101.3 Z M560.0 310.0 L570.6 335.4 L598.0 337.6 L577.1 355.6 L583.5 382.4 L560.0 368.0 L536.5 382.4 L542.9 355.6 L522.0 337.6 L549.4 335.4 Z M760.0 52.0 L767.4 69.8 L786.6 71.3 L772.0 83.9 L776.5 102.7 L760.0 92.6 L743.5 102.7 L748.0 83.9 L733.4 71.3 L752.6 69.8 Z M880.0 266.0 L889.0 287.6 L912.3 289.5 L894.6 304.7 L900.0 327.5 L880.0 315.3 L860.0 327.5 L865.4 304.7 L847.7 289.5 L871.0 287.6 Z M1060.0 112.0 L1070.1 136.2 L1096.1 138.3 L1076.3 155.3 L1082.3 180.7 L1060.0 167.1 L1037.7 180.7 L1043.7 155.3 L1023.9 138.3 L1049.9 136.2 Z M190.0 170.0 L195.3 182.7 L209.0 183.8 L198.6 192.8 L201.8 206.2 L190.0 199.0 L178.2 206.2 L181.4 192.8 L171.0 183.8 L184.7 182.7 Z M980.0 360.0 L985.3 372.7 L999.0 373.8 L988.6 382.8 L991.8 396.2 L980.0 389.0 L968.2 396.2 L971.4 382.8 L961.0 373.8 L974.7 372.7 Z M320.0 43.0 L324.5 53.8 L336.2 54.7 L327.3 62.4 L330.0 73.8 L320.0 67.7 L310.0 73.8 L312.7 62.4 L303.8 54.7 L315.5 53.8 Z M660.0 199.0 L664.2 209.2 L675.2 210.1 L666.8 217.2 L669.4 227.9 L660.0 222.2 L650.6 227.9 L653.2 217.2 L644.8 210.1 L655.8 209.2 Z" fill="#FFB8DA" fill-rule="evenodd"/></svg>
+  <div class="bandtext">forever young<span>forever building</span></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec mag" id="projects">
+  <div class="wrap">
+    <div class="masthead"><div class="mt">the <em>projects</em> issue</div><div class="issue">05 · amina.os magazine<br>12 repos · ML, MLOps, full-stack<br>github.com/Aminasssssss</div></div>
+    <div class="gridposter" id="gp">
+      <div class="gp-inner">
+        <img src="media/autumn.jpg" alt="">
+        <div class="gw" style="left:calc(100%/16*8);top:calc(100%/8*1);width:calc(100%/16*8)"><span style="--i:0">P</span><span style="--i:1">R</span><span style="--i:2">O</span><span style="--i:3">J</span><span style="--i:4">E</span><span style="--i:5">C</span><span style="--i:6">T</span><span style="--i:7">S</span></div>
+        <div class="gw" style="left:calc(100%/16*13);top:calc(100%/8*2);width:calc(100%/16*2)"><span style="--i:8">O</span><span style="--i:9">F</span></div>
+        <div class="gw" style="left:calc(100%/16*10);top:calc(100%/8*4);width:calc(100%/16*2)"><span style="--i:10">M</span><span style="--i:11">Y</span></div>
+        <div class="gw" style="left:calc(100%/16*9);top:calc(100%/8*6);width:calc(100%/16*6)"><span style="--i:12">D</span><span style="--i:13">R</span><span style="--i:14">E</span><span style="--i:15">A</span><span style="--i:16">M</span><span style="--i:17">S</span></div>
+        <div class="gp-year" style="left:calc(100%/16*13.2);top:calc(100%/8*7.25)">/2026</div>
+      </div>
+    </div>
+    <div class="tabrow">
+      <div class="ftabs" role="group" aria-label="Filter projects">
+        <button class="ftab" type="button" data-f="all" aria-pressed="true">all files</button>
+        <button class="ftab" type="button" data-f="ml" aria-pressed="false">ML &amp; data</button>
+        <button class="ftab" type="button" data-f="ops" aria-pressed="false">MLOps</button>
+        <button class="ftab" type="button" data-f="web" aria-pressed="false">full-stack</button>
+        <span class="ftab ctab done" title="KBTU course, completed">Networks ✓ passed</span>
+      </div>
+    </div>
+    <div class="folders">
+      <div class="folder" data-c="ml" style="--fc:#F7C3DC"><div class="back" data-tab="ML-Process-Optimizer"></div><span class="stat">Tech Lead</span><div class="sheet"><h3>Predictive maintenance</h3><p>Anomaly detection on real Tengizchevroil sensor data to catch equipment problems early.</p></div><div class="front"><div class="tg"><span>anomaly detection</span><span>time series</span></div><a href="https://github.com/Aminasssssss/ML-Process-Optimizer" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="ml" style="--fc:#C4D9F2"><div class="back" data-tab="mastercard-data-quest"></div><span class="clipper" aria-hidden="true"></span><div class="sheet"><h3>Hidden entrepreneurs</h3><p>Mastercard Data Quest 2026: one-class ensemble of six methods on 48 features, from Isolation Forest to a PyTorch autoencoder.</p></div><div class="front"><div class="tg"><span>PyTorch</span><span>ensemble</span></div><a href="https://mastercard.streamlit.app" target="_blank" rel="noopener">live demo ↗</a></div></div>
+      <div class="folder" data-c="ops" style="--fc:#F3E2B5"><div class="back" data-tab="telecom-customer-intelligence"></div><span class="stat">44 tests</span><div class="sheet"><h3>Telecom customer intelligence</h3><p>Segmentation, churn prediction and tariff recommendations with drift detection and CI/CD.</p></div><div class="front"><div class="tg"><span>FastAPI</span><span>MLflow</span><span>K8s</span></div><a href="https://github.com/Aminasssssss/telecom-customer-intelligence" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="ops" style="--fc:#CDEEE8"><div class="back" data-tab="data-engineering-pipeline"></div><div class="sheet"><h3>KZT exchange rate forecast</h3><p>From the National Bank of Kazakhstan API to forecasts, with Airflow and dbt.</p></div><div class="front"><div class="tg"><span>Airflow</span><span>dbt</span><span>PostgreSQL</span></div><a href="https://github.com/Aminasssssss/data-engineering-pipeline" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="ml" style="--fc:#E3D2FA"><div class="back" data-tab="realtime-anomaly-detection"></div><span class="clipper" aria-hidden="true"></span><div class="sheet"><h3>Real-time anomaly detection</h3><p>NASA SMAP telemetry with an LSTM autoencoder, Isolation Forest and One-Class SVM.</p></div><div class="front"><div class="tg"><span>LSTM</span><span>PyTorch</span></div><a href="https://github.com/Aminasssssss/realtime-anomaly-detection" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="ops" style="--fc:#F7C3DC"><div class="back" data-tab="AutoML_Platform"></div><div class="sheet"><h3>AutoML platform</h3><p>Trains and compares six models, explains them with SHAP and exports PDF reports.</p></div><div class="front"><div class="tg"><span>MLflow</span><span>SHAP</span></div><a href="https://github.com/Aminasssssss/AutoML_Platform" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="ops" style="--fc:#C4D9F2"><div class="back" data-tab="Breast_Cancer_Prediction_API"></div><span class="stat">F1 95.83% · AUC 99.37%</span><div class="sheet"><h3>Medical prediction API</h3><p>Production-style ML API with a Streamlit front end and MLflow tracking.</p></div><div class="front"><div class="tg"><span>FastAPI</span><span>Docker</span></div><a href="https://github.com/Aminasssssss/Breast_Cancer_Prediction_API" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="web" style="--fc:#F3E2B5"><div class="back" data-tab="travel-planner"></div><span class="stat">552 places · 22 cities</span><div class="sheet"><h3>Travel Planner KZ</h3><p>Trip planner for Kazakhstan with kNN recommendations and a genetic algorithm for the route.</p></div><div class="front"><div class="tg"><span>Angular</span><span>Django</span></div><a href="https://github.com/Aminasssssss/travel-planner" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="ml" style="--fc:#CDEEE8"><div class="back" data-tab="Driver-Drowsiness-System"></div><div class="sheet"><h3>Drowsiness detection</h3><p>A real-time camera system that warns a driver who is falling asleep.</p></div><div class="front"><div class="tg"><span>OpenCV</span><span>dlib</span></div><a href="https://github.com/Aminasssssss/Driver-Drowsiness-System" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="web" style="--fc:#E3D2FA"><div class="back" data-tab="kariyer-kz"></div><span class="clipper" aria-hidden="true"></span><div class="sheet"><h3>Kariyer Kz</h3><p>Career platform for KBTU students, built with Enactus: auth, job listings, application tracking.</p></div><div class="front"><div class="tg"><span>Angular 21</span><span>Django REST</span></div></div></div>
+      <div class="folder" data-c="web" style="--fc:#F7C3DC"><div class="back" data-tab="kbtu-university-system"></div><div class="sheet"><h3>University system</h3><p>8 user roles, 4 design patterns and three interface languages.</p></div><div class="front"><div class="tg"><span>Java</span><span>OOP</span></div><a href="https://github.com/Aminasssssss/kbtu-university-system" target="_blank" rel="noopener">open repo ↗</a></div></div>
+      <div class="folder" data-c="ops" style="--fc:#C4D9F2"><div class="back" data-tab="telecom-churn-mlops"></div><div class="sheet"><h3>Churn with CI/CD</h3><p>End-to-end churn model from training to API with experiment tracking and pipelines.</p></div><div class="front"><div class="tg"><span>scikit-learn</span><span>FastAPI</span></div><a href="https://github.com/Aminasssssss/telecom-churn-mlops" target="_blank" rel="noopener">open repo ↗</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec shopsec" id="shop">
+  <div class="wrap">
+    <div class="label">06 · checkout</div>
+    <h2 class="h-sec">my stack, <em>itemized</em></h2>
+    <div style="height:56px"></div>
+    <div class="shop">
+      <div class="receipt" data-pop>
+        <div class="hd">AMINA.OS STORE</div>
+        <div class="sub">Almaty, KZ · open 24/7 · cashier: Amina</div>
+        <hr>
+        <div class="cat">ML &amp; AI</div>
+        <div class="ln"><b>Python</b><span class="dots"></span><span>main</span></div>
+        <div class="ln"><b>PyTorch</b><span class="dots"></span><span>deep learning</span></div>
+        <div class="ln"><b>scikit-learn · XGBoost</b><span class="dots"></span><span>classic ML</span></div>
+        <div class="ln"><b>OpenCV</b><span class="dots"></span><span>vision</span></div>
+        <div class="ln"><b>local LLMs · Ollama</b><span class="dots"></span><span>on-prem AI</span></div>
+        <div class="cat">BACKEND</div>
+        <div class="ln"><b>FastAPI · Django REST</b><span class="dots"></span><span>APIs</span></div>
+        <div class="ln"><b>Node.js · Express</b><span class="dots"></span><span>services</span></div>
+        <div class="ln"><b>PostgreSQL</b><span class="dots"></span><span>data</span></div>
+        <div class="ln"><b>Playwright</b><span class="dots"></span><span>automation</span></div>
+        <div class="cat">FRONTEND</div>
+        <div class="ln"><b>Angular · React</b><span class="dots"></span><span>UI</span></div>
+        <div class="ln"><b>TypeScript</b><span class="dots"></span><span>typed</span></div>
+        <div class="cat">DATA &amp; MLOPS</div>
+        <div class="ln"><b>MLflow · Airflow · dbt</b><span class="dots"></span><span>pipelines</span></div>
+        <div class="ln"><b>Docker · Kubernetes</b><span class="dots"></span><span>ship it</span></div>
+        <div class="ln"><b>GitHub Actions</b><span class="dots"></span><span>CI/CD</span></div>
+        <hr>
+        <div class="tot"><span>TOTAL</span><span>1 full-stack ML engineer</span></div>
+        <div class="bc2"></div>
+        <div class="thx">THANK YOU FOR HIRING ♡ COME AGAIN</div>
+      </div>
+      <div class="paint" data-pop style="--dl:.12s;position:relative">
+        <div class="paint-ph"><span class="tape pk"></span><div class="ph flashable"><img src="media/painting.jpg" alt="Amina painting a landscape at an art café"></div><span>yes, I actually paint</span></div>
+        <div class="ptitle"><span>untitled - Paint</span><span class="sp"></span><span class="pbtn">–</span><span class="pbtn">□</span><span class="pbtn x">×</span></div>
+        <div class="pmenu"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Colors</span><span>Help</span></div>
+        <div class="pbody">
+          <div class="tools" aria-hidden="true"><i>✦</i><i>▭</i><i>⌫</i><i>◐</i><i>✎</i><i class="on">✐</i><i>A</i><i>⌇</i><i>╲</i><i>∿</i><i>▢</i><i>◯</i></div>
+          <div class="canvas">
+            <div class="head">my creative side ✦</div>
+            <div class="tile"><div class="box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="5" fill="#fff" stroke="#141114" stroke-width="2.5"/><path d="M20 18l10 6-10 6z" fill="#FF4FA8"/></svg></div><b>No 001</b><span>SMM &amp; Reels</span></div>
+            <div class="tile"><div class="box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="4" fill="#fff" stroke="#141114" stroke-width="2.5"/><path d="M9 34l10-11 7 7 5-5 8 9z" fill="#FFC6E3" stroke="#141114" stroke-width="2"/><circle cx="33" cy="17" r="3.5" fill="#F6E83A" stroke="#141114" stroke-width="2"/></svg></div><b>No 002</b><span>AI visuals &amp; video</span></div>
+            <div class="tile"><div class="box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="25" rx="3" fill="#fff" stroke="#141114" stroke-width="2.5"/><path d="M24 33v9M16 42h16" stroke="#141114" stroke-width="2.5" stroke-linecap="round"/><path d="M12 26l7-7 5 4 9-9" fill="none" stroke="#FF4FA8" stroke-width="2.5" stroke-linecap="round"/></svg></div><b>No 003</b><span>pitch decks</span></div>
+            <div class="tile"><div class="box"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7l7 5 7-5 11 7-5 8-4-2v21H15V20l-4 2-5-8z" fill="#fff" stroke="#141114" stroke-width="2.5" stroke-linejoin="round"/></svg></div><b>No 004</b><span>fashion &amp; branding</span></div>
+          </div>
+        </div>
+        <div class="palette" aria-hidden="true"><i style="background:#FFC6E3"></i><i style="background:#fff"></i><i style="background:#C8C2B8"></i><i style="background:#6B5360"></i><i style="background:#DCE7F7"></i><i style="background:#FF4FA8"></i><i style="background:#6A0F2E"></i><i style="background:#111"></i><i style="background:#C8BFA9"></i><i style="background:#4A3A30"></i><i style="background:#7A1033"></i><i style="background:#F6E83A"></i><i style="background:#B5D43F"></i><i style="background:#CDEEE8"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec simsec">
+  <div class="wrap sims">
+    <div>
+      <div class="simsphoto" data-pop>
+        <svg class="plumbob" viewBox="0 0 64 110" aria-hidden="true"><defs><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9FFA0"/><stop offset=".5" stop-color="#34D84A"/><stop offset="1" stop-color="#0E8A2A"/></linearGradient></defs><path d="M32 2 L62 50 L32 108 L2 50 Z" fill="url(#pb)"/><path d="M32 2 L32 108 M2 50 L62 50" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M32 2 L46 50 L32 108" fill="rgba(255,255,255,.2)"/></svg>
+        <div class="ph flashable"><img src="media/umbrella.jpg" alt="Amina with an umbrella in a garden"></div>
+        <div id="pills">
+          <a class="pill" href="#mail" style="left:-12%;top:18%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="#FF4FA8"/></svg>Hire Amina</a>
+          <a class="pill" href="#projects" style="right:-12%;top:26%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#7FA8FF"/></svg>Open projects</a>
+          <a class="pill" href="https://github.com/Aminasssssss" target="_blank" rel="noopener" style="left:-10%;top:46%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3" fill="none" stroke="#141114" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Push to GitHub</a>
+          <a class="pill" href="#work" style="right:-14%;top:58%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="#B85BD6"/></svg>Go to work</a>
+          <button class="pill" type="button" id="sleepBtn" style="left:-6%;top:74%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="#7FA8FF"/></svg>Sleep</button>
+        </div>
+      </div>
+    </div>
+    <div class="simstext">
+      <div class="label">07 · choose an action</div>
+      <div class="big2">what should <em>Amina</em> do next?</div>
+      <p>Pick an action. Most of them end with a new project, and one of them never happens.</p>
+      <div class="needs" aria-label="Amina's needs">
+        <div class="need">Curiosity<div><i style="--v:96%"></i></div></div>
+        <div class="need">Ambition<div><i style="--v:100%"></i></div></div>
+        <div class="need">Style<div><i style="--v:92%"></i></div></div>
+        <div class="need">Teamwork<div><i style="--v:88%"></i></div></div>
+        <div class="need">Coffee<div><i style="--v:74%"></i></div></div>
+        <div class="need lo">Sleep<div><i style="--v:18%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mailsec contact" id="mail">
+  <div class="wrap mailgrid">
+    <div class="mailbox" aria-hidden="true" data-pop>
+      <div class="mb-sheet">mail<small>write a letter to Amina about an internship, a freelance project or a hackathon team</small></div>
+      <div class="mb-tall">mail</div>
+      <div class="mb-grey"><b>24/7</b><br>always open to new ideas, collabs and teams</div>
+      <div class="mb-pink">MAILBOX<br>SERVICE</div>
+      <div class="mb-env"><div class="stamp"><img src="media/sunny.jpg" alt=""></div>aminazhumataeva6@gmail.com</div>
+    </div>
+    <div>
+      <div class="label">08 · mailbox service</div>
+      <h2>let’s build <em>something</em> together</h2>
+      <div class="clinks">
+        <div class="clink"><div><div class="k">email</div><div class="v" id="em">aminazhumataeva6@gmail.com</div></div><button class="copy" type="button" id="copyEm">copy</button></div>
+        <a class="clink" href="https://www.linkedin.com/in/amina-zhumatayeva-65777325b/" target="_blank" rel="noopener"><div><div class="k">linkedin</div><div class="v">in/amina-zhumatayeva</div></div><span aria-hidden="true">↗</span></a>
+        <a class="clink" href="https://github.com/Aminasssssss" target="_blank" rel="noopener"><div><div class="k">github</div><div class="v">github.com/Aminasssssss</div></div><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="forever" aria-hidden="true"><div class="row"><span>forever learning</span><span>forever building</span><span>forever curious</span><span>forever learning</span><span>forever building</span><span>forever curious</span></div></div>
+<footer><div class="wrap"><span>amina.os ✦ made in Almaty</span><span>© 2026 Amina Zhumatayeva</span></div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  var root=document.documentElement;root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(pointer: fine)').matches;
+  var bot=navigator.webdriver;
+  function $(id){return document.getElementById(id)}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+  /* ---------- flash ---------- */
+  function flash(el){if(!el||reduce)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+  if(fine){document.querySelectorAll('.flashable').forEach(function(el){var last=0;el.addEventListener('mouseenter',function(){var n=Date.now();if(n-last>900){last=n;flash(el)}})})}
+
+  /* ---------- star trail ---------- */
+  if(fine&&!reduce){var lt=0,cols=['#FF4FA8','#F6E83A','#FFC6E3','#C8F23A','#fff'],gl=['✦','★','✧'];
+    addEventListener('pointermove',function(e){var n=performance.now();if(n-lt<45)return;lt=n;var s=document.createElement('span');s.className='trail';s.textContent=gl[(Math.random()*3)|0];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.color=cols[(Math.random()*cols.length)|0];s.style.fontSize=(10+Math.random()*12)+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},800)},{passive:true})}
+
+  /* ---------- polaroid desk with throw physics ---------- */
+  var desk=$('desk'),pols=[].slice.call(desk.querySelectorAll('.pol')),z=10,moving=false;
+  var S=pols.map(function(el){return{el:el,x:0,y:0,vx:0,vy:0,r:+el.dataset.r||0,drag:false}});
+  function apply(s){s.el.style.transform='translate3d('+s.x.toFixed(1)+'px,'+s.y.toFixed(1)+'px,0) rotate('+s.r.toFixed(2)+'deg)'}
+  function layout(){var W=desk.clientWidth,H=desk.clientHeight,m=W<700;
+    S.forEach(function(s){var px=+(m?s.el.dataset.mx:s.el.dataset.x),py=+(m?s.el.dataset.my:s.el.dataset.y);
+      s.x=px/100*W-s.el.offsetWidth/2;s.y=py/100*H-s.el.offsetHeight/2;s.vx=s.vy=0;s.r=+s.el.dataset.r||0;apply(s)})}
+  function bounds(s){var W=desk.clientWidth,H=desk.clientHeight,w=s.el.offsetWidth,h=s.el.offsetHeight;
+    var minX=-w*.35,maxX=W-w*.65,minY=-h*.2,maxY=H-h*.55;
+    if(s.x<minX){s.x=minX;s.vx=Math.abs(s.vx)*.55}if(s.x>maxX){s.x=maxX;s.vx=-Math.abs(s.vx)*.55}
+    if(s.y<minY){s.y=minY;s.vy=Math.abs(s.vy)*.55}if(s.y>maxY){s.y=maxY;s.vy=-Math.abs(s.vy)*.55}}
+  function tick(){var any=false;S.forEach(function(s){if(s.drag)return;if(Math.abs(s.vx)>.08||Math.abs(s.vy)>.08){any=true;s.x+=s.vx;s.y+=s.vy;s.vx*=.93;s.vy*=.93;s.r=clamp(s.r+s.vx*.12,-28,28);bounds(s);apply(s)}});
+    if(any){requestAnimationFrame(tick)}else{moving=false}}
+  function kick(){if(!moving){moving=true;requestAnimationFrame(tick)}}
+  S.forEach(function(s){var el=s.el,ox,oy,lx,ly,lt2,dist;
+    el.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();s.drag=true;el.setPointerCapture(e.pointerId);el.style.zIndex=++z;
+      var b=desk.getBoundingClientRect();ox=e.clientX-b.left-s.x;oy=e.clientY-b.top-s.y;lx=e.clientX;ly=e.clientY;lt2=performance.now();dist=0;s.vx=s.vy=0;el.style.filter='drop-shadow(0 18px 24px rgba(0,0,0,.35))'});
+    el.addEventListener('pointermove',function(e){if(!s.drag)return;var b=desk.getBoundingClientRect(),n=performance.now(),dt=Math.max(n-lt2,1);
+      var dx=e.clientX-lx,dy=e.clientY-ly;dist+=Math.abs(dx)+Math.abs(dy);
+      s.vx=s.vx*.4+(dx/dt*16)*.6;s.vy=s.vy*.4+(dy/dt*16)*.6;lx=e.clientX;ly=e.clientY;lt2=n;
+      s.x=e.clientX-b.left-ox;s.y=e.clientY-b.top-oy;s.r=clamp(s.r+dx*.05,-28,28);apply(s)});
+    function up(){if(!s.drag)return;s.drag=false;el.style.filter='';if(dist<6){flash(el.querySelector('.flashable'));s.vx=s.vy=0;return}
+      if(performance.now()-lt2>80){s.vx=s.vy=0}if(reduce){s.vx=s.vy=0}kick()}
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+  $('shuffle').addEventListener('click',function(){S.forEach(function(s){s.vx=(Math.random()-.5)*60;s.vy=(Math.random()-.5)*50;s.el.style.zIndex=++z});if(reduce){layout()}else kick()});
+  var lw=innerWidth;addEventListener('resize',function(){if(Math.abs(innerWidth-lw)>40){lw=innerWidth;layout()}});
+  layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+
+  /* ---------- boot ---------- */
+  function startSite(){desk.classList.add('go')}
+  var boot=$('boot'),seen=false;try{seen=sessionStorage.getItem('aminaBoot')==='1'}catch(e){}
+  if(reduce||bot||seen){startSite()}else{
+    boot.hidden=false;var lines=boot.querySelectorAll('.boot-lines div'),cells=boot.querySelectorAll('.boot-bar i'),t0=performance.now(),D=1900,done=false;
+    function finish(){if(done)return;done=true;boot.classList.add('flash');try{sessionStorage.setItem('aminaBoot','1')}catch(e){}setTimeout(startSite,120);setTimeout(function(){boot.hidden=true},750)}
+    (function step(){if(done)return;var p=clamp((performance.now()-t0)/D,0,1);
+      lines.forEach(function(l,i){if(p>i/lines.length*.92)l.classList.add('on')});
+      cells.forEach(function(c,i){if(p>=i/cells.length)c.classList.add('on')});
+      if(p<1)requestAnimationFrame(step);else setTimeout(finish,220)})();
+    boot.addEventListener('click',finish)}
+
+  /* ---------- sticker reveal ---------- */
+  var pops=document.querySelectorAll('[data-pop]'),gp=$('gp');
+  if('IntersectionObserver' in window&&!bot){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);if(en.target.id==='tnSweep')sweep()}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+    pops.forEach(function(p){io.observe(p)});io.observe(gp)}else{pops.forEach(function(p){p.classList.add('in')});gp.classList.add('in')}
+
+  /* ---------- then / now ---------- */
+  var tf=$('tnFrame'),tr=$('tnRange'),swept=false;
+  function setPos(v){tf.style.setProperty('--pos',v+'%');tr.value=v}
+  tr.addEventListener('input',function(){swept=true;setPos(+tr.value)});
+  function sweep(){if(swept||reduce)return;swept=true;var t0=performance.now();(function a(){var t=(performance.now()-t0)/2600;if(t>=1){setPos(50);return}
+    var v=50+Math.sin(t*Math.PI*2)*38*(1-t*.3);setPos(v.toFixed(1));requestAnimationFrame(a)})()}
+  tf.parentNode.id='tnSweep';if(io)io.observe(tf.parentNode);
+
+  /* ---------- camcorder ---------- */
+  var tapes=[
+    {s:'media/kid-tiara.jpg',a:'Little Amina in a tiara',c:'princess era: already the main character'},
+    {s:'media/kid-cake.jpg',a:'Little Amina blowing out birthday candles',c:'made a wish. still shipping it.'},
+    {s:'media/kid-bows.jpg',a:'Little Amina with white bows',c:'amina v0.1 (beta)'},
+    {s:'media/kid-lilac.jpg',a:'Little Amina looking unimpressed',c:'already reviewing your code'},
+    {s:'media/kid-yellow.jpg',a:'Little Amina in a yellow costume',c:'yellow era, first performances'},
+    {s:'media/kid-penguin.jpg',a:'Little Amina in a winter coat and hat',c:'first winter drop ❄'}
+  ];
+  tapes.forEach(function(t){var i=new Image();i.src=t.s});
+  var ci=0,cs=$('camScreen'),cimg=$('camImg'),ccap=$('camCap'),tbs=document.querySelectorAll('#camThumbs button'),camT;
+  function cam(i){ci=(i+tapes.length)%tapes.length;var t=tapes[ci];cs.classList.remove('glitch');void cs.offsetWidth;if(!reduce)cs.classList.add('glitch');
+    setTimeout(function(){cimg.src=t.s;cimg.alt=t.a;$('camFill').style.backgroundImage='url('+t.s+')'},reduce?0:120);ccap.textContent=t.c;tbs.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===ci?'true':'false')})}
+  function auto(){clearInterval(camT);if(!reduce)camT=setInterval(function(){cam(ci+1)},3200)}
+  tbs.forEach(function(b){b.addEventListener('click',function(){cam(+b.dataset.i);flash(cs);auto()})});auto();
+  var tc=$('tc'),f=0;setInterval(function(){f++;var s=f%60,m=Math.floor(f/60)%60,h=Math.floor(f/3600);tc.textContent=[h,m,s].map(function(n){return(n<10?'0':'')+n}).join(':')},1000);
+
+  /* ---------- camera roll: vertical scroll drives the film ---------- */
+  var roll=$('roll'),film=$('film'),dist=0;
+  function sizeRoll(){if(reduce)return;dist=Math.max(0,film.scrollWidth-innerWidth+Math.max(32,innerWidth*.08));roll.style.height=(innerHeight+dist)+'px';onScroll()}
+  function onScroll(){if(reduce)return;var r=roll.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,roll.offsetHeight-innerHeight),0,1);film.style.transform='translate3d('+(-p*dist).toFixed(1)+'px,0,0)'}
+  var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+  addEventListener('resize',sizeRoll);addEventListener('load',sizeRoll);sizeRoll();
+
+  /* ---------- pitch timer ---------- */
+  var tm=$('timer'),left=180,tI=null;
+  function draw(){var m=Math.floor(left/60),s=left%60;tm.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;tm.classList.toggle('low',left<=30)}
+  function runT(on){clearInterval(tI);if(!on||reduce)return;tI=setInterval(function(){left--;if(left<0){left=180;tm.textContent='time! ✦';return}draw()},1000)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){runT(es[0].isIntersecting)},{threshold:.3}).observe(tm)}
+
+  /* ---------- media player ---------- */
+  var viz=$('viz');for(var k=0;k<28;k++){var b=document.createElement('i');b.style.setProperty('--k',k);b.style.setProperty('--h',(35+Math.random()*60)+'%');viz.appendChild(b)}
+  var tracks=[
+    {k:'track 01 · LINKER LOGISTICS',h:'Truckdriver+ app',p:'A B2B mobile app for international truck carriers in five Central Asian countries: border slots, permits, documents and payments in one place. I was one of three developers and worked on front end, back end and data. We shipped it in about six months.',t:['mobile','backend','data','4 languages','offline']},
+    {k:'track 02 · LINKER LOGISTICS',h:'CRM × government portals',p:'An internal CRM connected to Kazakhstan government portals, with e-signature (EDS) flows and automation for bulk operations.',t:['integrations','EDS','Playwright','PostgreSQL']},
+    {k:'track 03 · LINKER LOGISTICS',h:'AI that reads documents',p:'A local vision-language model reads company and vehicle documents and fills CRM cards automatically. No data leaves the company servers.',t:['Qwen2.5-VL','Ollama','TypeScript','Express']},
+    {k:'track 04 · coming soon',h:'transfer logistics platform',p:'A large ride-hailing style app for transfer logistics, a segment that still runs on calls and chats. Built for Central Asia first.',t:['in progress']}
+  ];
+  var cur=0,btns=document.querySelectorAll('.trk');
+  function show(i){cur=(i+tracks.length)%tracks.length;var d=tracks[cur];
+    $('sk').textContent=d.k;$('sh').textContent=d.h;$('sp').textContent=d.p;$('scrNum').textContent='0'+(cur+1);
+    var tg=$('stg');tg.textContent='';d.t.forEach(function(x){var s=document.createElement('span');s.textContent=x;tg.appendChild(s)});
+    $('st').textContent='Playing: '+d.h;$('prog').style.setProperty('--p',((cur+1)/tracks.length*100)+'%');
+    btns.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===cur?'true':'false')})}
+  btns.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});
+  $('playBtn').addEventListener('click',function(){show(cur+1)});$('nextBtn').addEventListener('click',function(){show(cur+1)});$('prevBtn').addEventListener('click',function(){show(cur-1)});
+  show(0);
+
+  /* ---------- folders ---------- */
+  var tabs=document.querySelectorAll('.ftab'),fs=document.querySelectorAll('.folder');
+  tabs.forEach(function(b){b.addEventListener('click',function(){var fl=b.dataset.f;tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});fs.forEach(function(el){el.hidden=!(fl==='all'||el.dataset.c===fl)})})});
+
+  /* ---------- sims ---------- */
+  var t=$('toast'),tt;
+  function toast(m){t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},2400)}
+  $('sleepBtn').addEventListener('click',function(){toast('Amina is too busy shipping to sleep ✦')});
+  var pl=$('pills'),photo=document.querySelector('.simsphoto');
+  function place(){if(innerWidth<=620){pl.className='pills-m';if(pl.parentNode===photo)photo.parentNode.appendChild(pl)}else{pl.className='';if(pl.parentNode!==photo)photo.appendChild(pl)}}
+  place();addEventListener('resize',place);
+
+  /* ---------- copy email ---------- */
+  $('copyEm').addEventListener('click',function(){var el=$('em'),b=this;var ok=function(){b.textContent='copied!';setTimeout(function(){b.textContent='copy'},1500)};var fb=function(){var rg=document.createRange();rg.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(rg);b.textContent='selected'};try{navigator.clipboard.writeText(el.textContent.trim()).then(ok,fb)}catch(e){fb()}});
+})();
+</script>
+
+</body></html>
