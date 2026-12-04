@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'">
+<title>404 · amina.os</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/fonts.css?v={{ v }}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ v }}">
+</head>
+<body class="page-404">
+<main id="main" class="nf">
+  <div class="nf-code" aria-hidden="true">404<span>✦</span></div>
+  {%- for l in site.langs %}{% set tt = all_t[l.code] %}
+  <section lang="{{ l.code }}" class="nf-lang">
+    <h1>{{ tt.nf.h1 }}</h1>
+    <p>{{ tt.nf.p }}</p>
+    <p><a class="btn hot" href="/{{ l.code }}/index.html">{{ tt.ui.home_link }} · {{ l.label }}</a></p>
+  </section>
+  {%- endfor %}
+</main>
+</body>
+</html>

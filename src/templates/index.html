@@ -1,0 +1,525 @@
+{% extends "base.html" %}
+{% from "macros.html" import img, langswitch, star, ext with context %}
+{% block body %}
+<div class="grainfx" aria-hidden="true"></div>
+
+<div class="boot" id="boot" role="status" aria-label="{{ t.ui.boot_aria }}" hidden>
+  <div class="boot-in">
+    <div class="boot-logo" aria-hidden="true">amina<span>.os</span></div>
+    <div class="boot-lines" id="bootLines">
+      {%- for b in t.ui.boot_lines %}
+      <div>&gt; {{ b }} <b>{{ t.ui.boot_ok }}</b></div>
+      {%- endfor %}
+    </div>
+    <div class="boot-bar" id="bootBar">{% for i in range(16) %}<i></i>{% endfor %}</div>
+    <div class="boot-skip">{{ t.ui.boot_skip }}</div>
+  </div>
+</div>
+
+<div class="topbar">
+  <nav class="nav" aria-label="{{ t.ui.nav_label }}">
+    {%- for k, v in t.ui.nav.items() %}<a href="#{{ k }}">{{ v }}</a>{% endfor %}<a href="cv.html" class="nav-cv">{{ t.ui.cv_link }}</a>
+  </nav>
+  {{ langswitch(t, site, lang, page_file) }}
+</div>
+
+<noscript><p class="noscript">{{ t.ui.noscript }}</p></noscript>
+
+<header class="hero" id="top">
+  <div class="hero-txt">
+    <div class="tag"><i></i>{{ t.hero.tag }}</div>
+    <h1>{{ t.hero.h1_html|safe }}</h1>
+    <div class="hero-cap"><b>AMINA ZHUMATAYEVA</b><span>{{ t.hero.role }}</span><span>{{ t.hero.uni }}</span><span>{{ t.hero.city }}</span></div>
+    <div class="btns"><a class="btn hot" href="#projects">{{ t.hero.btn_projects }}</a><a class="btn" href="#mail">{{ t.hero.btn_hire }}</a><a class="btn ghost" href="cv.html">{{ t.hero.btn_cv }}</a></div>
+  </div>
+  <div class="hint"><span>{{ t.hero.hint }}</span><button type="button" id="shuffle">{{ t.hero.shuffle }}</button></div>
+  <div class="desk" id="desk" role="group" aria-label="{{ t.hero.desk_label }}">
+    {%- for p in site.polaroids %}{% set tp = t.hero.polaroids[loop.index0] %}
+    <div class="pol{% if p.get("big") %} big{% endif %}" data-x="{{ p.x }}" data-y="{{ p.y }}" data-mx="{{ p.mx }}" data-my="{{ p.my }}" data-r="{{ p.r }}" style="--d:{{ p.d }}s"><div class="pol-in"><div class="ph flashable">{{ img(p.img, tp.alt, lazy=false) }}</div><span class="pc">{{ tp.cap }}</span></div></div>
+    {%- endfor %}
+    <div class="pol stick ring" data-x="55" data-y="70" data-mx="12" data-my="58" data-r="0" style="--d:.8s"><div class="pol-in"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="{{ t.hero.sticker_label }}"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="58" fill="#F6E83A"/><text font-family="Archivo, Onest, Arial" font-weight="800" font-size="12" letter-spacing="2.5" fill="#141114"><textPath href="#circ">{{ t.hero.sticker }}</textPath></text><path d="M60 44l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#FF4FA8"/></svg></div></div>
+    <div class="pol stick" data-x="63" data-y="90" data-mx="90" data-my="49" data-r="-10" style="--d:.9s"><div class="pol-in">{{ star('#FFC6E3', 74, ' class="shadowstar"') }}</div></div>
+  </div>
+</header>
+
+<main id="main">
+<div class="mq" aria-hidden="true"><div class="row">{% for r in range(2) %}{% for m in t.marquee %}<span>{{ m }}</span>{% endfor %}{% endfor %}</div></div>
+
+<section class="sec lore" id="lore">
+  <div class="wrap">
+    <div class="label">{{ t.lore.label }}</div>
+    <h2 class="h-sec">{{ t.lore.title_html|safe }}</h2>
+    <p class="lore-intro">{{ t.lore.intro }}</p>
+    <div class="lore-grid">
+      <div class="tn" data-pop>
+        <span class="tape pk"></span>
+        <div class="tn-frame" id="tnFrame">
+          {{ img('stage-face', t.lore.now_alt, cls='now') }}
+          {{ img('kid-mic', t.lore.then_alt, cls='then') }}
+          <div class="tn-line"><span class="tn-knob" aria-hidden="true">↔</span></div>
+          <span class="tn-lab l">{{ t.lore.then }}</span><span class="tn-lab r">{{ t.lore.now }}</span>
+          <input type="range" min="0" max="100" value="50" id="tnRange" aria-label="{{ t.lore.slider }}">
+        </div>
+        <div class="tn-cap">{{ t.lore.tn_cap }}</div>
+      </div>
+      <div class="cam" data-pop style="--dl:.12s">
+        <div class="cam-body">
+          <div class="cam-top"><b>{{ t.lore.cam_name }}</b><span>{{ t.lore.cam_mode }}</span></div>
+          <div class="cam-screen flashable" id="camScreen">
+            <div class="fill" id="camFill" style="background-image:url({{ root }}media/kid-tiara.jpg)"></div>{{ img('kid-tiara', t.lore.tapes[0].alt, extra=' id="camImg"') }}
+            <div class="cam-ui" aria-hidden="true"><span class="rec">● REC</span><span class="tc" id="tc">00:00:00</span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><span class="mode">PLAY ▶ SP</span><span class="bat">▮▮▮▯</span></div>
+          </div>
+        </div>
+        <div class="cam-cap" id="camCap" aria-live="polite">{{ t.lore.tapes[0].cap }}</div>
+        <div class="cam-thumbs" id="camThumbs">
+          {%- for tp in site.tapes %}
+          <button type="button" data-i="{{ loop.index0 }}" data-src="{{ root }}media/{{ tp.img }}.jpg" aria-pressed="{{ 'true' if loop.first else 'false' }}" style="--r:{{ tp.r }}deg" aria-label="{{ t.lore.tapes[loop.index0].label }}"><img src="{{ root }}media/{{ tp.img }}.jpg" alt="" loading="lazy" width="56" height="56"></button>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wallsec" aria-label="{{ t.posters.label }}">
+  <div class="posters">
+    <div class="poster blk" data-pop><div class="pt">{{ t.posters.p1_html|safe }}</div><div class="ps">{{ t.posters.p1_sub }}</div></div>
+    <div class="poster pnk" data-pop style="--dl:.1s">{{ img('park', '') }}<div class="pt">{{ t.posters.p2_html|safe }}</div><div class="ps">{{ star('#fff', 34, ' style="display:block;margin:0 auto"') }}</div></div>
+    <div class="poster ylw" data-pop style="--dl:.2s"><div class="pt">{{ t.posters.p3_html|safe }}</div><div class="ps">{{ t.posters.p3_sub }}</div></div>
+  </div>
+</section>
+
+<section class="sec diarysec" id="diary">
+  <div class="wrap diary book3d" id="book">
+    <div class="bk-left" aria-hidden="true"><div class="bk-hint">{{ t.diary.hint_html|safe }}</div></div>
+    <div class="pagewrap" data-pop style="--dl:.12s">
+      <div class="diary-ph"><span class="tape"></span><div class="ph flashable">{{ img('gingham', t.diary.photo_alt) }}</div><span>{{ t.diary.photo_cap }}</span></div>
+      <div class="page" id="diaryPage">
+        <div class="spiral" aria-hidden="true"></div>
+        <div class="date">{{ t.diary.date }}</div>
+        {%- for p in t.diary.paras_html %}
+        <p>{{ p|safe }}</p>
+        {%- endfor %}
+      </div>
+      <div class="bk-cover" id="bkCover" role="button" tabindex="0" aria-expanded="false" aria-controls="diaryPage" aria-label="{{ t.ui.open_diary }}">
+        <div class="bk-face bk-front cover" data-tap="{{ t.diary.tap }}">
+          <div class="letters" aria-hidden="true"><div><span class="cl">D</span><span class="cl">E</span><span class="cl">A</span><span class="cl">R</span></div><div><span class="cl">D</span><span class="cl">i</span><span class="cl">A</span><span class="cl">R</span><span class="cl">Y</span></div></div>
+          {{ star('#F6E83A', 86, ' class="stk paperstar" style="left:6%;top:8%"') }}
+          {{ star('#F6E83A', 74, ' class="stk paperstar" style="right:8%;bottom:9%"') }}
+          <div class="stk gem" style="--s:34px;--g1:#7fe0ff;--g2:#1e8fc9;left:14%;top:30%"></div>
+          <div class="stk gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:16%;top:12%"></div>
+          <div class="stk gem" style="--s:40px;--g1:#ff6b6b;--g2:#a10d1d;left:20%;bottom:16%"></div>
+          <div class="stk gem" style="--s:24px;--g1:#c9ff8a;--g2:#4c9a12;right:30%;bottom:8%"></div>
+          <div class="stk gem" style="--s:22px;--g1:#d9b8ff;--g2:#6a2fc2;right:8%;top:42%"></div>
+          <svg class="stk" style="left:24%;bottom:28%" width="160" height="22" viewBox="0 0 160 22" aria-hidden="true"><path d="M2 11 Q12 1 22 11 T42 11 T62 11 T82 11 T102 11 T122 11 T142 11 T158 11" fill="none" stroke="#3E4FC4" stroke-width="4" stroke-linecap="round"/></svg>
+          <svg class="stk" style="left:66%;top:22%" width="44" height="40" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 019-3 5 5 0 019 3c0 6.4-9 12-9 12z" fill="#B85BD6" opacity=".8"/></svg>
+        </div>
+        <div class="bk-face bk-back">
+          <span class="bkx">{{ t.diary.close }}</span>
+          <div class="own">{{ t.diary.belongs }}</div>
+          <div class="nm">{{ t.diary.name }}</div>
+          <div class="ln2"></div>
+          <div class="sub2">{{ t.diary.belongs_sub }}</div>
+          <div class="gem" style="--s:30px;--g1:#7fe0ff;--g2:#1e8fc9;left:12%;bottom:12%"></div>
+          <div class="gem" style="--s:22px;--g1:#c9ff8a;--g2:#4c9a12;left:24%;bottom:20%"></div>
+          <div class="gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:14%;top:22%"></div>
+          {{ star('#F6E83A', 64, ' style="position:absolute;right:12%;bottom:12%"') }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap edu" id="education">
+    <div class="label">{{ t.education.label }}</div>
+    <h2 class="h-sec">{{ t.education.title_html|safe }}</h2>
+    <div class="passes">
+      <article class="pass" data-pop>
+        <span class="tape pk"></span>
+        <div class="pass-k">{{ t.education.kbtu_kicker }}</div>
+        <h3>{{ t.education.kbtu_name }}</h3>
+        <p class="pass-d">{{ t.education.kbtu_degree }}</p>
+        <p>{{ t.education.kbtu_note }}</p>
+        <div class="pass-bc" aria-hidden="true"></div>
+      </article>
+      <article class="pass alt" data-pop style="--dl:.1s">
+        <span class="tape bl"></span>
+        <div class="pass-k">{{ t.education.school_kicker }}</div>
+        <h3>{{ t.education.school_name }}</h3>
+        <p>{{ t.education.school_note }}</p>
+        <div class="pass-bc" aria-hidden="true"></div>
+      </article>
+    </div>
+    <div class="sched" data-pop>
+      <span class="tape"></span>
+      <div class="sched-hd"><h3>{{ t.education.now_title_html|safe }}</h3><span>{{ t.education.now_term }}</span></div>
+      <div class="subjs">
+        {%- set icons = {
+          'lock': '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+          'code': '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+          'chart': '<path d="M4 20V4M4 20h16"/><path d="M8 16l3-4 3 2 5-7"/>',
+          'db': '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'} %}
+        {%- for s in t.education.now %}{% set sd = site.subjects_now[loop.index0] %}
+        <div class="subj" style="--sc:{{ sd.color }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ icons[sd.icon]|safe }}</svg><div><h4>{{ s.name }}</h4><small>{{ s.tags }}</small></div></div>
+        {%- endfor %}
+      </div>
+      <div class="sched-hd done-hd"><h3>{{ t.education.done_title_html|safe }}</h3></div>
+      <div class="subjs">
+        {%- for s in t.education.done %}
+        <div class="subj done" style="--sc:#CDEEE8"><span class="passed">{{ s.stamp }}</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="12" cy="21" r="1.5"/><path d="M6 7l4 3M18 7l-4 3M12 15v4"/></svg><div><h4>{{ s.name }}</h4><small>{{ s.tags }}</small></div></div>
+        {%- endfor %}
+        <div class="lp">
+          <h4>{{ t.education.portfolio_title }}</h4>
+          <ul>
+            {%- for p in t.education.portfolio %}
+            <li><b>{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</b> {{ p.what }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roll" id="roll" aria-labelledby="rollTitle">
+  <div class="roll-sticky">
+    <div class="wrap roll-head">
+      <div class="label">{{ t.roll.label }}</div>
+      <h2 class="h-sec" id="rollTitle">{{ t.roll.title_html|safe }}</h2>
+    </div>
+    <div class="film" id="film">
+      {%- for f in site.frames %}{% set tf = t.roll.frames[loop.index0] %}
+      <figure class="frame{% if f.get("wide") %} wide{% endif %}"><span class="fn" aria-hidden="true">{{ '%02d'|format(loop.index) }}A ▸{% if loop.first %} KODAK 400{% endif %}</span><div class="ph flashable">{{ img(f.img, tf.alt) }}</div><figcaption>{{ tf.cap }}</figcaption></figure>
+      {%- endfor %}
+      <div class="roll-end">{{ t.roll.end_html|safe }}</div>
+    </div>
+    <div class="wrap"><div class="roll-hint">{{ t.roll.hint }}</div></div>
+  </div>
+</section>
+
+<section class="sec chrome" id="work">
+  <div class="wrap">
+    <div class="label">{{ t.work.label }}</div>
+    <h2 class="h-sec">{{ t.work.title_html|safe }}</h2>
+    <div style="height:40px"></div>
+    <div class="wmp" data-pop>
+      <div class="title" aria-hidden="true"><span class="ico"></span><span>{{ t.work.player }}</span><span class="sp"></span><span class="wbtn">–</span><span class="wbtn">□</span><span class="wbtn x">×</span></div>
+      <div class="menu" aria-hidden="true">{% for m in t.work.menu %}<span>{{ m }}</span>{% endfor %}</div>
+      <div class="screenwrap">
+        <div class="seekline"></div>
+        <div class="screen">
+          <div class="scr-bg" aria-hidden="true"><span id="scrNum">01</span></div>
+          <div class="viz" aria-hidden="true" id="viz"></div>
+          <div class="scr" aria-live="polite">
+            <div class="k" id="sk">{{ t.work.tracks[0].k }}</div>
+            <h3 id="sh">{{ t.work.tracks[0].h }}</h3>
+            <p id="sp">{{ t.work.tracks[0].p }}</p>
+            <div class="tg" id="stg">{% for g in t.work.tracks[0].tags %}<span>{{ g }}</span>{% endfor %}</div>
+          </div>
+        </div>
+        <div class="status"><span id="st">{{ t.ui.ready }}</span><span>{{ t.work.role }}</span></div>
+      </div>
+      <div class="controls">
+        <button class="cbtn" type="button" id="playBtn" aria-label="{{ t.work.play }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#8a2c5e"/></svg></button>
+        <button class="cbtn sm" type="button" id="prevBtn" aria-label="{{ t.work.prev }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M20 5L9 12l11 7z" fill="#8a2c5e" stroke="#8a2c5e" stroke-width="2"/></svg></button>
+        <button class="cbtn sm" type="button" id="nextBtn" aria-label="{{ t.work.next }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M4 5l11 7-11 7z" fill="#8a2c5e" stroke="#8a2c5e" stroke-width="2"/></svg></button>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+      <div class="playlist">
+        {%- for tr in t.work.tracks %}
+        <button class="trk" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-i="{{ loop.index0 }}"><span class="n">{{ '%02d'|format(loop.index) }}</span><span><b>{{ tr.h }}</b><small>{{ tr.small }}</small></span><span class="d">{{ tr.d }}</span></button>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="members">
+      {%- for m in t.work.members %}
+      <div class="mcard tilty" data-pop style="--dl:{{ loop.index0 * 0.1 }}s"><div class="mt">{{ m.mt_html|safe }}</div><div class="who">{{ m.who }}</div><p>{{ m.p }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="pitch">
+  <div class="stage-hero">
+    <div class="imgbox">{{ img('stage', t.pitch.stage_alt) }}<div class="ov"></div></div>
+    <div class="stage-txt">
+      <div class="label">{{ t.pitch.label }}</div>
+      <h2>{{ t.pitch.h2_html|safe }}</h2>
+      <div class="timer" id="timer" aria-hidden="true">03:00</div>
+      <div class="timer-cap"><i></i>{{ t.pitch.timer_cap }}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="setgrid">
+      <div class="setlist" data-pop>
+        <span class="tape"></span><span class="tape r pk"></span>
+        <h3>{{ t.pitch.set_title }}</h3>
+        <div class="sub">{{ t.pitch.set_sub }}</div>
+        <ol>
+          {%- for s in t.pitch.set %}
+          <li><div><b>{{ s.b }}</b><span>{{ s.s }}</span></div></li>
+          {%- endfor %}
+        </ol>
+      </div>
+      <div class="pz" data-pop style="--dl:.15s"><span class="tape bl"></span><div class="ph flashable">{{ img('pizza', t.pitch.pz_alt) }}</div><span>{{ t.pitch.pz_cap }}</span></div>
+    </div>
+  </div>
+  <div class="wrap olys">
+    <div class="label">{{ t.pitch.oly_label }}</div>
+    <h3>{{ t.pitch.oly_title }}</h3>
+    <div class="tickets">
+      {%- for k in t.pitch.tickets %}
+      <div class="ticket holo" data-pop style="--tc:{{ site.ticket_colors[loop.index0] }};--dl:{{ loop.index0 * 0.08 }}s"><div class="tt">{{ k.tt }}</div><div class="tb">{{ k.tb }}</div><div class="tw">{{ k.tw }}</div><div class="tk-n">{{ k.tn }}</div><div class="perf"></div><div class="stars" aria-hidden="true">★★★★★</div><div class="bcs" aria-hidden="true"></div></div>
+      {%- endfor %}
+    </div>
+    <p class="note">{{ t.pitch.note }}</p>
+  </div>
+</section>
+
+<section class="starband" aria-label="{{ t.starband.label }}">
+  {{ img('lake', '') }}
+  <svg class="mask" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0 H1200 V420 H0 Z M110.0 36.0 L119.0 57.6 L142.3 59.5 L124.6 74.7 L130.0 97.5 L110.0 85.3 L90.0 97.5 L95.4 74.7 L77.7 59.5 L101.0 57.6 Z M270.0 270.0 L277.9 289.1 L298.5 290.7 L282.8 304.2 L287.6 324.3 L270.0 313.5 L252.4 324.3 L257.2 304.2 L241.5 290.7 L262.1 289.1 Z M420.0 86.0 L426.3 101.3 L442.8 102.6 L430.3 113.3 L434.1 129.4 L420.0 120.8 L405.9 129.4 L409.7 113.3 L397.2 102.6 L413.7 101.3 Z M560.0 310.0 L570.6 335.4 L598.0 337.6 L577.1 355.6 L583.5 382.4 L560.0 368.0 L536.5 382.4 L542.9 355.6 L522.0 337.6 L549.4 335.4 Z M760.0 52.0 L767.4 69.8 L786.6 71.3 L772.0 83.9 L776.5 102.7 L760.0 92.6 L743.5 102.7 L748.0 83.9 L733.4 71.3 L752.6 69.8 Z M880.0 266.0 L889.0 287.6 L912.3 289.5 L894.6 304.7 L900.0 327.5 L880.0 315.3 L860.0 327.5 L865.4 304.7 L847.7 289.5 L871.0 287.6 Z M1060.0 112.0 L1070.1 136.2 L1096.1 138.3 L1076.3 155.3 L1082.3 180.7 L1060.0 167.1 L1037.7 180.7 L1043.7 155.3 L1023.9 138.3 L1049.9 136.2 Z M190.0 170.0 L195.3 182.7 L209.0 183.8 L198.6 192.8 L201.8 206.2 L190.0 199.0 L178.2 206.2 L181.4 192.8 L171.0 183.8 L184.7 182.7 Z M980.0 360.0 L985.3 372.7 L999.0 373.8 L988.6 382.8 L991.8 396.2 L980.0 389.0 L968.2 396.2 L971.4 382.8 L961.0 373.8 L974.7 372.7 Z M320.0 43.0 L324.5 53.8 L336.2 54.7 L327.3 62.4 L330.0 73.8 L320.0 67.7 L310.0 73.8 L312.7 62.4 L303.8 54.7 L315.5 53.8 Z M660.0 199.0 L664.2 209.2 L675.2 210.1 L666.8 217.2 L669.4 227.9 L660.0 222.2 L650.6 227.9 L653.2 217.2 L644.8 210.1 L655.8 209.2 Z" fill="#FFB8DA" fill-rule="evenodd"/></svg>
+  <div class="bandtext">{{ t.starband.text_html|safe }}</div>
+</section>
+
+<section class="sec soul" id="soulcamp">
+  <div class="wrap">
+    <div class="soul-top">
+      <div>
+        <div class="label">{{ t.soul.label }}</div>
+        <h2 class="h-sec">{{ t.soul.h2_html|safe }}</h2>
+        <p class="soul-lead">{{ t.soul.lead }}</p>
+        <div class="soul-chips"><span class="fin">{{ t.soul.chips[0] }}</span><span>{{ t.soul.chips[1] }}</span><span class="pk">{{ t.soul.chips[2] }}</span></div>
+      </div>
+      <div class="strip-wrap" data-pop style="--dl:.1s">
+        <div class="strip">
+          <span class="tape pk"></span>
+          <div class="sh">SOUL CAMP<small>{{ t.soul.strip_by }}</small></div>
+          {%- for n in ['soul-booth', 'soul-stage', 'soul-bag'] %}
+          <div class="fr flashable">{{ img(n, t.soul.strip_alts[loop.index0]) }}</div>
+          {%- endfor %}
+          <div class="sf">{{ t.soul.strip_foot_html|safe }}</div>
+        </div>
+        <img class="dino" src="{{ root }}media/hixwood-dino.png" alt="" width="320" height="340" loading="lazy">
+      </div>
+    </div>
+    <div class="hx">
+      <div class="hx-win" data-pop>
+        <div class="hx-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ t.soul.bar }}</span></div>
+        <div class="hx-vid">
+          <video id="hxVid" src="{{ root }}media/hixwood-demo.mp4" poster="{{ root }}media/hixwood-poster.jpg" muted loop playsinline preload="metadata" aria-label="{{ t.soul.video_label }}"></video>
+          <button class="hx-play" type="button" id="hxPlay" aria-pressed="false">{{ t.ui.play_demo }}</button>
+        </div>
+        <div class="hx-cap"><b>{{ t.soul.cap_b }}</b><span>{{ t.soul.cap_s }}</span></div>
+      </div>
+      <div class="hx-side" data-pop style="--dl:.1s">
+        <h3>Hixwood</h3>
+        <p class="tl">{{ t.soul.tagline }}</p>
+        <ol class="hx-steps">
+          {%- for s in t.soul.steps %}<li>{{ s }}</li>{% endfor %}
+        </ol>
+      </div>
+    </div>
+    <ul class="hx-pipe" aria-label="{{ t.soul.pipe_label }}">
+      {%- for p in t.soul.pipe %}
+      <li class="{% if p.get("ai") %}ai{% elif p.get("ok") %}ok{% endif %}">{{ p.h }}<small>{{ p.s }}</small></li>
+      {%- endfor %}
+    </ul>
+    <div class="hx-key"><i aria-hidden="true"></i>{{ t.soul.key }}</div>
+    <div class="hx-res">
+      <div class="funnel" data-pop>
+        <h3>{{ t.soul.funnel_title }}</h3>
+        <div class="fsub">{{ t.soul.funnel_sub }}</div>
+        <div id="funnel" class="fgrid">
+          {%- for n in site.funnel %}
+          <div class="frow{% if loop.last %} lv{% endif %}"><div class="fb" style="--w:{{ fw[loop.index0] }}%"></div><span><b>{{ '{:,}'.format(n) }}</b> {{ t.soul.funnel[loop.index0] }}</span></div>
+          {%- endfor %}
+        </div>
+      </div>
+      <div class="insight" data-pop style="--dl:.1s">
+        <div class="big">{{ t.soul.big_html|safe }}</div>
+        <p>{{ t.soul.insight }}</p>
+        <div class="slog">{{ t.soul.slogan }}</div>
+      </div>
+    </div>
+    <div class="soul-pics">
+      {%- for n in ['soul-room', 'soul-generate'] %}{% set sp = t.soul.pics[loop.index0] %}
+      <figure class="spic" data-pop style="--dl:{{ loop.index0 * 0.06 }}s"><div class="ph flashable">{{ img(n, sp.alt) }}</div><figcaption>{{ sp.cap }}</figcaption></figure>
+      {%- endfor %}
+    </div>
+    <p class="soul-note">{{ t.soul.note }}</p>
+  </div>
+</section>
+
+<section class="sec mag" id="projects" aria-label="{{ t.ui.nav.projects }}">
+  <div class="wrap">
+    <div class="masthead"><h2 class="mt">{{ t.projects.mt_html|safe }}</h2><div class="issue">{{ t.projects.issue_html|safe }}</div></div>
+    <div class="gridposter" id="gp" role="img" aria-label="{{ t.projects.poster_label }}">
+      <div class="gp-inner">
+        {{ img('autumn', '', extra=' id="gpImg"') }}
+        <div class="gp-tiles" id="gpTiles" aria-hidden="true"></div>
+        <div class="gw" style="left:calc(100%/16*8);top:calc(100%/8*1);width:calc(100%/16*8)" aria-hidden="true">{% for c in 'PROJECTS' %}<span style="--i:{{ loop.index0 }}">{{ c }}</span>{% endfor %}</div>
+        <div class="gw" style="left:calc(100%/16*13);top:calc(100%/8*2);width:calc(100%/16*2)" aria-hidden="true"><span style="--i:8">O</span><span style="--i:9">F</span></div>
+        <div class="gw" style="left:calc(100%/16*10);top:calc(100%/8*4);width:calc(100%/16*2)" aria-hidden="true"><span style="--i:10">M</span><span style="--i:11">Y</span></div>
+        <div class="gw" style="left:calc(100%/16*9);top:calc(100%/8*6);width:calc(100%/16*6)" aria-hidden="true">{% for c in 'DREAMS' %}<span style="--i:{{ loop.index0 + 12 }}">{{ c }}</span>{% endfor %}</div>
+        <div class="gp-year" style="left:calc(100%/16*13.2);top:calc(100%/8*7.25)" aria-hidden="true">/2026</div>
+      </div>
+    </div>
+    <div class="tabrow">
+      <div class="ftabs" role="group" aria-label="{{ t.projects.filter_label }}">
+        {%- for k, v in t.projects.tabs.items() %}
+        <button class="ftab" type="button" data-f="{{ k }}" aria-pressed="{{ 'true' if k == 'all' else 'false' }}">{{ v }}</button>
+        {%- endfor %}
+        <span class="ftab ctab done" title="{{ t.projects.done_title }}">{{ t.projects.done_tab }}</span>
+      </div>
+    </div>
+    <div class="folders">
+      {%- for f in site.folders %}{% set tf = t.projects.folders[loop.index0] %}
+      <article class="folder" data-c="{{ f.c }}" style="--fc:{{ f.fc }}"><div class="back" data-tab="{{ f.tab }}"></div>{% if tf.get("stat") %}<span class="stat">{{ tf.stat }}</span>{% elif f.get('deco') == 'clip' %}<span class="clipper" aria-hidden="true"></span>{% endif %}<div class="sheet"><h3>{{ tf.h }}</h3><p>{{ tf.p }}</p></div><div class="front"><div class="tg">{% for g in f.tags %}<span>{{ g }}</span>{% endfor %}</div>{% if f.get("url") %}<a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ t.projects[f.link] }}{{ ext(t) }}</a>{% endif %}</div></article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec shopsec" id="shop">
+  <div class="wrap">
+    <div class="label">{{ t.shop.label }}</div>
+    <h2 class="h-sec">{{ t.shop.title_html|safe }}</h2>
+    <div style="height:56px"></div>
+    <div class="shop">
+      <div class="receipt" data-pop>
+        <div class="hd">{{ t.shop.hd }}</div>
+        <div class="sub">{{ t.shop.sub }}</div>
+        <hr>
+        {%- set ns = namespace(cat=-1) %}
+        {%- for s in site.stack %}
+        {%- if s.cat != ns.cat %}{% set ns.cat = s.cat %}<div class="cat">{{ t.shop.cats[s.cat] }}</div>{% endif %}
+        <div class="ln"><b>{{ s.name }}</b><span class="dots"></span><span>{{ t.shop.descs[loop.index0] }}</span></div>
+        {%- endfor %}
+        <hr>
+        <div class="tot"><span>{{ t.shop.total }}</span><span>{{ t.shop.total_v }}</span></div>
+        <div class="bc2" aria-hidden="true"></div>
+        <div class="thx">{{ t.shop.thx }}</div>
+      </div>
+      <div class="paint" data-pop style="--dl:.12s;position:relative">
+        <div class="paint-ph"><span class="tape pk"></span><div class="ph flashable">{{ img('painting', t.shop.paint_alt) }}</div><span>{{ t.shop.paint_cap }}</span></div>
+        <div class="ptitle" aria-hidden="true"><span>{{ t.shop.paint_title }}</span><span class="sp"></span><span class="pbtn">–</span><span class="pbtn">□</span><span class="pbtn x">×</span></div>
+        <div class="pmenu" aria-hidden="true">{% for m in t.shop.paint_menu %}<span>{{ m }}</span>{% endfor %}</div>
+        <div class="pbody">
+          <div class="tools" aria-hidden="true"><i>✦</i><i>▭</i><i>⌫</i><i>◐</i><i>✎</i><i class="on">✐</i><i>A</i><i>⌇</i><i>╲</i><i>∿</i><i>▢</i><i>◯</i></div>
+          <div class="canvas">
+            <div class="head">{{ t.shop.paint_head }}</div>
+            {%- set tiles = [
+              '<rect x="10" y="4" width="28" height="40" rx="5" fill="#fff" stroke="#141114" stroke-width="2.5"/><path d="M20 18l10 6-10 6z" fill="#FF4FA8"/>',
+              '<rect x="5" y="9" width="38" height="30" rx="4" fill="#fff" stroke="#141114" stroke-width="2.5"/><path d="M9 34l10-11 7 7 5-5 8 9z" fill="#FFC6E3" stroke="#141114" stroke-width="2"/><circle cx="33" cy="17" r="3.5" fill="#F6E83A" stroke="#141114" stroke-width="2"/>',
+              '<rect x="5" y="8" width="38" height="25" rx="3" fill="#fff" stroke="#141114" stroke-width="2.5"/><path d="M24 33v9M16 42h16" stroke="#141114" stroke-width="2.5" stroke-linecap="round"/><path d="M12 26l7-7 5 4 9-9" fill="none" stroke="#FF4FA8" stroke-width="2.5" stroke-linecap="round"/>',
+              '<path d="M17 7l7 5 7-5 11 7-5 8-4-2v21H15V20l-4 2-5-8z" fill="#fff" stroke="#141114" stroke-width="2.5" stroke-linejoin="round"/>'] %}
+            {%- for tl in t.shop.tiles %}
+            <div class="tile"><div class="box"><svg viewBox="0 0 48 48" aria-hidden="true">{{ tiles[loop.index0]|safe }}</svg></div><b>No 00{{ loop.index }}</b><span>{{ tl }}</span></div>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="palette" aria-hidden="true">{% for c in ['#FFC6E3','#fff','#C8C2B8','#6B5360','#DCE7F7','#FF4FA8','#6A0F2E','#111','#C8BFA9','#4A3A30','#7A1033','#F6E83A','#B5D43F','#CDEEE8'] %}<i style="background:{{ c }}"></i>{% endfor %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec simsec" aria-labelledby="simsTitle">
+  <div class="wrap sims">
+    <div>
+      <div class="simsphoto" data-pop>
+        <svg class="plumbob" viewBox="0 0 64 110" aria-hidden="true"><defs><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9FFA0"/><stop offset=".5" stop-color="#34D84A"/><stop offset="1" stop-color="#0E8A2A"/></linearGradient></defs><path d="M32 2 L62 50 L32 108 L2 50 Z" fill="url(#pb)"/><path d="M32 2 L32 108 M2 50 L62 50" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M32 2 L46 50 L32 108" fill="rgba(255,255,255,.2)"/></svg>
+        <div class="ph flashable">{{ img('umbrella', t.sims.photo_alt) }}</div>
+        <div id="pills">
+          <a class="pill" href="#mail" style="left:-12%;top:18%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="#FF4FA8"/></svg>{{ t.sims.pills[0] }}</a>
+          <a class="pill" href="#projects" style="right:-12%;top:26%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#7FA8FF"/></svg>{{ t.sims.pills[1] }}</a>
+          <a class="pill" href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer" style="left:-10%;top:46%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3" fill="none" stroke="#141114" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t.sims.pills[2] }}{{ ext(t) }}</a>
+          <a class="pill" href="#work" style="right:-14%;top:58%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="#B85BD6"/></svg>{{ t.sims.pills[3] }}</a>
+          <button class="pill" type="button" id="sleepBtn" style="left:-6%;top:74%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="#7FA8FF"/></svg>{{ t.sims.pills[4] }}</button>
+        </div>
+      </div>
+    </div>
+    <div class="simstext">
+      <div class="label">{{ t.sims.label }}</div>
+      <h2 class="big2" id="simsTitle">{{ t.sims.big_html|safe }}</h2>
+      <p>{{ t.sims.p }}</p>
+      <div class="needs" role="list" aria-label="{{ t.sims.needs_label }}">
+        {%- for n in t.sims.needs %}
+        <div class="need{% if loop.last %} lo{% endif %}" role="listitem">{{ n }}<div role="meter" aria-label="{{ n }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ site.needs[loop.index0] }}"><i style="--v:{{ site.needs[loop.index0] }}%"></i></div></div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec plans" id="plans">
+  <div class="wrap">
+    <div class="label">{{ t.plans.label }}</div>
+    <h2 class="h-sec">{{ t.plans.title_html|safe }}</h2>
+    <p class="plans-intro">{{ t.plans.intro }}</p>
+    <div class="plans-grid">
+      <div class="board" data-pop>
+        <div class="board-hd"><span>{{ t.plans.board }}</span><span class="clock" id="boardClock" aria-hidden="true">12:00</span></div>
+        <div class="board-scroll">
+          <table class="board-t">
+            <thead><tr>{% for c in t.plans.cols %}<th scope="col">{{ c }}</th>{% endfor %}<th scope="col" class="vh">status</th></tr></thead>
+            <tbody>
+              {%- for r in t.plans.rows %}
+              <tr><td class="w">{{ r.when }}</td><td class="to"><span class="vh">{{ r.to }}</span><span class="flap" aria-hidden="true" data-flap="{{ r.to }}">{{ r.to }}</span></td><td class="why">{{ r.why }}</td><td class="st"><span class="st-{{ loop.index0 }}">{{ r.status }}</span></td></tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bpass" data-pop style="--dl:.12s" role="img" aria-label="{{ t.plans.pass_label }}">
+        <div class="bp-main">
+          <div class="bp-top"><span>amina.os air</span><span>SU27</span></div>
+          <div class="bp-route"><div><b>{{ t.plans.pass_from }}</b><small>Almaty</small></div><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h52" stroke="#141114" stroke-width="2" stroke-dasharray="4 4"/><path d="M50 6l10 6-10 6z" fill="#FF4FA8"/></svg><div><b>{{ t.plans.pass_to }}</b><small>Ostrava</small></div></div>
+          <div class="bp-meta"><div class="bp-wide"><small>{{ t.plans.pass_name }}</small><b>ZHUMATAYEVA/AMINA</b></div><div><small>{{ t.plans.pass_class }}</small><b>{{ t.plans.pass_class_v }}</b></div><div><small>{{ t.plans.pass_gate }}</small><b>ML</b></div><div><small>{{ t.plans.pass_seat }}</small><b>2027</b></div></div>
+        </div>
+        <div class="bp-stub"><div class="bp-bc"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mailsec contact" id="mail">
+  <div class="wrap mailgrid">
+    <div class="mailbox" aria-hidden="true" data-pop>
+      <div class="mb-sheet">{{ t.contact.sheet }}<small>{{ t.contact.sheet_small }}</small></div>
+      <div class="mb-tall">{{ t.contact.sheet }}</div>
+      <div class="mb-grey"><b>24/7</b><br>{{ t.contact.grey }}</div>
+      <div class="mb-pink">{{ t.contact.pink_html|safe }}</div>
+      <div class="mb-env"><div class="stamp"><img src="{{ root }}media/sunny.jpg" alt="" loading="lazy" width="70" height="88"></div><span class="js-email">{{ site.email_user }} [at] {{ site.email_domain }}</span></div>
+    </div>
+    <div>
+      <div class="label">{{ t.contact.label }}</div>
+      <h2>{{ t.contact.h2_html|safe }}</h2>
+      <div class="clinks">
+        <div class="clink"><div><div class="k">{{ t.contact.email }}</div><div class="v js-email" id="em">{{ site.email_user }} [at] {{ site.email_domain }}</div></div><button class="copy" type="button" id="copyEm">{{ t.ui.copy_label }}</button></div>
+        <a class="clink" href="{{ site.links.linkedin }}" target="_blank" rel="noopener noreferrer"><div><div class="k">{{ t.contact.linkedin }}</div><div class="v">in/amina-zhumatayeva{{ ext(t) }}</div></div><span aria-hidden="true">↗</span></a>
+        <a class="clink" href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer"><div><div class="k">{{ t.contact.github }}</div><div class="v">github.com/Aminasssssss{{ ext(t) }}</div></div><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <form class="letter" id="letter" novalidate data-pop>
+      <div class="letter-hd"><h3>{{ t.contact.form_title }}</h3><p>{{ t.contact.form_note }}</p></div>
+      <div class="err-sum" id="errSum" role="alert" hidden>{{ t.contact.err_summary }}</div>
+      <div class="fgrid2">
+        <div class="field"><label for="f-name">{{ t.contact.f_name }}</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-name"><p class="ferr" id="e-name" hidden></p></div>
+        <div class="field"><label for="f-email">{{ t.contact.f_email }}</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="e-email"><p class="ferr" id="e-email" hidden></p></div>
+        <div class="field"><label for="f-topic">{{ t.contact.f_topic }}</label><select id="f-topic" name="topic">{% for o in t.contact.topics %}<option>{{ o }}</option>{% endfor %}</select></div>
+      </div>
+      <div class="field"><label for="f-msg">{{ t.contact.f_msg }}</label><textarea id="f-msg" name="message" rows="5" maxlength="1000" required aria-describedby="h-msg e-msg"></textarea><p class="fhint" id="h-msg">{{ t.contact.f_hint }} · <span id="msgCount">0</span>/1000</p><p class="ferr" id="e-msg" hidden></p></div>
+      <div class="letter-ft"><button class="btn hot" type="submit">{{ t.contact.f_submit }}</button><p class="pv">{{ t.contact.privacy_short }} <a href="privacy.html">{{ t.contact.privacy_more }}</a></p></div>
+      <div class="ok" id="okBox" role="status" hidden><p>{{ t.contact.ok }}</p><div class="ok-btns"><a class="btn" id="okMail" href="#">{{ t.contact.ok_open }}</a><button class="btn ghostd" type="button" id="okCopy">{{ t.contact.ok_copy }}</button></div></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="forever" aria-hidden="true"><div class="row">{% for r in range(2) %}{% for f in t.forever %}<span>{{ f }}</span>{% endfor %}{% endfor %}</div></div>
+<footer><div class="wrap"><span>{{ t.ui.footer_left }}</span><span><a href="cv.html">{{ t.ui.cv_link }}</a> · <a href="privacy.html">{{ t.ui.privacy_link }}</a></span><span>{{ t.ui.footer_right }}</span></div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+{% endblock %}

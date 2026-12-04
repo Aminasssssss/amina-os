@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import langswitch, ext with context %}
+{% block body %}
+<div class="cv-bar">
+  <a class="cv-back" href="index.html">← {{ t.cv.back }}</a>
+  <div class="cv-actions"><button type="button" class="cv-print" id="printBtn">{{ t.cv.print }}</button>{{ langswitch(t, site, lang, page_file) }}</div>
+</div>
+<main id="main" class="cv">
+  <header class="cv-head">
+    <img src="{{ root }}media/levis.jpg" alt="" width="{{ dims['levis'][0] }}" height="{{ dims['levis'][1] }}" class="cv-photo">
+    <div>
+      <h1>Amina Zhumatayeva</h1>
+      <p class="cv-hl">{{ t.cv.headline }}</p>
+      <p class="cv-loc">{{ t.cv.location }}</p>
+      <ul class="cv-links">
+        <li><span class="js-email">{{ site.email_user }} [at] {{ site.email_domain }}</span></li>
+        <li><a href="{{ site.links.github }}" target="_blank" rel="noopener noreferrer">github.com/Aminasssssss{{ ext(t) }}</a></li>
+        <li><a href="{{ site.links.linkedin }}" target="_blank" rel="noopener noreferrer">linkedin.com/in/amina-zhumatayeva{{ ext(t) }}</a></li>
+      </ul>
+    </div>
+  </header>
+  <section aria-labelledby="cv-sum"><h2 id="cv-sum">{{ t.cv.summary_h }}</h2><p>{{ t.cv.summary }}</p></section>
+  <section aria-labelledby="cv-exp"><h2 id="cv-exp">{{ t.cv.exp_h }}</h2>
+    {%- for e in t.cv.exp %}
+    <div class="cv-item"><div class="cv-row"><h3>{{ e.role }} · <span>{{ e.org }}</span></h3><span class="cv-when">{{ e.when }}</span></div>
+      <ul>{% for i in e['items'] %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    {%- endfor %}
+  </section>
+  <section aria-labelledby="cv-edu"><h2 id="cv-edu">{{ t.cv.edu_h }}</h2>
+    {%- for e in t.cv.edu %}
+    <div class="cv-item"><div class="cv-row"><h3>{{ e.what }} · <span>{{ e.org }}</span></h3><span class="cv-when">{{ e.when }}</span></div></div>
+    {%- endfor %}
+  </section>
+  <section aria-labelledby="cv-proj"><h2 id="cv-proj">{{ t.cv.proj_h }}</h2>
+    <ul class="cv-proj">{% for p in t.cv.proj %}<li><b>{{ p.name }}.</b> {{ p.what }}</li>{% endfor %}</ul>
+  </section>
+  <div class="cv-two">
+    <section aria-labelledby="cv-ach"><h2 id="cv-ach">{{ t.cv.ach_h }}</h2><ul>{% for a in t.cv.ach %}<li>{{ a }}</li>{% endfor %}</ul></section>
+    <section aria-labelledby="cv-sk"><h2 id="cv-sk">{{ t.cv.skills_h }}</h2><ul>{% for s in t.cv.skills %}<li>{{ s }}</li>{% endfor %}</ul>
+      <h2 class="cv-sub">{{ t.cv.lang_h }}</h2><p>{{ t.cv.langs }}</p>
+      <h2 class="cv-sub">{{ t.cv.plans_h }}</h2><p>{{ t.cv.plans }}</p></section>
+  </div>
+</main>
+<footer class="cv-foot"><span>{{ t.ui.footer_right }}</span><a href="privacy.html">{{ t.ui.privacy_link }}</a></footer>
+{% endblock %}

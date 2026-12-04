@@ -1,0 +1,17 @@
+{% macro img(name, alt, lazy=true, cls='', extra='') -%}
+<img src="{{ root }}media/{{ name }}.jpg" alt="{{ alt }}"{% if dims.get(name) %} width="{{ dims[name][0] }}" height="{{ dims[name][1] }}"{% endif %}{% if lazy %} loading="lazy" decoding="async"{% endif %}{% if cls %} class="{{ cls }}"{% endif %}{{ extra|safe }}>
+{%- endmacro %}
+
+{% macro langswitch(t, site, lang, page_file) -%}
+<nav class="langs" aria-label="{{ t.ui.lang_label }}">
+  {%- for l in site.langs %}
+  <a href="../{{ l.code }}/{{ page_file }}" hreflang="{{ l.code }}" lang="{{ l.code }}" data-lang="{{ l.code }}"{% if l.code == lang.code %} aria-current="true"{% endif %} title="{{ l.name }}">{{ l.label }}</a>
+  {%- endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro star(fill, w=24, extra='') -%}
+<svg width="{{ w }}" height="{{ w }}" viewBox="0 0 24 24" aria-hidden="true"{{ extra|safe }}><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="{{ fill }}"/></svg>
+{%- endmacro %}
+
+{% macro ext(t) -%}<span class="vh"> ({{ t.ui.new_tab }})</span>{%- endmacro %}

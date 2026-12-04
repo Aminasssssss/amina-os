@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'">
+<title>amina.os · Amina Zhumatayeva</title>
+<meta name="description" content="{{ all_t.en.meta.index_desc }}">
+{% if base_url %}{% for l in site.langs %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ base_url }}/{{ l.code }}/index.html">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ base_url }}/">{% endif %}
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css?v={{ v }}">
+<link rel="stylesheet" href="assets/css/site.css?v={{ v }}">
+</head>
+<body class="page-root">
+<main id="main" class="root">
+  <div class="root-logo" aria-hidden="true">amina<span>.os</span></div>
+  <img class="root-ph" src="media/chair.jpg" alt="" width="{{ dims['chair'][0] }}" height="{{ dims['chair'][1] }}">
+  <div class="root-hello">
+    {%- for l in site.langs %}<p lang="{{ l.code }}">{{ all_t[l.code].root.hello }}</p>{% endfor %}
+  </div>
+  <nav class="root-langs" aria-label="Language · Тіл · Язык">
+    {%- for l in site.langs %}
+    <a href="{{ l.code }}/index.html" hreflang="{{ l.code }}" lang="{{ l.code }}" data-lang="{{ l.code }}"><b>{{ l.name }}</b><small>{{ all_t[l.code].root.choose }}</small></a>
+    {%- endfor %}
+  </nav>
+</main>
+<script src="assets/js/root.js?v={{ v }}" defer></script>
+</body>
+</html>

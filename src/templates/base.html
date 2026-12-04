@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ lang.code }}" class="{{ html_class|default('') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<meta name="author" content="{{ site.author }}">
+<meta name="theme-color" content="#1A0710">
+{% if base_url %}<link rel="canonical" href="{{ base_url }}/{{ lang.code }}/{{ page_file }}">
+{% for l in site.langs %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ base_url }}/{{ l.code }}/{{ page_file }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ base_url }}/">
+<meta property="og:url" content="{{ base_url }}/{{ lang.code }}/{{ page_file }}">
+<meta property="og:image" content="{{ base_url }}/media/og.jpg">
+{% endif %}<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:locale" content="{{ lang.og }}">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}assets/css/fonts.css?v={{ v }}">
+<link rel="stylesheet" href="{{ root }}assets/css/{{ css|default('site.css') }}?v={{ v }}">
+</head>
+<body class="page-{{ page_id }}">
+<a class="skip" href="#main">{{ t.ui.skip }}</a>
+{% block body %}{% endblock %}
+<script type="application/json" id="i18n">{{ i18n_json|safe }}</script>
+<script src="{{ root }}assets/js/{{ js|default('site.js') }}?v={{ v }}" defer></script>
+</body>
+</html>

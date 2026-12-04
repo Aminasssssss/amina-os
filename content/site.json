@@ -1,0 +1,478 @@
+{
+  "site_name": "amina.os",
+  "author": "Amina Zhumatayeva",
+  "langs": [
+    {
+      "code": "kk",
+      "label": "ҚАЗ",
+      "name": "Қазақша",
+      "og": "kk_KZ"
+    },
+    {
+      "code": "ru",
+      "label": "РУС",
+      "name": "Русский",
+      "og": "ru_RU"
+    },
+    {
+      "code": "en",
+      "label": "ENG",
+      "name": "English",
+      "og": "en_US"
+    }
+  ],
+  "default_lang": "en",
+  "email_user": "aminazhumataeva6",
+  "email_domain": "gmail.com",
+  "links": {
+    "github": "https://github.com/Aminasssssss",
+    "linkedin": "https://www.linkedin.com/in/amina-zhumatayeva-65777325b/",
+    "mastercard_demo": "https://mastercard.streamlit.app"
+  },
+  "polaroids": [
+    {
+      "img": "levis",
+      "x": 14,
+      "y": 16,
+      "mx": 17,
+      "my": 19,
+      "r": -6,
+      "d": 0.05
+    },
+    {
+      "img": "bows",
+      "x": 45,
+      "y": 18,
+      "mx": 83,
+      "my": 20,
+      "r": 5,
+      "d": 0.15
+    },
+    {
+      "img": "hanbok",
+      "x": 82,
+      "y": 17,
+      "mx": 20,
+      "my": 38,
+      "r": 6,
+      "d": 0.25
+    },
+    {
+      "img": "river",
+      "x": 93,
+      "y": 45,
+      "mx": 84,
+      "my": 40,
+      "r": -5,
+      "d": 0.35
+    },
+    {
+      "img": "polka",
+      "x": 85,
+      "y": 72,
+      "mx": 50,
+      "my": 15,
+      "r": 7,
+      "d": 0.45
+    },
+    {
+      "img": "chair",
+      "x": 65,
+      "y": 42,
+      "mx": 52,
+      "my": 33,
+      "r": -3,
+      "d": 0.6,
+      "big": true
+    }
+  ],
+  "tapes": [
+    {
+      "img": "kid-tiara",
+      "r": -4
+    },
+    {
+      "img": "kid-cake",
+      "r": 3
+    },
+    {
+      "img": "kid-bows",
+      "r": -2
+    },
+    {
+      "img": "kid-lilac",
+      "r": 5
+    },
+    {
+      "img": "kid-yellow",
+      "r": -5
+    },
+    {
+      "img": "kid-penguin",
+      "r": 2
+    }
+  ],
+  "subjects_now": [
+    {
+      "color": "#FFC6E3",
+      "icon": "lock"
+    },
+    {
+      "color": "#C4D9F2",
+      "icon": "code"
+    },
+    {
+      "color": "#F6E83A",
+      "icon": "chart"
+    },
+    {
+      "color": "#CDEEE8",
+      "icon": "db"
+    }
+  ],
+  "frames": [
+    {
+      "img": "river"
+    },
+    {
+      "img": "hanbok"
+    },
+    {
+      "img": "locks"
+    },
+    {
+      "img": "park"
+    },
+    {
+      "img": "mosaic2",
+      "wide": true
+    },
+    {
+      "img": "orange"
+    },
+    {
+      "img": "polka"
+    },
+    {
+      "img": "chair"
+    },
+    {
+      "img": "green"
+    },
+    {
+      "img": "bows"
+    },
+    {
+      "img": "autumn",
+      "wide": true
+    },
+    {
+      "img": "painting"
+    },
+    {
+      "img": "umbrella"
+    },
+    {
+      "img": "olive"
+    },
+    {
+      "img": "amina"
+    },
+    {
+      "img": "lake",
+      "wide": true
+    },
+    {
+      "img": "floral"
+    },
+    {
+      "img": "levis"
+    },
+    {
+      "img": "amber"
+    },
+    {
+      "img": "mosaic"
+    },
+    {
+      "img": "sunny"
+    },
+    {
+      "img": "cardigan",
+      "wide": true
+    },
+    {
+      "img": "wallpaper"
+    },
+    {
+      "img": "gingham"
+    },
+    {
+      "img": "pizza"
+    },
+    {
+      "img": "yellowcafe"
+    },
+    {
+      "img": "car"
+    },
+    {
+      "img": "beanie"
+    },
+    {
+      "img": "stage",
+      "wide": true
+    },
+    {
+      "img": "rug"
+    },
+    {
+      "img": "exit"
+    }
+  ],
+  "track_tags": [
+    [
+      "mobile",
+      "backend",
+      "data",
+      "4 languages",
+      "offline"
+    ],
+    [
+      "integrations",
+      "EDS",
+      "Playwright",
+      "PostgreSQL"
+    ],
+    [
+      "Qwen2.5-VL",
+      "Ollama",
+      "TypeScript",
+      "Express"
+    ],
+    [
+      "in progress"
+    ]
+  ],
+  "ticket_colors": [
+    "#E3D2FA",
+    "#F7A9CF",
+    "#F6E83A",
+    "#C4D9F2"
+  ],
+  "folders": [
+    {
+      "c": "ml",
+      "fc": "#F7C3DC",
+      "tab": "ML-Process-Optimizer",
+      "deco": "stat",
+      "url": "https://github.com/Aminasssssss/ML-Process-Optimizer",
+      "link": "repo",
+      "tags": [
+        "anomaly detection",
+        "time series"
+      ]
+    },
+    {
+      "c": "ml",
+      "fc": "#C4D9F2",
+      "tab": "mastercard-data-quest",
+      "deco": "clip",
+      "url": "https://mastercard.streamlit.app",
+      "link": "demo",
+      "tags": [
+        "PyTorch",
+        "ensemble"
+      ]
+    },
+    {
+      "c": "ops",
+      "fc": "#F3E2B5",
+      "tab": "telecom-customer-intelligence",
+      "deco": "stat",
+      "url": "https://github.com/Aminasssssss/telecom-customer-intelligence",
+      "link": "repo",
+      "tags": [
+        "FastAPI",
+        "MLflow",
+        "K8s"
+      ]
+    },
+    {
+      "c": "ops",
+      "fc": "#CDEEE8",
+      "tab": "data-engineering-pipeline",
+      "url": "https://github.com/Aminasssssss/data-engineering-pipeline",
+      "link": "repo",
+      "tags": [
+        "Airflow",
+        "dbt",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "c": "ml",
+      "fc": "#E3D2FA",
+      "tab": "realtime-anomaly-detection",
+      "deco": "clip",
+      "url": "https://github.com/Aminasssssss/realtime-anomaly-detection",
+      "link": "repo",
+      "tags": [
+        "LSTM",
+        "PyTorch"
+      ]
+    },
+    {
+      "c": "ops",
+      "fc": "#F7C3DC",
+      "tab": "AutoML_Platform",
+      "url": "https://github.com/Aminasssssss/AutoML_Platform",
+      "link": "repo",
+      "tags": [
+        "MLflow",
+        "SHAP"
+      ]
+    },
+    {
+      "c": "ops",
+      "fc": "#C4D9F2",
+      "tab": "Breast_Cancer_Prediction_API",
+      "deco": "stat",
+      "url": "https://github.com/Aminasssssss/Breast_Cancer_Prediction_API",
+      "link": "repo",
+      "tags": [
+        "FastAPI",
+        "Docker"
+      ]
+    },
+    {
+      "c": "web",
+      "fc": "#F3E2B5",
+      "tab": "travel-planner",
+      "deco": "stat",
+      "url": "https://github.com/Aminasssssss/travel-planner",
+      "link": "repo",
+      "tags": [
+        "Angular",
+        "Django"
+      ]
+    },
+    {
+      "c": "ml",
+      "fc": "#CDEEE8",
+      "tab": "Driver-Drowsiness-System",
+      "url": "https://github.com/Aminasssssss/Driver-Drowsiness-System",
+      "link": "repo",
+      "tags": [
+        "OpenCV",
+        "dlib"
+      ]
+    },
+    {
+      "c": "web",
+      "fc": "#E3D2FA",
+      "tab": "kariyer-kz",
+      "deco": "clip",
+      "tags": [
+        "Angular 21",
+        "Django REST"
+      ]
+    },
+    {
+      "c": "web",
+      "fc": "#F7C3DC",
+      "tab": "kbtu-university-system",
+      "url": "https://github.com/Aminasssssss/kbtu-university-system",
+      "link": "repo",
+      "tags": [
+        "Java",
+        "OOP"
+      ]
+    },
+    {
+      "c": "ops",
+      "fc": "#C4D9F2",
+      "tab": "telecom-churn-mlops",
+      "url": "https://github.com/Aminasssssss/telecom-churn-mlops",
+      "link": "repo",
+      "tags": [
+        "scikit-learn",
+        "FastAPI"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "cat": 0,
+      "name": "Python"
+    },
+    {
+      "cat": 0,
+      "name": "PyTorch"
+    },
+    {
+      "cat": 0,
+      "name": "scikit-learn · XGBoost"
+    },
+    {
+      "cat": 0,
+      "name": "OpenCV"
+    },
+    {
+      "cat": 0,
+      "name": "local LLMs · Ollama"
+    },
+    {
+      "cat": 1,
+      "name": "FastAPI · Django REST"
+    },
+    {
+      "cat": 1,
+      "name": "Node.js · Express"
+    },
+    {
+      "cat": 1,
+      "name": "PostgreSQL"
+    },
+    {
+      "cat": 1,
+      "name": "Playwright"
+    },
+    {
+      "cat": 2,
+      "name": "Angular · React"
+    },
+    {
+      "cat": 2,
+      "name": "TypeScript"
+    },
+    {
+      "cat": 3,
+      "name": "MLflow · Airflow · dbt"
+    },
+    {
+      "cat": 3,
+      "name": "Docker · Kubernetes"
+    },
+    {
+      "cat": 3,
+      "name": "GitHub Actions"
+    }
+  ],
+  "needs": [
+    96,
+    100,
+    92,
+    88,
+    74,
+    18
+  ],
+  "funnel": [
+    5754,
+    1390,
+    832,
+    196,
+    154,
+    73
+  ]
+}

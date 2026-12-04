@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import langswitch with context %}
+{% block body %}
+<div class="cv-bar">
+  <a class="cv-back" href="index.html">← {{ t.cv.back }}</a>
+  <div class="cv-actions">{{ langswitch(t, site, lang, page_file) }}</div>
+</div>
+<main id="main" class="cv pv-page">
+  <h1>{{ t.privacy.h1 }}</h1>
+  <p class="cv-loc">{{ t.privacy.updated }}</p>
+  {%- for s in t.privacy.sections %}
+  <section><h2>{{ s.h }}</h2><p>{{ s.p }}</p></section>
+  {%- endfor %}
+</main>
+<footer class="cv-foot"><span>{{ t.ui.footer_right }}</span><a href="cv.html">{{ t.ui.cv_link }}</a></footer>
+{% endblock %}
