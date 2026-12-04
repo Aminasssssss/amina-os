@@ -24,7 +24,7 @@ th { background: #eee; } code { font-family: "DejaVu Sans Mono", monospace; font
 pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; white-space: pre-wrap; word-break: break-word; border: 1px solid #aaa; padding: 6pt; background: #fafafa; }
 img { max-width: 100%; max-height: 225mm; } figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; } figcaption { font-size: 9.5pt; color: #333; }
 td img { max-height: 160mm; }
-.title { text-align: center; padding-top: 55mm; } .title h1 { font-size: 24pt; page-break-before: avoid; } .title p { font-size: 13pt; margin: 4pt 0; }
+.title { text-align: center; padding-top: 45mm; page-break-after: always; } .title p { text-align: center; } .title h1 { font-size: 24pt; page-break-before: avoid; } .title p { font-size: 13pt; margin: 4pt 0; }
 .toc li { margin: 2pt 0; } .small { font-size: 9.5pt; color: #333; }
 .gallery figure { display: inline-block; width: 48%; vertical-align: top; margin: 4pt 0.8%; } .gallery img { border: 1px solid #999; }
 .q { border-left: 4px solid #C2187A; background: #fff5fa; padding: 6pt 8pt; margin: 6pt 0; white-space: pre-wrap; font-family: "DejaVu Sans", sans-serif; font-size: 9.2pt; }
@@ -38,8 +38,14 @@ def embed_images(html_text, base):
         p = (base / src).resolve()
         if not p.exists():
             return m.group(0)
-        mime = "image/png" if p.suffix == ".png" else "image/jpeg"
-        return m.group(0).replace(src, f"data:{mime};base64,{base64.b64encode(p.read_bytes()).decode()}")
+        data, mime = p.read_bytes(), ("image/png" if p.suffix == ".png" else "image/jpeg")
+        if p.suffix == ".png" and len(data) > 300_000 and "diagrams" not in str(p) and "wireframes" not in str(p):
+            import io
+            from PIL import Image
+            buf = io.BytesIO()
+            Image.open(p).convert("RGB").save(buf, "JPEG", quality=78, optimize=True)
+            data, mime = buf.getvalue(), "image/jpeg"
+        return m.group(0).replace(src, f"data:{mime};base64,{base64.b64encode(data).decode()}")
     return re.sub(r'<img[^>]+src="([^"]+)"', rep, html_text)
 
 
@@ -52,7 +58,7 @@ def md(path):
 
 def git(*args):
     try:
-        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
     except Exception:
         return ""
 
@@ -87,8 +93,8 @@ def report():
              ("05_multilingual_accessibility.md", "5. Multilingual and accessible experience"), ("06_testing.md", "6. Testing, security and quality improvement"),
              ("defects.md", "6a. Defect log"), ("07_ai_workflow.md", "7. Repository, AI workflow and agentic code review"),
              ("08_deployment.md", "8. Deployment, launch evidence and reflection")]
-    toc = "<h1 class='first'>Contents</h1><ol class='toc'>" + "".join(f"<li>{t}</li>" for _, t in parts) + \
-          "<li>Appendix A. Screenshots of the built site</li><li>Appendix B. Automated test log</li><li>Appendix C. Deployed site checks</li></ol>"
+    toc = "<h1 class='first'>Contents</h1><ul class='toc' style='list-style:none;padding-left:0'>" + "".join(f"<li>{t}</li>" for _, t in parts) + \
+          "<li>Appendix A. Screenshots of the built site</li><li>Appendix B. Automated test log</li><li>Appendix C. Deployed site checks</li></ul>"
     body = [title("Report: requirements, ethics, design, tests, review, launch"), toc]
     for f, t in parts:
         p = DOCS / f
@@ -97,7 +103,7 @@ def report():
             h = re.sub(r"<h1>.*?</h1>", f"<h1>{t}</h1>", h, count=1)
             body.append(h)
     shots = sorted((DOCS / "evidence" / "screens").glob("*.png"))
-    gal = "".join(f"<figure><img src='{s.relative_to(DOCS)}'><figcaption>{s.stem.replace('_', ' ')}</figcaption></figure>" for s in shots)
+    gal = "".join(f'<figure><img src="{s.relative_to(DOCS)}"><figcaption>{s.stem.replace("_", " ")}</figcaption></figure>' for s in shots)
     body.append(embed_images(f"<h1>Appendix A. Screenshots of the built site</h1><div class='gallery'>{gal}</div>", DOCS))
     log = (DOCS / "evidence" / "test_run.txt")
     body.append("<h1>Appendix B. Automated test log</h1><pre>" + html.escape(log.read_text() if log.exists() else "not run") + "</pre>")
@@ -105,7 +111,7 @@ def report():
     dep_html = md(dep) if dep.exists() else "<p>Run <code>python3 tests/deployed_check.py https://...</code> after deployment.</p>"
     dep_html = re.sub(r"<h1>.*?</h1>", "", dep_html, count=1)
     dshots = sorted((DOCS / "evidence" / "deployed").glob("*.png")) if (DOCS / "evidence" / "deployed").exists() else []
-    dgal = "".join(f"<figure><img src='{s.relative_to(DOCS)}'><figcaption>deployed {s.stem}</figcaption></figure>" for s in dshots)
+    dgal = "".join(f'<figure><img src="{s.relative_to(DOCS)}"><figcaption>deployed {s.stem}</figcaption></figure>' for s in dshots)
     body.append(embed_images(f"<h1>Appendix C. Deployed site checks</h1>{dep_html}<div class='gallery'>{dgal}</div>", DOCS))
     doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(body)}</body></html>"
     OUT.mkdir(exist_ok=True)
