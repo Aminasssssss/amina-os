@@ -1,0 +1,39 @@
+test_cv_and_back (test_browser.T07_Navigation.test_cv_and_back) ... ok
+test_nav_links (test_browser.T07_Navigation.test_nav_links) ... ok
+test_keeps_section_and_remembers (test_browser.T08_LanguageSwitching.test_keeps_section_and_remembers) ... ok
+test_switch_on_every_page (test_browser.T08_LanguageSwitching.test_switch_on_every_page) ... ok
+test_language_menu_visible_on_phone (test_browser.T09_Responsive.test_language_menu_visible_on_phone) ... ok
+test_no_horizontal_scroll (test_browser.T09_Responsive.test_no_horizontal_scroll) ... ok
+test_clean_load (test_browser.T10_NoFailedRequests.test_clean_load) ... ok
+test_valid_submit_builds_mailto (test_browser.T11_ContactForm.test_valid_submit_builds_mailto) ... ok
+test_validate_function_cases (test_browser.T11_ContactForm.test_validate_function_cases) ... ok
+test_validation_messages_in_each_language (test_browser.T11_ContactForm.test_validation_messages_in_each_language) ... ok
+test_axe (test_browser.T12_Accessibility.test_axe) ... ok
+test_keyboard (test_browser.T14_Keyboard.test_keyboard) ... ok
+test_reduced (test_browser.T15_ReducedMotion.test_reduced) ... ok
+test_no_js (test_browser.T16_NoJavaScript.test_no_js) ... ok
+test_404 (test_browser.T17_NotFound.test_404) ... ok
+test_print (test_browser.T18_PrintCV.test_print) ... ok
+test_email (test_browser.T19_EmailNotPlainInHtml.test_email) ... ok
+test_weight (test_browser.T20_FirstLoadWeight.test_weight) ... ok
+test_every_character_of_kk_and_ru_content_is_covered (test_fonts.T06_KazakhGlyphs.test_every_character_of_kk_and_ru_content_is_covered) ... ok
+test_kazakh_letters_in_all_cyrillic_fallbacks (test_fonts.T06_KazakhGlyphs.test_kazakh_letters_in_all_cyrillic_fallbacks) ... ok
+test_same_keys_and_no_untranslated (test_static.T01_ContentCompleteness.test_same_keys_and_no_untranslated) ... ok
+test_pages_exist (test_static.T02_BuildOutput.test_pages_exist) ... ok
+test_kazakh_letters_present (test_static.T03_LanguageMetadata.test_kazakh_letters_present) ... ok
+test_meta_per_language (test_static.T03_LanguageMetadata.test_meta_per_language) ... ok
+test_css_urls_resolve (test_static.T04_LinksAndAssets.test_css_urls_resolve) ... ok
+test_internal_refs_resolve (test_static.T04_LinksAndAssets.test_internal_refs_resolve) ... ok
+test_blank_targets_have_noopener (test_static.T05_SecurityStatic.test_blank_targets_have_noopener) ... ok
+test_csp_and_no_external_resources (test_static.T05_SecurityStatic.test_csp_and_no_external_resources) ... ok
+test_json_block_cannot_close_script (test_static.T05_SecurityStatic.test_json_block_cannot_close_script) ... ok
+test_no_private_identifiers (test_static.T05_SecurityStatic.test_no_private_identifiers)
+NFR-03: no student ID, phone number or GPA anywhere in the published files. ... ok
+test_no_secrets_or_raw_template_text (test_static.T05_SecurityStatic.test_no_secrets_or_raw_template_text) ... ok
+test_alt_present (test_static.T13_AltText.test_alt_present) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 172.884s
+
+OK
+exit 0
