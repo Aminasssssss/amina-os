@@ -17,7 +17,7 @@ src/media/      photos (faces of other people blurred), Hixwood demo video
 src/htaccess.txt  Apache rules: HTTPS redirect, 404 page, security headers
 tools/build.py  builds dist/ (9 language pages + root + 404 + robots + sitemap)
 tools/vendor_fonts.py  copies fonts from node_modules/@fontsource
-tests/          unittest + Playwright + axe-core test suite (32 tests)
+tests/          unittest + Playwright + axe-core test suite (37 tests)
 docs/           requirements, privacy review, design and UML, testing, AI workflow, deployment
 prototype/      iteration 0-1: the original one-file page from the first vibe-coding session
 AGENTS.md       instructions for AI coding agents working in this repository

@@ -1,0 +1,39 @@
+# T4. Vibe-coded implementation
+
+## 1. Tool
+
+Vibe-coding platform: **Claude by Anthropic (claude.ai web app, agentic mode with a cloud workspace)**. The configured model for the TSIS session was `claude-opus-5-5` (the serving model can differ; the platform shows only the configured name). Deployment steps on Amina's Mac use **Claude Code**. No paid vibe-coding subscription was bought for this work.
+
+## 2. Initial prompts and first usable outputs
+
+The full prompts and responses are in `03_AI_Evidence.pdf`. Short version:
+
+| Iteration | Initial prompt (exact text, Russian) | First usable output | Where it is saved |
+|---|---|---|---|
+| 0 (18 Nov) | «ну бля не тот вайб что я хотела» (after Amina sent her Pinterest references; the assistant then asked which mood to take and rebuilt the page) | One-file English portfolio "amina.os": photo desk, posters, diary, media player, folders, receipt, tickets, Sims scene, mailbox | commit `6cdfa32`, `prototype/index.html` |
+| 1 (4 Dec) | «...была на хигсфилд хакатоне для девочек в алматы прошла на финал среди 100 девушек по тех направлению защитила свой проект который сделала на их supercomputer вот его тоже надо добавить в мой портфолио...» | SOUL CAMP section with the Hixwood demo video | commit `254f618` |
+| 1 (4 Dec) | «...добавим 3d что то например чтобы там дневник открывался и еще чтобы the projects issue там моя фотка ... из квадратиков ... 3d ... с файлами тоже можно поиграться...» | 3D diary, tile poster, folders, holo tickets | commit `f8bc7f5` |
+| 2 (4 Dec) | «прям чтобы по тсис я набрала фулку ... это портфолио которое буду показывать например гугл ...», then «давай там чтобы фуллку брать все делай» | Trilingual static build from content files; first build screenshot showed 3 defects (D-01..D-03) | commits `419af3a` to `90e7996` |
+
+## 3. Code structure
+
+- Semantic HTML: `header`, `main`, `section` with headings, `nav` for menus, `article` for project folders and school passes, `figure`/`figcaption` for photos, `form` with `label`s, `table` for the plans board.
+- Maintainable CSS: one stylesheet with CSS variables for colors and fonts; sections grouped and commented; responsive rules at 980 px and 620 px; reduced-motion rules.
+- JavaScript only where it adds behaviour (desk physics, slider, camcorder, film scroll, player, 3D effects, form). No libraries.
+- Content separate from presentation: all text in `content/*.json`, templates only reference keys.
+
+## 4. Repository
+
+GitHub repository with meaningful commits (see `git log`), `README.md` (purpose, structure, commands, deploy, licenses) and `AGENTS.md` (scope, commands, conventions, acceptance criteria).
+
+## 5. Inspection of generated files
+
+| What was checked | Finding | Action |
+|---|---|---|
+| Unused code and third-party loads | The prototype loaded seven font families from Google Fonts (third-party request, blocked by a strict CSP) and had all CSS and JS inline in one file | Fonts self-hosted; CSS and JS moved to separate files so the CSP can forbid inline scripts |
+| Placeholder text | None left; test T05 fails on raw `{{`, `{%` or "undefined" in pages | — |
+| Fabricated claims | The first SOUL CAMP draft was checked against Amina's words: "finalist", "among 100 participants", "tech track"; a stage photo with prize cheques was not used because it could suggest a win | Wording kept to "finalist"; photo left out |
+| Exposed secrets | No keys or passwords in the project; T05 secret scan | — |
+| Unnecessary packages | No runtime packages; dev packages only for fonts and accessibility tests | package.json limited to 12 pinned dev packages |
+| Prototype bug | Ticket note class `tn` clashed with the then/now frame (D-02) | Fixed |
+| Template bug | `ui.copy` key collided with Python `dict.copy` (D-01) | Fixed |

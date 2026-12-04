@@ -137,7 +137,7 @@ In scope: a home page with introduction and language selector; education; comple
 |---|---|---|---|
 | 0 | 18 Nov 2026 | First vibe-coded portfolio from Amina's references | English one-file page, published as a private web page |
 | 1 | 4 Dec 2026 | Add the SOUL CAMP final and 3D effects after Amina's feedback | Hixwood section, opening diary, 3D tiles and folders |
-| 2 | 4-5 Dec 2026 | Meet TSIS requirements: three languages, missing content, privacy, accessibility, tests | Static multi-page site, 30 automated tests passing |
+| 2 | 4-5 Dec 2026 | Meet TSIS requirements: three languages, missing content, privacy, accessibility, tests | Static multi-page site, 37 automated tests passing |
 | 3 | 5-6 Dec 2026 | Agentic review, deployment, launch evidence | Release v1.0.0 on InfinityFree |
 
 | Checkpoint | What was prepared | Teacher feedback | What changed after it |
