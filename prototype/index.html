@@ -554,6 +554,71 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
 @media (max-width:980px){.soul-top,.hx,.hx-res{grid-template-columns:1fr}.hx-pipe{grid-template-columns:repeat(4,minmax(0,1fr))}.strip-wrap{width:min(250px,70%)}.hx-pipe div.ok{grid-column:span 2}}
 @media (max-width:620px){.soul-pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.spic{padding:7px 7px 32px}.spic:first-child{grid-column:span 2}.spic:first-child .ph{aspect-ratio:4/3}.spic figcaption{font-size:19px}.hx-pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.dino{right:-34px;width:68px}.hx-win{box-shadow:0 0 0 2px #2A0F1E,5px 5px 0 #2A0F1E}}
 
+/* ============ 3D pass ============ */
+/* diary: a real book, the cover opens on its spine */
+.diary.book3d{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;perspective:2200px}
+.bk-left{position:relative;border-radius:14px 4px 4px 14px;background:linear-gradient(90deg,transparent 70%,rgba(150,20,90,.10))}
+.bk-hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--hand);font-size:30px;line-height:1.1;color:#C2187A;transition:opacity .4s}
+.bk-hint small{display:block;font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:8px}
+.book3d.open .bk-hint{opacity:0}
+.pagewrap{transform-style:preserve-3d}
+.bk-cover{position:absolute;inset:0;z-index:6;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.25s cubic-bezier(.6,.05,.25,1);cursor:pointer;outline-offset:6px}
+.book3d.open .bk-cover{transform:rotateY(-178deg)}
+.bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px 14px 14px 6px}
+.bk-front.cover{aspect-ratio:auto;box-shadow:0 26px 50px rgba(150,20,90,.28),inset 10px 0 18px rgba(0,0,0,.18)}
+.bk-front::after{content:"tap to open ✦";position:absolute;right:16px;bottom:12px;font-family:var(--mono);font-size:13px;color:#FFE3F0}
+.bk-back{transform:rotateY(180deg);background:#F7B7D5;background-image:var(--grain);box-shadow:inset -14px 0 22px rgba(120,0,60,.18);padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-radius:14px 6px 6px 14px}
+.bk-back .own{font-family:var(--mono);font-size:14px;color:#7A1F55}
+.bk-back .nm{font-family:var(--hand);font-size:clamp(56px,6vw,84px);line-height:.9;color:#C2187A}
+.bk-back .ln2{border-bottom:2px dashed #C2187A;opacity:.5;margin:6px 0 10px;max-width:280px}
+.bk-back .sub2{font-family:var(--sans);font-weight:700;font-size:15px;color:#4A2A3C}
+.bk-back .gem{position:absolute}
+.bk-back .bkx{position:absolute;right:18px;top:14px;font-family:var(--mono);font-size:13px;color:#7A1F55}
+.diary-ph{transition:opacity .5s .9s,transform .6s .9s}
+.book3d:not(.open) .diary-ph{opacity:0;transform:rotate(7deg) translateY(20px)}
+@media (max-width:980px){
+  .diary.book3d{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}
+  .bk-left{border-radius:14px 14px 4px 4px;background:linear-gradient(0deg,rgba(150,20,90,.10),transparent 30%)}
+  .bk-cover{transform-origin:50% 0}
+  .book3d.open .bk-cover{transform:rotateX(178deg)}
+  .bk-back{transform:rotateX(180deg);border-radius:14px 14px 6px 6px}
+  .bk-face{border-radius:6px}
+  .diary-ph{top:-30px}
+}
+/* projects poster: the photo is cut into 3D tiles */
+.gridposter{perspective:1500px}
+.gp-inner{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.gp-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));transform-style:preserve-3d;z-index:1}
+.gp-t{background-repeat:no-repeat;box-shadow:inset 0 0 0 .75px #111;transform:translateZ(var(--z,0px)) rotateY(0deg);transition:transform .9s cubic-bezier(.2,1.25,.35,1) var(--td,0s),filter .3s;backface-visibility:hidden}
+.js .gridposter.tiled:not(.in) .gp-t{transform:rotateY(-96deg)}
+.gridposter.settled .gp-t{transition:transform .35s cubic-bezier(.2,1.2,.4,1),filter .3s}
+.gridposter.tiled .gp-inner{overflow:visible}
+.gridposter.tiled .gp-inner>img,.gridposter.tiled .gp-inner::before{opacity:0}
+.gridposter.tiled .gw{transform:translateZ(46px);filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}
+.gridposter.tiled .gp-year{transform:translateZ(46px)}
+.gp-t.hi{filter:brightness(1.12) saturate(1.15)}
+/* folders stand up from the desk, front flap opens toward you */
+.folders{perspective:1600px}
+.folder{transform-style:preserve-3d;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,1.2,.3,1) var(--fd,0s)}
+.js .folder:not(.up){transform:rotateX(62deg) translateY(18px)}
+.folder.up:hover{transform:translateZ(26px) rotateX(-4deg);transition-delay:0s}
+.folder .front{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.folder.up:hover .front,.folder.up:focus-within .front{transform:rotateX(-34deg)}
+.folder .sheet{backface-visibility:hidden}
+.ftabs{perspective:520px}
+.ftab{transform:rotateX(26deg);transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,1.4,.4,1),background .2s}
+.ftab:hover,.ftab[aria-pressed="true"],.ftab.ctab.done{transform:rotateX(0) translateY(-3px)}
+/* holo cards: tickets and member cards tilt toward the pointer with a foil sheen */
+.tickets,.members{perspective:900px}
+.holo,.tilty{transform-style:preserve-3d}
+.holo.tilt,.tilty.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(10px)!important;transition:transform .08s linear;translate:0 0!important}
+.holo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:color-dodge;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.75),transparent 42%),linear-gradient(115deg,transparent 20%,rgba(255,79,168,.35) 38%,rgba(200,242,58,.35) 50%,rgba(127,224,255,.35) 62%,transparent 80%);background-size:100% 100%,220% 220%;background-position:0 0,var(--gx,50%) var(--gy,50%)}
+.holo.tilt::after{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .bk-cover,.gp-t,.folder,.ftab,.gp-inner{transition:none!important}
+  .js .folder:not(.up),.js .gridposter.tiled:not(.in) .gp-t{transform:none}
+}
+
 @media (max-width:980px){
   .posters{grid-template-columns:1fr;gap:18px;padding-inline:16px}
   .poster{min-height:320px;transform:none!important}
@@ -691,19 +756,8 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
 </section>
 
 <section class="sec diarysec" id="diary">
-  <div class="wrap diary">
-    <div class="cover" data-pop>
-      <div class="letters" aria-label="Dear diary"><div><span class="cl">D</span><span class="cl">E</span><span class="cl">A</span><span class="cl">R</span></div><div><span class="cl">D</span><span class="cl">i</span><span class="cl">A</span><span class="cl">R</span><span class="cl">Y</span></div></div>
-      <svg class="stk paperstar" style="left:6%;top:8%" width="86" height="86" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#F6E83A"/></svg>
-      <svg class="stk paperstar" style="right:8%;bottom:9%" width="74" height="74" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#F6E83A"/></svg>
-      <div class="stk gem" style="--s:34px;--g1:#7fe0ff;--g2:#1e8fc9;left:14%;top:30%"></div>
-      <div class="stk gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:16%;top:12%"></div>
-      <div class="stk gem" style="--s:40px;--g1:#ff6b6b;--g2:#a10d1d;left:20%;bottom:16%"></div>
-      <div class="stk gem" style="--s:24px;--g1:#c9ff8a;--g2:#4c9a12;right:30%;bottom:8%"></div>
-      <div class="stk gem" style="--s:22px;--g1:#d9b8ff;--g2:#6a2fc2;right:8%;top:42%"></div>
-      <svg class="stk" style="left:24%;bottom:28%" width="160" height="22" viewBox="0 0 160 22" aria-hidden="true"><path d="M2 11 Q12 1 22 11 T42 11 T62 11 T82 11 T102 11 T122 11 T142 11 T158 11" fill="none" stroke="#3E4FC4" stroke-width="4" stroke-linecap="round"/></svg>
-      <svg class="stk" style="left:66%;top:22%" width="44" height="40" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 019-3 5 5 0 019 3c0 6.4-9 12-9 12z" fill="#B85BD6" opacity=".8"/></svg>
-    </div>
+  <div class="wrap diary book3d" id="book">
+    <div class="bk-left" aria-hidden="true"><div class="bk-hint">tap the diary<small>it opens ✦</small></div></div>
     <div class="pagewrap" data-pop style="--dl:.12s">
       <div class="diary-ph"><span class="tape"></span><div class="ph flashable"><img src="media/gingham.jpg" alt="Amina selfie in a café"></div><span>me ♡</span></div>
       <div class="page">
@@ -715,6 +769,31 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
         <p>At work I build real products for logistics, and people use them every day.</p>
         <p>After classes: hackathons, pitches, Enactus, and too many fashion boards on Pinterest.</p>
         <p>I learn fast, I love teams, and I want things to <span class="hl">look good, not only work</span>. ♡</p>
+      </div>
+      <div class="bk-cover" id="bkCover" role="button" tabindex="0" aria-expanded="false" aria-label="Open the diary">
+          <div class="bk-face bk-front cover">
+      <div class="letters" aria-label="Dear diary"><div><span class="cl">D</span><span class="cl">E</span><span class="cl">A</span><span class="cl">R</span></div><div><span class="cl">D</span><span class="cl">i</span><span class="cl">A</span><span class="cl">R</span><span class="cl">Y</span></div></div>
+      <svg class="stk paperstar" style="left:6%;top:8%" width="86" height="86" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#F6E83A"/></svg>
+      <svg class="stk paperstar" style="right:8%;bottom:9%" width="74" height="74" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#F6E83A"/></svg>
+      <div class="stk gem" style="--s:34px;--g1:#7fe0ff;--g2:#1e8fc9;left:14%;top:30%"></div>
+      <div class="stk gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:16%;top:12%"></div>
+      <div class="stk gem" style="--s:40px;--g1:#ff6b6b;--g2:#a10d1d;left:20%;bottom:16%"></div>
+      <div class="stk gem" style="--s:24px;--g1:#c9ff8a;--g2:#4c9a12;right:30%;bottom:8%"></div>
+      <div class="stk gem" style="--s:22px;--g1:#d9b8ff;--g2:#6a2fc2;right:8%;top:42%"></div>
+      <svg class="stk" style="left:24%;bottom:28%" width="160" height="22" viewBox="0 0 160 22" aria-hidden="true"><path d="M2 11 Q12 1 22 11 T42 11 T62 11 T82 11 T102 11 T122 11 T142 11 T158 11" fill="none" stroke="#3E4FC4" stroke-width="4" stroke-linecap="round"/></svg>
+      <svg class="stk" style="left:66%;top:22%" width="44" height="40" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 019-3 5 5 0 019 3c0 6.4-9 12-9 12z" fill="#B85BD6" opacity=".8"/></svg>
+          </div>
+          <div class="bk-face bk-back">
+            <span class="bkx">close ✕</span>
+            <div class="own">this diary belongs to</div>
+            <div class="nm">Amina ♡</div>
+            <div class="ln2"></div>
+            <div class="sub2">KBTU · Information Systems · Almaty</div>
+            <div class="gem" style="--s:30px;--g1:#7fe0ff;--g2:#1e8fc9;left:12%;bottom:12%"></div>
+            <div class="gem" style="--s:22px;--g1:#c9ff8a;--g2:#4c9a12;left:24%;bottom:20%"></div>
+            <div class="gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:14%;top:22%"></div>
+            <svg style="position:absolute;right:12%;bottom:12%" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.9 7.1L22 9.2l-5.5 4.9 1.7 7.4L12 17.6 5.8 21.5l1.7-7.4L2 9.2l7.1-1.1z" fill="#F6E83A"/></svg>
+          </div>
       </div>
     </div>
   </div>
@@ -813,9 +892,9 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
       </div>
     </div>
     <div class="members">
-      <div class="mcard" data-pop><div class="mt">MEMBER<br>CARD</div><div class="who">Enactus KBTU</div><p>Full-stack developer on Kariyer Kz, a career platform for students: auth, job listings, application tracking. Angular + Django REST, agile team.</p></div>
-      <div class="mcard" data-pop style="--dl:.1s"><div class="mt">TECH<br>LEAD</div><div class="who">3 projects at once</div><p>Led ML, web and OOP university projects: architecture and code review across the teams.</p></div>
-      <div class="mcard" data-pop style="--dl:.2s"><div class="mt">SIDE<br>QUEST</div><div class="who">tutor</div><p>In the evenings I teach math and English to school students.</p></div>
+      <div class="mcard tilty" data-pop><div class="mt">MEMBER<br>CARD</div><div class="who">Enactus KBTU</div><p>Full-stack developer on Kariyer Kz, a career platform for students: auth, job listings, application tracking. Angular + Django REST, agile team.</p></div>
+      <div class="mcard tilty" data-pop style="--dl:.1s"><div class="mt">TECH<br>LEAD</div><div class="who">3 projects at once</div><p>Led ML, web and OOP university projects: architecture and code review across the teams.</p></div>
+      <div class="mcard tilty" data-pop style="--dl:.2s"><div class="mt">SIDE<br>QUEST</div><div class="who">tutor</div><p>In the evenings I teach math and English to school students.</p></div>
     </div>
   </div>
 </section>
@@ -853,10 +932,10 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
     <div class="label">olympiad era</div>
     <h3>before the stages, there was math</h3>
     <div class="tickets">
-      <div class="ticket" data-pop style="--tc:#E3D2FA"><div class="tt">OLYMPIAD · 2023</div><div class="tb">3rd place</div><div class="tw">Republican Math Olympiad</div><div class="tn">Kazakhstan</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
-      <div class="ticket" data-pop style="--tc:#F7A9CF;--dl:.08s"><div class="tt">OLYMPIAD · 2023</div><div class="tb">2nd place</div><div class="tw">Iranian Geometry Olympiad</div><div class="tn">international</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
-      <div class="ticket" data-pop style="--tc:#F6E83A;--dl:.16s"><div class="tt">OLYMPIAD · 2022-23</div><div class="tb">2nd × 2</div><div class="tw">Regional Math Olympiad</div><div class="tn">two years in a row</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
-      <div class="ticket" data-pop style="--tc:#C4D9F2;--dl:.24s"><div class="tt">DEBATE</div><div class="tb">finalist</div><div class="tw">Scholar’s Cup</div><div class="tn">English debate · Owlypia</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+      <div class="ticket holo" data-pop style="--tc:#E3D2FA"><div class="tt">OLYMPIAD · 2023</div><div class="tb">3rd place</div><div class="tw">Republican Math Olympiad</div><div class="tn">Kazakhstan</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+      <div class="ticket holo" data-pop style="--tc:#F7A9CF;--dl:.08s"><div class="tt">OLYMPIAD · 2023</div><div class="tb">2nd place</div><div class="tw">Iranian Geometry Olympiad</div><div class="tn">international</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+      <div class="ticket holo" data-pop style="--tc:#F6E83A;--dl:.16s"><div class="tt">OLYMPIAD · 2022-23</div><div class="tb">2nd × 2</div><div class="tw">Regional Math Olympiad</div><div class="tn">two years in a row</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
+      <div class="ticket holo" data-pop style="--tc:#C4D9F2;--dl:.24s"><div class="tt">DEBATE</div><div class="tb">finalist</div><div class="tw">Scholar’s Cup</div><div class="tn">English debate · Owlypia</div><div class="perf"></div><div class="stars">★★★★★</div><div class="bcs"></div></div>
     </div>
     <p class="note">+ a page in the republican book of talented youth «Жас дарын»</p>
   </div>
@@ -956,7 +1035,8 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
     <div class="masthead"><div class="mt">the <em>projects</em> issue</div><div class="issue">06 · amina.os magazine<br>12 repos · ML, MLOps, full-stack<br>github.com/Aminasssssss</div></div>
     <div class="gridposter" id="gp">
       <div class="gp-inner">
-        <img src="media/autumn.jpg" alt="">
+        <img src="media/autumn.jpg" alt="" id="gpImg">
+        <div class="gp-tiles" id="gpTiles" aria-hidden="true"></div>
         <div class="gw" style="left:calc(100%/16*8);top:calc(100%/8*1);width:calc(100%/16*8)"><span style="--i:0">P</span><span style="--i:1">R</span><span style="--i:2">O</span><span style="--i:3">J</span><span style="--i:4">E</span><span style="--i:5">C</span><span style="--i:6">T</span><span style="--i:7">S</span></div>
         <div class="gw" style="left:calc(100%/16*13);top:calc(100%/8*2);width:calc(100%/16*2)"><span style="--i:8">O</span><span style="--i:9">F</span></div>
         <div class="gw" style="left:calc(100%/16*10);top:calc(100%/8*4);width:calc(100%/16*2)"><span style="--i:10">M</span><span style="--i:11">Y</span></div>
@@ -1231,6 +1311,40 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:1
   /* ---------- folders ---------- */
   var tabs=document.querySelectorAll('.ftab'),fs=document.querySelectorAll('.folder');
   tabs.forEach(function(b){b.addEventListener('click',function(){var fl=b.dataset.f;tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});fs.forEach(function(el){el.hidden=!(fl==='all'||el.dataset.c===fl)})})});
+
+  /* ---------- 3D: diary book ---------- */
+  var book=$('book'),bkc=$('bkCover');
+  function bookSet(o){book.classList.toggle('open',o);bkc.setAttribute('aria-expanded',o?'true':'false');bkc.setAttribute('aria-label',o?'Close the diary':'Open the diary')}
+  bkc.addEventListener('click',function(){bookSet(!book.classList.contains('open'))});
+  bkc.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();bookSet(!book.classList.contains('open'))}});
+  if(reduce||bot||!('IntersectionObserver' in window)){bookSet(true)}else{var bio=new IntersectionObserver(function(es){if(es[0].isIntersecting){bio.disconnect();setTimeout(function(){bookSet(true)},500)}},{threshold:.45});bio.observe(book)}
+
+  /* ---------- 3D: poster tiles ---------- */
+  var gpi=$('gpImg'),gpt=$('gpTiles'),gpIn=gp.querySelector('.gp-inner'),tiles=[];
+  for(var r0=0;r0<8;r0++)for(var c0=0;c0<16;c0++){var td=document.createElement('div');td.className='gp-t';td.style.setProperty('--td',((c0+r0)*28)+'ms');td.style.backgroundImage='url(media/autumn.jpg)';gpt.appendChild(td);tiles.push({el:td,c:c0,r:r0})}
+  function tileBg(){var W=gpIn.clientWidth,H=gpIn.clientHeight,iw=gpi.naturalWidth,ih=gpi.naturalHeight;if(!iw||!W)return;
+    var sc=Math.max(W/iw,H/ih),dw=iw*sc,dh=ih*sc,ox=(W-dw)*.5,oy=(H-dh)*.22,tw=W/16,th=H/8;
+    tiles.forEach(function(t){t.el.style.backgroundSize=dw.toFixed(1)+'px '+dh.toFixed(1)+'px';t.el.style.backgroundPosition=(ox-t.c*tw).toFixed(1)+'px '+(oy-t.r*th).toFixed(1)+'px'});gp.classList.add('tiled')}
+  if(gpi.complete)tileBg();else gpi.addEventListener('load',tileBg);
+  addEventListener('resize',tileBg);
+  setTimeout(function(){var chk=setInterval(function(){if(gp.classList.contains('in')){clearInterval(chk);setTimeout(function(){gp.classList.add('settled')},1600)}},300)},0);
+  if(fine&&!reduce){var gpRaf=0,gpE=null;
+    gp.addEventListener('pointermove',function(e){gpE=e;if(!gpRaf)gpRaf=requestAnimationFrame(function(){gpRaf=0;if(!gp.classList.contains('settled'))return;var b=gpIn.getBoundingClientRect(),px=(gpE.clientX-b.left)/b.width,py=(gpE.clientY-b.top)/b.height;
+      gpIn.style.transform='rotateX('+((.5-py)*9).toFixed(2)+'deg) rotateY('+((px-.5)*12).toFixed(2)+'deg)';
+      var cx=px*16,cy=py*8;tiles.forEach(function(t){var d=Math.hypot(t.c+.5-cx,(t.r+.5-cy)*1.1),z=Math.max(0,1-d/3.2);t.el.style.setProperty('--z',(z*34).toFixed(1)+'px');t.el.classList.toggle('hi',z>.55)})})});
+    gp.addEventListener('pointerleave',function(){gpIn.style.transform='';tiles.forEach(function(t){t.el.style.setProperty('--z','0px');t.el.classList.remove('hi')})})}
+
+  /* ---------- 3D: folders stand up ---------- */
+  var fwrap=document.querySelector('.folders');
+  function standUp(){var k=0;fs.forEach(function(el){if(el.hidden)return;el.classList.remove('up');el.style.setProperty('--fd',(k++*70)+'ms')});void fwrap.offsetWidth;requestAnimationFrame(function(){fs.forEach(function(el){if(!el.hidden)el.classList.add('up')})});setTimeout(function(){fs.forEach(function(el){el.style.setProperty('--fd','0s')})},1800)}
+  if(reduce||bot||!('IntersectionObserver' in window)){fs.forEach(function(el){el.classList.add('up')})}else{var fio=new IntersectionObserver(function(es){if(es[0].isIntersecting){fio.disconnect();standUp()}},{threshold:.12});fio.observe(fwrap)}
+  tabs.forEach(function(b){if(b.dataset.f)b.addEventListener('click',function(){if(!reduce)standUp()})});
+
+  /* ---------- 3D: holo cards ---------- */
+  if(fine&&!reduce){document.querySelectorAll('.holo,.tilty').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;
+      c.style.setProperty('--ry',((px-.5)*22).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-py)*18).toFixed(2)+'deg');c.style.setProperty('--gx',(px*100).toFixed(1)+'%');c.style.setProperty('--gy',(py*100).toFixed(1)+'%');c.classList.add('tilt')});
+    c.addEventListener('pointerleave',function(){c.classList.remove('tilt')})})}
 
   /* ---------- sims ---------- */
   var t=$('toast'),tt;
