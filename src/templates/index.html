@@ -186,7 +186,7 @@
       <div class="label">{{ t.roll.label }}</div>
       <h2 class="h-sec" id="rollTitle">{{ t.roll.title_html|safe }}</h2>
     </div>
-    <div class="film" id="film">
+    <div class="film" id="film" tabindex="0" role="group" aria-labelledby="rollTitle">
       {%- for f in site.frames %}{% set tf = t.roll.frames[loop.index0] %}
       <figure class="frame{% if f.get("wide") %} wide{% endif %}"><span class="fn" aria-hidden="true">{{ '%02d'|format(loop.index) }}A ▸{% if loop.first %} KODAK 400{% endif %}</span><div class="ph flashable">{{ img(f.img, tf.alt) }}</div><figcaption>{{ tf.cap }}</figcaption></figure>
       {%- endfor %}
