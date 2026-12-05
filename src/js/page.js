@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
-  var T = {};
+  var T;
   try { T = JSON.parse(document.getElementById('i18n').textContent); } catch (e) { T = {}; }
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   var email = (T.email_user || '') + '@' + (T.email_domain || '');
