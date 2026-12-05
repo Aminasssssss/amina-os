@@ -15,7 +15,7 @@ The full prompts and responses are in `03_AI_Evidence.pdf`. Short version:
 | 1 (4 Dec) | «...была на хигсфилд хакатоне для девочек в алматы прошла на финал среди 100 девушек по тех направлению защитила свой проект который сделала на их supercomputer вот его тоже надо добавить в мой портфолио...» | SOUL CAMP section with the Hixwood demo video | commit `3c50294` |
 | 1 (4 Dec) | «...добавим 3d что то например чтобы там дневник открывался и еще чтобы the projects issue там моя фотка ... из квадратиков ... 3d ... с файлами тоже можно поиграться...» | 3D diary, tile poster, folders, holo tickets | commit `9c26ac2` |
 | 2 (4 Dec) | «прям чтобы по тсис я набрала фулку ... это портфолио которое буду показывать например гугл ...», then «давай там чтобы фуллку брать все делай» | Trilingual static build from content files; first build screenshot showed 3 defects (D-01..D-03) | commits `95b5dce` to `970d9d8` |
-| 4 (6 Dec) | «и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались ...», «он говорил чтобы мы еще на каком то допол языке делали кроме kaz rus eng корейский либо какой то европейский», «...чтобы прям на уровне рил сениора было» | Flipbook diary, Korean pages, depth effects, quality gates; screenshots showed 2 visual defects (D-19, D-20) | commits after `2ddcd9d` |
+| 4 (6 Dec) | «и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались ...», «он говорил чтобы мы еще на каком то допол языке делали кроме kaz rus eng корейский либо какой то европейский», «...чтобы прям на уровне рил сениора было» | Flipbook diary, Korean pages, depth effects, quality gates; screenshots showed 2 visual defects (D-19, D-20) | commits after `98f3c2d` |
 
 ## 3. Code structure
 

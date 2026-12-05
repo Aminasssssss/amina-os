@@ -314,11 +314,11 @@ Used: the fixes. Problems: two of the 'defects' were test-infrastructure issues 
 | Date | 5 Dec 2026 |
 | Activity | review |
 | Tool | separate Claude agent instance, read-only instruction |
-| Reviewed commit | 06b4f0c |
+| Reviewed commit | 50eb4d6 |
 
 **Prompt (exact)**
 
-<div class="q">You are a senior reviewer doing an agentic code review of a student&#x27;s static personal website (Software Engineering TSIS #01). The repository is at /home/claude/tsis/amina-os (git commit 06b4f0c). STRICTLY READ-ONLY: do not create, modify or delete any file anywhere, do not run git commands that change state, do not install packages. You may read files, grep, run `python3 tools/build.py` ONLY IF you first copy the repo to a temp dir (prefer not to build at all; dist/ already exists and is current), and you may open dist/ files.
+<div class="q">You are a senior reviewer doing an agentic code review of a student&#x27;s static personal website (Software Engineering TSIS #01). The repository is at /home/claude/tsis/amina-os (git commit 50eb4d6). STRICTLY READ-ONLY: do not create, modify or delete any file anywhere, do not run git commands that change state, do not install packages. You may read files, grep, run `python3 tools/build.py` ONLY IF you first copy the repo to a temp dir (prefer not to build at all; dist/ already exists and is current), and you may open dist/ files.
 
 Context to read first: AGENTS.md (conventions), docs/01_requirements.md (FR/NFR/AC), docs/03_design.md. Code: content/*.json (kk, ru, en, site), src/templates/*.html (Jinja2), src/js/site.js, src/js/page.js, src/js/root.js, src/css/site.css, src/htaccess.txt, tools/build.py, tests/*.py.
 
@@ -336,7 +336,7 @@ Return the full review as Markdown (a table of findings plus short notes). Your 
 
 <div class="a">
 
-### Code review: amina-os (TSIS #01), commit 06b4f0c
+### Code review: amina-os (TSIS #01), commit 50eb4d6
 
 I didn't change any files and didn't run the build. The `dist/` JS, CSS and `.htaccess` are byte-identical to `src/`, so I reviewed `src/` and confirmed in `dist/` where it mattered. I couldn't test anything that depends on InfinityFree (whether the redirect and headers actually take effect), so those points are marked unverified.
 
@@ -414,7 +414,7 @@ Used: 12 findings accepted (one partly), 3 corrected, 3 rejected with reasons (d
 | Date | 6 Dec 2026, 00:58 to 01:16 |
 | Activity | change requests, implementation, testing, review |
 | Output used | Korean pages (CR-01), StPageFlip diary, curved film, desk parallax, poster triptych, glossy passes, linters, Node unit tests, CI/CD workflows, web manifest, schema.org data, ADRs, Lighthouse tool |
-| Code produced | commits after `2ddcd9d` (see `git log`) |
+| Code produced | commits after `98f3c2d` (see `git log`) |
 
 **Prompts (exact, in order; several were sent while the work was running)**
 
@@ -464,7 +464,7 @@ English meaning: the instructor said the site must show real effort, at a real s
 
 </div>
 
-Note on numbers in this quote: the Lighthouse score 98 was the first run on that build; later runs of the same pages gave 86 to 96 on mobile because local measurements vary (docs/evidence/lighthouse/scores.md). What was done, in short: (1) replaced the CSS cover with StPageFlip in HTML mode, so the eight diary pages bend and turn with drag, swipe or buttons, with a page counter for keyboard and screen-reader users, and a plain grid with reduced motion (ADR 0007); (2) wrote `content/ko.json` with every key in polite Korean and `/ko/` pages with system Korean fonts (ADR 0008); (3) added depth effects that follow the existing look instead of new decoration: photos on the hero desk at different heights with a gentle tilt towards the mouse, film frames that turn away towards the edges like a strip on a reel, the three posters opening like a triptych, a soft glare on the education passes (ADR 0011); (4) added senior-level quality gates: ESLint/Stylelint/html-validate, the form rules extracted into a module with Node unit tests, GitHub Actions CI and a deploy workflow that runs only after all tests pass, a web manifest with icons, schema.org Person data, ADRs and a Lighthouse script.
+Note on numbers in this quote: the Lighthouse score 98 came from a run that most likely measured the still test mode of the page (headless Chrome reports itself as automated). Measured on the real animated page, mobile Performance is 88 to 93 (docs/evidence/lighthouse/scores.md); the baseline was 71. What was done, in short: (1) replaced the CSS cover with StPageFlip in HTML mode, so the eight diary pages bend and turn with drag, swipe or buttons, with a page counter for keyboard and screen-reader users, and a plain grid with reduced motion (ADR 0007); (2) wrote `content/ko.json` with every key in polite Korean and `/ko/` pages with system Korean fonts (ADR 0008); (3) added depth effects that follow the existing look instead of new decoration: photos on the hero desk at different heights with a gentle tilt towards the mouse, film frames that turn away towards the edges like a strip on a reel, the three posters opening like a triptych, a soft glare on the education passes (ADR 0011); (4) added senior-level quality gates: ESLint/Stylelint/html-validate, the form rules extracted into a module with Node unit tests, GitHub Actions CI and a deploy workflow that runs only after all tests pass, a web manifest with icons, schema.org Person data, ADRs and a Lighthouse script.
 
 **Evaluation**
 

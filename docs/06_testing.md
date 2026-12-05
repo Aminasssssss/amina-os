@@ -12,7 +12,7 @@ AMINA_BASE_URL=https://YOURNAME.free.nf python3 -m unittest discover -s tests -p
 python3 tests/deployed_check.py https://YOURNAME.free.nf                              # launch checks L-01..L-08
 ```
 
-Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (49 Python tests and 6 Node tests, OK).
+Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (50 Python tests and 6 Node tests, OK).
 
 ## 2. Automated tests
 
@@ -22,7 +22,7 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | T02 | test_static.py | All 14 pages, `.htaccess`, `robots.txt`, favicon are built | deployed-site prep |
 | T03 | test_static.py | `lang`, UTF-8, translated title and description per page; Kazakh letters present | multilingual |
 | T04 | test_static.py | Every internal link, anchor and asset (HTML and CSS) resolves | links |
-| T05 | test_static.py | CSP on every page, no external resources, no executable inline script, `noopener` on new-tab links, no secrets or raw template text, safe JSON block, no student ID, phone or GPA | security, privacy |
+| T05 | test_static.py | CSP on every page, no external resources, no executable inline script, `noopener` on new-tab links, no secrets or raw template text, safe JSON block, no student ID, phone or GPA on the site, and no student ID (any letter case) in any tracked file of the repository | security, privacy |
 | T06 | test_fonts.py | Fallback fonts contain Ә Ғ Қ Ң Ө Ұ Ү Һ І; every character of kk/ru content is covered (Korean uses system fonts, ADR 0008) | multilingual |
 | T07 | test_browser.py | Menu links scroll to their sections; CV link and back link work | navigation |
 | T08 | test_browser.py | Language menu on all 12 pages with correct targets; switch keeps page and section (also after plain scrolling); root remembers choice | language switching |

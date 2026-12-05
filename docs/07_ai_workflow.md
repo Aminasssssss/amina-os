@@ -15,6 +15,7 @@
 | E8 | 6 Dec 2026 | Change request, implementation | same | Opening animation for the diary when it reaches the middle of the screen; more animation like top specialists | Diary intro, title reveal, magnetic buttons, view transitions (D-25) |
 | R2 | 6 Dec 2026 | Second review (grading) | separate Claude agent instance (read-only) | Check the work task by task against the TSIS slides, verify claims, list gaps by importance | 14 findings: 10 accepted and fixed (the course list still needs facts from Amina), 1 rejected after checking, 2 left to Amina, 1 noted (`docs/evidence/grading_review.md`) |
 | R3 | 6 Dec 2026 | Third review (grading) | new separate Claude agent instance (read-only) | Same task as R2 (it could read the R2 record in the repository, but had not seen how the work was produced) | 11 findings: 9 accepted and fixed, 1 noted, 1 group left to Amina (`docs/evidence/grading_review.md`) |
+| R4 | 6 Dec 2026 | Fourth review (grading) | new separate Claude agent instance (read-only) | Same task; could read the earlier records | 10 findings: 7 accepted and fixed, 1 accepted pending Amina's decision (stage photo), 1 noted, 1 group left to Amina (`docs/evidence/grading_review.md`) |
 | E9 | after deploy | Deployment and deployed checks | Claude Code on Amina's Mac | Create the GitHub repository, push, run deployed checks | To be added by Amina |
 
 The exact prompts and complete responses with Amina's evaluation are in `03_AI_Evidence.pdf`.
@@ -32,7 +33,7 @@ The reviewer agent got the same context: AGENTS.md, requirements, design, and th
 
 ## 3. Agentic code review
 
-**Prompt (summary).** A separate agent instance reviewed commit `06b4f0c` read-only from four views: requirements, security, accessibility and maintainability. It had to give ID, severity, file and line, evidence, a fix, and say which suggestions the student might reasonably reject. Full prompt and full output: `03_AI_Evidence.pdf`, exchange E6; raw output saved in `docs/evidence/agent_review.md`.
+**Prompt (summary).** A separate agent instance reviewed commit `50eb4d6` read-only from four views: requirements, security, accessibility and maintainability. It had to give ID, severity, file and line, evidence, a fix, and say which suggestions the student might reasonably reject. Full prompt and full output: `03_AI_Evidence.pdf`, exchange E6; raw output saved in `docs/evidence/agent_review.md`.
 
 **Independent verification.** Before changing anything, the important findings were reproduced with a browser script (`docs/evidence/review_verification_before.txt`):
 

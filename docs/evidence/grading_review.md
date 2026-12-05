@@ -38,3 +38,20 @@ A new agent instance, which had not seen how the work was produced (it could rea
 | `axe_report.json` contained only `{}` | Accepted | The report now records tool, rules, pages, widths and the (empty) list of violations |
 | Final commit hash on the title pages will go stale | Noted | PDFs are rebuilt last, after the launch commit (TSIS_TASK step 7) |
 | Deployment, reflection, user test, language review, checkpoint feedback, own evaluations, course list, teammates' permission | Student-only | Left for Amina |
+
+# Fourth independent review (6 Dec 2026)
+
+A new agent instance repeated the check. Main conclusion: deployment and the student-only items are the largest open items; one serious repository problem remained.
+
+| Finding | Decision | Action |
+|---|---|---|
+| Student ID still in the repository in lower case (docs/08 example subdomain, and its history); the cleanup record claimed otherwise | Accepted | Removed; second history pass; repository-wide case-insensitive scan in T05; record corrected (D-30) |
+| One informal Korean form left (내가) | Accepted | 제가 |
+| "Requirements before code" contradicted by git order | Accepted | docs/01 now states the real order |
+| Screenshots, wireframes, DD-01 and one review row out of date | Accepted | Screenshots retaken, wireframes regenerated, texts corrected |
+| Deploy workflow would fail on the release tag without secrets | Accepted | Job skipped until `SITE_URL` is set |
+| Stage photo shows company growth figures while docs/02 said revenue is omitted | Accepted, needs Amina | Documented as an exception to confirm; figures will be blurred if the company prefers |
+| D-29 credited to the wrong review; IDs wrapping in report tables; Lighthouse possibly measured the still test page | Accepted | Corrected; first table column no longer wraps; Lighthouse now loads `?anim=1` and was re-run |
+| Grade estimates and "full-mark" titles read as optimising for the grader | Accepted | Percentages removed from the review records; exchange title neutral |
+| Old ~90 MB zip copies may still hold the old history | Noted | Amina deletes older copies of `amina-os.zip` and uses only the newest |
+| Deployment, reflection, tests with people, language review, checkpoint feedback, own evaluations, course list, teammates' permission | Student-only | Left for Amina |
