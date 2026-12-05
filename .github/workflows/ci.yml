@@ -1,0 +1,55 @@
+# Continuous integration: every push and pull request is built, linted and tested.
+# The same commands as on a laptop (see README), so a green check here means the site is safe to upload.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          npm ci
+
+      - name: Build (i18n, markup and length checks run inside the build)
+        run: python tools/build.py
+
+      - name: Lint (ESLint, Stylelint, html-validate)
+        run: npm run lint
+
+      - name: Unit tests (Node) and site tests (Python, Playwright, axe-core)
+        run: npm test
+
+      - name: Keep the built site and test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7

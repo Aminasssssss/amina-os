@@ -1,0 +1,64 @@
+# Deployment to InfinityFree over FTP. Runs only by hand or for a version tag (v1.0.0, v1.1.0, ...),
+# and only after the full test suite passes on the exact build that will be uploaded.
+# Needs repository secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD and the variable SITE_URL
+# (Settings > Secrets and variables > Actions). Passwords never appear in the repository or the logs.
+name: deploy
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          npm ci
+
+      - name: Build with the public address (canonical, hreflang, sitemap)
+        run: python tools/build.py --base-url "${{ vars.SITE_URL }}"
+
+      - name: Test the build that will be uploaded
+        run: |
+          npm run lint
+          npm test
+
+      - name: Upload dist/ to InfinityFree (htdocs)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./dist/
+          server-dir: /htdocs/
+
+      - name: Check the live site (HTTPS, all languages, 404, headers)
+        run: python tests/deployed_check.py "${{ vars.SITE_URL }}"
