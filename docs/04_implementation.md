@@ -2,7 +2,7 @@
 
 ## 1. Tool
 
-Vibe-coding platform: **Claude by Anthropic (claude.ai web app, agentic mode with a cloud workspace)**. The configured model for the TSIS session was `claude-opus-5-5` (the serving model can differ; the platform shows only the configured name). Deployment steps on Amina's Mac use **Claude Code**. No paid vibe-coding subscription was bought for this work.
+Vibe-coding platform: **Claude by Anthropic (claude.ai web app, agentic mode with a cloud workspace)**. The configured model for the TSIS session was `claude-opus-5-5` (the serving model can differ; the platform shows only the configured name). Deployment steps on Amina's Mac use **Claude Code**. Plan used: (Amina fills in: free or paid Claude plan).
 
 ## 2. Initial prompts and first usable outputs
 
@@ -14,17 +14,18 @@ The full prompts and responses are in `03_AI_Evidence.pdf`. Short version:
 | 1 (4 Dec) | «...была на хигсфилд хакатоне для девочек в алматы прошла на финал среди 100 девушек по тех направлению защитила свой проект который сделала на их supercomputer вот его тоже надо добавить в мой портфолио...» | SOUL CAMP section with the Hixwood demo video | commit `254f618` |
 | 1 (4 Dec) | «...добавим 3d что то например чтобы там дневник открывался и еще чтобы the projects issue там моя фотка ... из квадратиков ... 3d ... с файлами тоже можно поиграться...» | 3D diary, tile poster, folders, holo tickets | commit `f8bc7f5` |
 | 2 (4 Dec) | «прям чтобы по тсис я набрала фулку ... это портфолио которое буду показывать например гугл ...», then «давай там чтобы фуллку брать все делай» | Trilingual static build from content files; first build screenshot showed 3 defects (D-01..D-03) | commits `419af3a` to `90e7996` |
+| 4 (6 Dec) | «и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались ...», «он говорил чтобы мы еще на каком то допол языке делали кроме kaz rus eng корейский либо какой то европейский», «...чтобы прям на уровне рил сениора было» | Flipbook diary, Korean pages, depth effects, quality gates; screenshots showed 2 visual defects (D-19, D-20) | commits after `2e48bca` |
 
 ## 3. Code structure
 
 - Semantic HTML: `header`, `main`, `section` with headings, `nav` for menus, `article` for project folders and school passes, `figure`/`figcaption` for photos, `form` with `label`s, `table` for the plans board.
-- Maintainable CSS: one stylesheet with CSS variables for colors and fonts; sections grouped and commented; responsive rules at 980 px and 620 px; reduced-motion rules.
-- JavaScript only where it adds behaviour (desk physics, slider, camcorder, film scroll, player, 3D effects, form). No libraries.
+- Maintainable CSS: one stylesheet with CSS variables for colors and fonts; sections grouped and commented; responsive rules at 980 px and 620 px; reduced-motion rules; a Korean block (`html:lang(ko)`). Checked by Stylelint.
+- JavaScript only where it adds behaviour (desk physics and parallax, slider, camcorder, curved film, poster triptych, player, 3D effects, form). Each feature runs inside a `safe()` guard, so one error cannot stop the others. The form rules are a separate module (`src/js/form-validate.js`) used by the page and by Node unit tests. One library: StPageFlip 2.0.7 (MIT) for the diary page turns, vendored in `src/js/vendor/` with its licence (ADR 0007). Checked by ESLint, which also forbids `innerHTML`.
 - Content separate from presentation: all text in `content/*.json`, templates only reference keys.
 
 ## 4. Repository
 
-GitHub repository with meaningful commits (see `git log`), `README.md` (purpose, structure, commands, deploy, licenses) and `AGENTS.md` (scope, commands, conventions, acceptance criteria).
+GitHub repository with meaningful commits (see `git log`), `README.md` (purpose, structure, commands, deploy, licenses), `AGENTS.md` (scope, commands, conventions, acceptance criteria), Architecture Decision Records in `docs/adr/`, and GitHub Actions workflows in `.github/workflows/` (CI on every push, deploy only after tests pass).
 
 ## 5. Inspection of generated files
 

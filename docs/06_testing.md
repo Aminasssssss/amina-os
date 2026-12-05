@@ -3,47 +3,56 @@
 ## 1. How tests are run
 
 ```bash
+npm ci && pip install -r requirements.txt && python3 -m playwright install chromium   # once
 python3 tools/build.py
-python3 -m unittest discover -s tests -v           # 37 automated tests, local build
-AMINA_BASE_URL=https://YOURNAME.free.nf python3 -m unittest tests/test_browser.py -v   # same browser tests on the live site (T16 runs with JavaScript off and can be stopped by the host's cookie check)
+npm run lint                                        # ESLint (JS), Stylelint (CSS), html-validate (all 14 built pages)
+npm test                                            # Node unit tests for the form rules, then the Python suite
+python3 tools/lighthouse.py                         # Lighthouse scores -> docs/evidence/lighthouse/scores.md
+AMINA_BASE_URL=https://YOURNAME.free.nf python3 -m unittest discover -s tests -p "test_browser.py" -v   # same browser tests on the live site (T16 runs with JavaScript off and can be stopped by the host's cookie check)
 python3 tests/deployed_check.py https://YOURNAME.free.nf                              # launch checks D-01..D-08
 ```
 
-Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Full log of the last run: `docs/evidence/test_run.txt` (37 tests, OK).
+Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (43 Python tests and 6 Node tests, OK).
 
 ## 2. Automated tests
 
 | Test | File | What it checks | Category |
 |---|---|---|---|
-| T01 | test_static.py | Same keys in kk/ru/en, no empty strings, no untranslated strings except a fixed list of names | three-language |
-| T02 | test_static.py | All 11 pages, `.htaccess`, `robots.txt`, favicon are built | deployed-site prep |
-| T03 | test_static.py | `lang`, UTF-8, translated title and description per page; Kazakh letters present | three-language |
+| T01 | test_static.py | Same keys in kk/ru/en/ko, no empty strings, no untranslated strings except a fixed list of names | multilingual |
+| T02 | test_static.py | All 14 pages, `.htaccess`, `robots.txt`, favicon are built | deployed-site prep |
+| T03 | test_static.py | `lang`, UTF-8, translated title and description per page; Kazakh letters present | multilingual |
 | T04 | test_static.py | Every internal link, anchor and asset (HTML and CSS) resolves | links |
 | T05 | test_static.py | CSP on every page, no external resources, no executable inline script, `noopener` on new-tab links, no secrets or raw template text, safe JSON block, no student ID, phone or GPA | security, privacy |
-| T06 | test_fonts.py | Fallback fonts contain Ә Ғ Қ Ң Ө Ұ Ү Һ І; every character of kk/ru content is covered | three-language |
+| T06 | test_fonts.py | Fallback fonts contain Ә Ғ Қ Ң Ө Ұ Ү Һ І; every character of kk/ru content is covered (Korean uses system fonts, ADR 0008) | multilingual |
 | T07 | test_browser.py | Menu links scroll to their sections; CV link and back link work | navigation |
-| T08 | test_browser.py | Language menu on all 9 pages with correct targets; switch keeps page and section (also after plain scrolling); root remembers choice | three-language switching |
-| T09 | test_browser.py | No horizontal scroll at 360, 768, 1280 px on 11 pages; language menu visible on a phone | responsive |
+| T08 | test_browser.py | Language menu on all 12 pages with correct targets; switch keeps page and section (also after plain scrolling); root remembers choice | language switching |
+| T09 | test_browser.py | No horizontal scroll at 360, 768, 1280 px on 14 pages; language menu visible on a phone | responsive |
 | T10 | test_browser.py | No 4xx/5xx responses and no script errors while loading and scrolling every page | links, error handling |
 | T11 | test_browser.py | Form errors in each language, focus on first error, `aria-invalid`; valid submit builds the mailto link; 6 validation unit cases incl. HTML-like input | forms |
-| T12 | test_browser.py | axe-core: 0 serious or critical violations on 11 pages at 1280 and 390 px, plus the animated page in 3 languages (`test_axe_animated`) | accessibility |
+| T12 | test_browser.py | axe-core: 0 serious or critical violations on 14 pages at 1280 and 390 px, plus the animated page in all 4 languages (`test_axe_animated`) | accessibility |
 | T13 | test_static.py | Every image has `alt`; more than 40 meaningful alt texts | accessibility |
-| T14 | test_browser.py | First Tab stop is the skip link, focus outline visible, diary opens with Enter, intro overlay closes with any key | accessibility, keyboard |
-| T15 | test_browser.py | Reduced motion: diary open, folders standing, video paused | accessibility |
+| T14 | test_browser.py | First Tab stop is the skip link, focus outline visible, Enter on "next page" turns a diary page, intro overlay closes with any key | accessibility, keyboard |
+| T15 | test_browser.py | Reduced motion: no page-turn animation (diary shown as a grid), folders standing, video paused | accessibility |
 | T16 | test_browser.py | Without JavaScript the diary, study section, email and language menu are readable, and the form is hidden so no data can go into the URL | error handling, dependability |
-| T17 | test_browser.py | Unknown URL returns 404 with the trilingual page; its links work | error handling |
+| T17 | test_browser.py | Unknown URL returns 404 with the four-language page; its links work | error handling |
 | T18 | test_browser.py | CV print view hides the toolbar and keeps all sections; PDF is produced | browser compatibility (print) |
 | T19 | test_browser.py | Email is not plain text in HTML and is assembled correctly by script | privacy |
 | T20 | test_browser.py | First load stays under 3 MB; more than 40 images load lazily | performance |
 | T21 | test_static.py | Content rules: markup only in `_html` keys with allowed tags, no empty English strings, paired list lengths (same functions as the build) | maintainability, security |
 | T22 | test_browser.py | Camcorder: no live region, pause button works, choosing a tape stops rotation (WCAG 2.2.2) | accessibility |
+| T23 | test_browser.py | Diary flipbook runs in every language at 1280 px and in Korean on a 390 px phone; next and previous buttons turn pages and the counter changes; no sideways scroll | feature, multilingual |
+| T24 | test_static.py | Web manifest is valid and its icons exist; schema.org Person data on home and CV pages in every language, translated job title, no e-mail | findability, privacy |
+| T25 | test_browser.py | Depth effects run on desktop (desk tilts with the pointer, film frames turn, triptych active) without errors or sideways scroll, and are all off with reduced motion | feature, accessibility |
+| U01-U06 | tests/js/form-validate.test.js | Node unit tests of the form module: valid input, required fields, e-mail format, length boundaries 10 and 1000, HTML-like text encoded in the link, CRLF mail body | forms (unit) |
+| L01 | npm run lint | ESLint (no `innerHTML`, no unused code), Stylelint (CSS errors), html-validate (HTML errors and accessibility rules on built pages) | static analysis |
+| P01 | tools/lighthouse.py | Lighthouse performance, accessibility, best practices and SEO for 4 pages, mobile and desktop | performance |
 | D-01..D-08 | deployed_check.py | HTTPS redirect, all pages 200 over HTTPS with the right language, Kazakh glyphs and font on the server, all assets 200, real 404, CSP, no third-party requests, no horizontal scroll and screenshots | deployed-site checks |
 
 ## 3. Requirements traceability
 
 | Acceptance criterion | Requirement | Test(s) | Result |
 |---|---|---|---|
-| AC-01.1 root intro + 3 language buttons | FR-01 | T02, T08 (`/index.html?choose` has 3 links), D-02 | Pass (local); D-02 after deploy |
+| AC-01.1 root intro + 4 language buttons | FR-01 | T02, T08 (`/index.html?choose` has 4 links), D-02 | Pass (local); D-02 after deploy |
 | AC-01.2 menu scrolls to sections | FR-02 | T07 | Pass |
 | AC-02.1 CV opens in same language | FR-10 | T07 (`test_cv_and_back`), T08 | Pass |
 | AC-02.2 CV prints cleanly | FR-10 | T18 | Pass |
@@ -51,11 +60,11 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | AC-03.2 invalid email / short message errors | FR-09 | T11 | Pass |
 | AC-03.3 valid form prepares email | FR-09 | T11 | Pass |
 | AC-04.1 no horizontal scroll at 360 px, language menu visible | NFR-01 | T09, D-08, M-02 | Pass (local) |
-| AC-05.1 all content in kk/ru | FR-02 | T01, T06, M-03 | Pass (automated); M-03 Kazakh review by Amina |
+| AC-05.1 all content in kk/ru (and ko) | FR-02, FR-14 | T01, T06, T23, M-03, M-07 | Pass (automated); M-03 Kazakh review by Amina; M-07 Korean review open |
 | AC-05.2 lang, title, description, UTF-8 | FR-02 | T03, D-03 | Pass |
 | AC-05.3 switch keeps page and section, remembered | FR-02 | T08 (3 tests) | Pass |
 | AC-05.4 alt text, no serious a11y problems | NFR-02 | T12, T13, T22 | Pass |
-| AC-05.5 keyboard use | NFR-02 | T14 | Pass |
+| AC-05.5 keyboard use | NFR-02 | T14, T23 | Pass |
 | AC-06.1 http → https | NFR-04 | D-01 | After deploy |
 | AC-06.2 all required content in 3 languages | FR-03..FR-11 | T01, T16, content inventory in docs/02 | Pass |
 | AC-06.3 no private data or secrets | NFR-03, NFR-04 | T05, T16 (no data in URL), T21 | Pass |
@@ -64,8 +73,10 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | AC-06.6 CSP, no third parties | NFR-04 | T05, D-06, D-07 | Pass (local) |
 | AC-07.1 other faces blurred | NFR-03 | M-04 (manual photo review) | Pass (reviewed 7 photos) |
 | AC-07.2 removal contact in privacy page | FR-11 | T04 (page exists, links), M-04 | Pass |
-| NFR-01 reduced motion | NFR-01 | T15 | Pass |
-| NFR-05 lazy loading, works without JS | NFR-05 | T16, T20 | Pass |
+| NFR-01 reduced motion | NFR-01 | T15, T25 | Pass |
+| FR-13 page-turn diary | FR-13 | T14, T23 | Pass |
+| NFR-06 maintainability (lint, CI, metadata) | NFR-06 | L01, U01-U06, T24, CI workflow | Pass |
+| NFR-05 lazy loading, works without JS | NFR-05 | T16, T20, P01 | Pass |
 | NFR-07 Safari, Firefox, phones | NFR-07 | M-01, M-02 | To do by Amina |
 
 ## 4. Manual tests (to be done by Amina, results recorded here)
@@ -73,10 +84,12 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | ID | Test | Steps | Expected | Result |
 |---|---|---|---|---|
 | M-01 | Safari on Mac | Open the live site in Safari; switch languages; open CV; submit the form | Same as in Chrome; fonts and 3D work | |
-| M-02 | Real phone | Open the live site on an iPhone (Safari) or Android (Chrome); scroll the whole page; switch language from the bottom of the page | No sideways scroll; diary flips up; language menu always visible | |
+| M-02 | Real phone | Open the live site on an iPhone (Safari) or Android (Chrome); scroll the whole page; switch language from the bottom of the page | No sideways scroll; diary pages turn with a swipe; language menu always visible | |
 | M-03 | Kazakh and Russian review | Read every Kazakh and Russian text on the portfolio, CV and privacy pages | No wrong or unnatural words; fix any line in content/kk.json or ru.json | |
 | M-04 | Photo review | Look at every photo | No recognizable person other than Amina without permission | Done: 7 photos blurred |
 | M-05 | User test with another person | See section 5 | | |
+| M-06 | Desktop effects feel | On a laptop, move the mouse over the hero, scroll through the posters and the camera roll, turn the diary pages by dragging a corner | Smooth, no jumps, text stays readable; nothing feels dizzy | |
+| M-07 | Korean review | A native Korean speaker reads the /ko/ pages | Natural, polite text; fix lines in content/ko.json | |
 
 ## 5. Manual user test with another person (template)
 
@@ -112,7 +125,7 @@ All defects found by tests, visual checks and the agentic review are in `docs/de
 | Area | Status | Evidence |
 |---|---|---|
 | HTTPS | `.htaccess` redirects HTTP to HTTPS (needs the free InfinityFree certificate installed) | src/htaccess.txt; D-01 |
-| Input validation | Form fields are trimmed and checked (required, email pattern, 10 to 1000 characters, `maxlength`); values are never inserted as HTML, only URL-encoded into a `mailto:` link | site.js `validate`; T11 incl. `<script>`-like input |
+| Input validation | Form fields are trimmed and checked (required, email pattern, 10 to 1000 characters, `maxlength`); values are never inserted as HTML, only URL-encoded into a `mailto:` link | `src/js/form-validate.js`; T11 incl. `<script>`-like input; U01-U06 |
 | Output encoding | Jinja2 autoescape for all content; `_html` keys only for trusted short markup; JSON block escapes `<`, `>`, `&`; run-time text set with `textContent` | build.py `js_json`; T05 |
 | Content Security Policy | `default-src 'self'`, `script-src 'self'` (no inline scripts, no eval), `object-src 'none'`, `base-uri 'self'`; header version also sets `frame-ancestors 'none'`. `style-src` allows inline styles because layout positions are written as `style` attributes (documented trade-off) | T05; T12 note D-06 (CSP blocked test injection) |
 | Third parties | None: fonts, images, scripts are self-hosted; external links only as `<a>` with `noopener noreferrer` | T05, D-07 |
@@ -120,4 +133,5 @@ All defects found by tests, visual checks and the agentic review are in `docs/de
 | Authentication | Not used (no private content); so there is no login page to attack | Requirements §5 |
 | Graceful failure | Works without JavaScript; storage errors caught; video autoplay failure caught; mail app missing → copy button and visible address; unknown URLs → 404 page | T16, T17, site.js |
 | Backup of source files | Git history in GitHub; `release.zip` of the built site kept with the submission; build is reproducible from source with one command | README |
-| Dependencies | No runtime dependencies. Dev tools pinned in `package.json` (fonts, axe-core) | package.json |
+| Dependencies | One runtime file: StPageFlip 2.0.7 (MIT), vendored and served from the site. Dev tools pinned in `package.json` and `package-lock.json`; Python tools pinned in `requirements.txt`; CI uses `npm ci` | package.json, requirements.txt |
+| Release safety | Deploy workflow runs only for a tag or by hand, rebuilds with the public URL, runs lint and all tests on that exact build, then uploads and runs the launch checks; FTP data only in GitHub secrets | .github/workflows/deploy.yml, ADR 0010 |

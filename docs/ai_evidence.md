@@ -345,6 +345,38 @@ The real problems are in behaviour that the tests skip: the no-JS form, the live
 
 Used: 12 findings accepted (one partly), 3 corrected, 3 rejected with reasons (docs/07_ai_workflow.md). Problems: the agent could not verify hosting behaviour (redirect, headers) and marked it unverified; this is covered by deployed_check.py after deployment. Verification: 4 important findings reproduced in a browser before any change (docs/evidence/review_verification_before.txt); new tests T21, T22 and extra cases in T08, T14, T16, T12.
 
+## E8. Korean, a real page-turn diary, depth effects and senior-level quality gates
+
+| Field | Value |
+|---|---|
+| Date | 6 Dec 2026, 00:58 to 01:16 |
+| Activity | change requests, implementation, testing, review |
+| Output used | Korean pages (CR-01), StPageFlip diary, curved film, desk parallax, poster triptych, glossy passes, linters, Node unit tests, CI/CD workflows, web manifest, schema.org data, ADRs, Lighthouse tool |
+| Code produced | commits after `2e48bca` (see `git log`) |
+
+**Prompts (exact, in order; several were sent while the work was running)**
+
+<div class="q">нет если че он говорил что надо прям делать и стараться для жтого сайта понимаешь чтобы прям на уровне рил сениора было понимаешь
+
+и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались и прям эффекстно было потому что сейчас на уровне садика как будто он открывается вообще многие вещи не такие эффектные и так 3d и прям старательно не выглядят неужели в твоей памяти нет как делали классные проекты другие люди и какие методы и промпты делали чтобы ты блять классно тоже мне сделал а так все нрав все идеи и тд ну просто не так супер сделано все как я представляла
+
+и еще он говорил чтобы мы еще на каком то допол языке делали кроме kaz rus eng корейский либо какой то европейский
+
+там короче делай да все что я прошу
+первый тоже делай когда я писала чтобы было 3d вау пойнты и было все эффектно
+я же писала что я думаю ты знаешь как делали классные проекты когда делали и писали тебе промпты чтобы ты классно делал
+тоже чтобы безвкусно не было а было классно и моя эстетика тоже сохранялось и не было иишным ок да именно дизайн и стиль</div>
+
+English meaning: the instructor said the site must show real effort, at a real senior level; the diary should open realistically, with pages turning like in cartoons, because now it looks childish and many parts are not impressive or 3D enough; use the methods that good projects use; add one more language besides Kazakh, Russian and English (Korean or a European one); do everything she asks, including more 3D "wow" moments; keep her aesthetic, tasteful, not "AI-looking".
+
+**Response (summary; the full replies are in the chat history of the session linked in the commit trailers)**
+
+The assistant restated the plan in Russian and worked through it: (1) replaced the CSS cover with StPageFlip in HTML mode, so the eight diary pages bend and turn with drag, swipe or buttons, with a page counter for keyboard and screen-reader users, and a plain grid with reduced motion (ADR 0007); (2) wrote `content/ko.json` with every key in polite Korean and `/ko/` pages with system Korean fonts (ADR 0008); (3) added depth effects that follow the existing look instead of new decoration: photos on the hero desk at different heights with a gentle tilt towards the mouse, film frames that turn away towards the edges like a strip on a reel, the three posters opening like a triptych, a soft glare on the education passes (ADR 0011); (4) added senior-level quality gates: ESLint/Stylelint/html-validate, the form rules extracted into a module with Node unit tests, GitHub Actions CI and a deploy workflow that runs only after all tests pass, a web manifest with icons, schema.org Person data, ADRs and a Lighthouse script.
+
+**Evaluation**
+
+Used: all of it. Problems found and fixed during the work (docs/defects.md D-14 to D-22): the curved film first made every frame invisible (3D context behind the film background), the rainbow glare made text on the white passes look green and red, the first JSON-LD exposed the e-mail address, the old diary tests referred to elements that no longer existed, and the linters found unused code and wrong ARIA use. Amina's last request ("not tasteless, not AI-looking, keep my aesthetic") led to one rejected idea: the rainbow holo effect on light cards was replaced by a soft white glare. Verification: screenshots at each step, new tests T23 (flipbook in every language and on a phone), T24 (manifest, structured data), T25 (depth effects on and off), full test suite, lint, Lighthouse.
+
 ## E7. Deployment with Claude Code
 
 (Added after deployment: the exact task given to Claude Code on Amina's Mac and its complete answer. Task file: `for_claude_code/TSIS_TASK.md`.)

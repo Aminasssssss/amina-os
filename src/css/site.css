@@ -908,3 +908,6 @@ html:lang(ko) body{word-break:keep-all;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.desk.d3,.hero-txt{transform:none!important}}
 .pass.tilty::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.7),transparent 45%)}
 .pass.tilty.tilt::after{opacity:1}
+/* film captions sit on the strip edge: give them the film colour so sprocket holes do not run through the text */
+.frame{z-index:1}
+.frame figcaption{right:auto;max-width:100%;padding:0 8px 0 0;background:#111;line-height:1.35}

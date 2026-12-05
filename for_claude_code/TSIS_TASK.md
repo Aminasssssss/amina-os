@@ -14,23 +14,25 @@ You run on Amina's Mac (macOS Ventura, Apple M2). The repository is in `~/Downlo
 cd ~/Downloads/amina-os
 git --version && gh --version && python3 --version && node --version
 gh auth status
-pip3 install --user jinja2 pillow playwright fonttools brotli markdown   # if pip refuses (Homebrew Python), add --break-system-packages
+pip3 install --user -r requirements.txt markdown   # if pip refuses (Homebrew Python), add --break-system-packages
 python3 -m playwright install chromium
-npm install
+npm ci
 ```
 
 ## Step 2. Local build and tests
 ```bash
 python3 tools/build.py
-python3 -m unittest discover -s tests -v 2>&1 | tee docs/evidence/test_run_mac.txt
+npm run lint
+npm test 2>&1 | tee docs/evidence/test_run_mac.txt
 ```
-Expected: all tests OK. Show the last 5 lines.
+Expected: lint clean, Node tests `# fail 0`, Python tests OK. Show the last 5 lines.
 
 ## Step 3. GitHub repository
 ```bash
 gh repo create amina-os --public --source . --remote origin --push
 ```
 If the name exists, use `amina-os-tsis`. Print the repository URL.
+Then wait about 3 minutes and run `gh run list --limit 3`: the `ci` workflow (build, lint, tests on GitHub) must be green. If it is red, show `gh run view --log-failed` and stop. Do not set any FTP secrets; Amina uploads by hand for v1.0.0.
 
 ## Step 4. Build the release for InfinityFree
 Ask Amina for the HTTPS subdomain she created (for example `https://aminaz.free.nf`). Then:
@@ -44,7 +46,7 @@ Check that `.htaccess` and `index.html` are at the top level of the zip. Tell Am
 ## Step 5. Launch checks on the live site
 ```bash
 python3 tests/deployed_check.py https://SUBDOMAIN
-AMINA_BASE_URL=https://SUBDOMAIN python3 -m unittest tests/test_browser.py -v 2>&1 | tee docs/evidence/test_run_deployed.txt
+AMINA_BASE_URL=https://SUBDOMAIN python3 -m unittest discover -s tests -p "test_browser.py" -v 2>&1 | tee docs/evidence/test_run_deployed.txt
 ```
 If D-01..D-08 fail, show which and stop. In the browser tests on the live site, T16 (JavaScript off) can fail because the host shows a JavaScript cookie check to the first request; if only T16 fails for that reason, record it and continue. If the site shows "500 Internal Server Error", tell Amina to delete the `<IfModule mod_headers.c>` block from `htdocs/.htaccess` in File Manager, then run the checks again and add one line about it to `docs/08_deployment.md` section 3.
 

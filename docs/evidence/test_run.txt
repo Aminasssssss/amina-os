@@ -1,3 +1,31 @@
+# Test run 2026-12-05 20:29 UTC
+
+## npm run lint
+lint: clean (ESLint, Stylelint, html-validate)
+
+## Node unit tests
+# Subtest: valid input has no errors
+ok 1 - valid input has no errors
+# Subtest: empty fields are all required
+ok 2 - empty fields are all required
+# Subtest: email format
+ok 3 - email format
+# Subtest: message length boundaries 10 and 1000
+ok 4 - message length boundaries 10 and 1000
+# Subtest: HTML-like text is accepted as plain text and encoded in the link
+ok 5 - HTML-like text is accepted as plain text and encoded in the link
+# Subtest: mail body uses CRLF line breaks
+ok 6 - mail body uses CRLF line breaks
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48.29839
+
+## Python suite (unittest + Playwright + axe-core)
 test_cv_and_back (test_browser.T07_Navigation.test_cv_and_back) ... ok
 test_nav_links (test_browser.T07_Navigation.test_nav_links) ... ok
 test_keeps_section_and_remembers (test_browser.T08_LanguageSwitching.test_keeps_section_and_remembers) ... ok
@@ -23,6 +51,10 @@ test_print (test_browser.T18_PrintCV.test_print) ... ok
 test_email (test_browser.T19_EmailNotPlainInHtml.test_email) ... ok
 test_weight (test_browser.T20_FirstLoadWeight.test_weight) ... ok
 test_pause (test_browser.T22_Camcorder.test_pause) ... ok
+test_desktop_all_languages (test_browser.T23_Flipbook.test_desktop_all_languages) ... ok
+test_phone (test_browser.T23_Flipbook.test_phone) ... ok
+test_desktop (test_browser.T25_Depth.test_desktop) ... ok
+test_reduced (test_browser.T25_Depth.test_reduced) ... ok
 test_every_character_of_kk_and_ru_content_is_covered (test_fonts.T06_KazakhGlyphs.test_every_character_of_kk_and_ru_content_is_covered) ... ok
 test_kazakh_letters_in_all_cyrillic_fallbacks (test_fonts.T06_KazakhGlyphs.test_kazakh_letters_in_all_cyrillic_fallbacks) ... ok
 test_same_keys_and_no_untranslated (test_static.T01_ContentCompleteness.test_same_keys_and_no_untranslated) ... ok
@@ -39,9 +71,10 @@ NFR-03: no student ID, phone number or GPA anywhere in the published files. ... 
 test_no_secrets_or_raw_template_text (test_static.T05_SecurityStatic.test_no_secrets_or_raw_template_text) ... ok
 test_alt_present (test_static.T13_AltText.test_alt_present) ... ok
 test_build_checks (test_static.T21_ContentRules.test_build_checks) ... ok
+test_json_ld (test_static.T24_Metadata.test_json_ld) ... ok
+test_manifest (test_static.T24_Metadata.test_manifest) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 275.996s
+Ran 43 tests in 369.660s
 
 OK
-exit 0

@@ -94,7 +94,8 @@ def report():
              ("defects.md", "6a. Defect log"), ("07_ai_workflow.md", "7. Repository, AI workflow and agentic code review"),
              ("08_deployment.md", "8. Deployment, launch evidence and reflection")]
     toc = "<h1 class='first'>Contents</h1><ul class='toc' style='list-style:none;padding-left:0'>" + "".join(f"<li>{t}</li>" for _, t in parts) + \
-          "<li>Appendix A. Screenshots of the built site</li><li>Appendix B. Automated test log</li><li>Appendix C. Deployed site checks</li></ul>"
+          "<li>Appendix A. Screenshots of the built site</li><li>Appendix B. Automated test log</li><li>Appendix C. Deployed site checks</li>" + \
+          "<li>Appendix D. Lighthouse scores</li><li>Appendix E. Architecture Decision Records</li></ul>"
     body = [title("Report: requirements, ethics, design, tests, review, launch"), toc]
     for f, t in parts:
         p = DOCS / f
@@ -113,6 +114,12 @@ def report():
     dshots = sorted((DOCS / "evidence" / "deployed").glob("*.png")) if (DOCS / "evidence" / "deployed").exists() else []
     dgal = "".join(f'<figure><img src="{s.relative_to(DOCS)}"><figcaption>deployed {s.stem}</figcaption></figure>' for s in dshots)
     body.append(embed_images(f"<h1>Appendix C. Deployed site checks</h1>{dep_html}<div class='gallery'>{dgal}</div>", DOCS))
+    lh = DOCS / "evidence" / "lighthouse" / "scores.md"
+    if lh.exists():
+        body.append(re.sub(r"<h1>.*?</h1>", "<h1>Appendix D. Lighthouse scores</h1>", md(lh), count=1))
+    adrs = sorted((DOCS / "adr").glob("0*.md"))
+    if adrs:
+        body.append("<h1>Appendix E. Architecture Decision Records</h1>" + "".join(re.sub(r"<h1>(.*?)</h1>", r"<h2>\1</h2>", md(a), count=1) for a in adrs))
     doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(body)}</body></html>"
     OUT.mkdir(exist_ok=True)
     pdf(doc, OUT / "01_Report.pdf")

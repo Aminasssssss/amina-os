@@ -2,7 +2,7 @@
 
 ## 1. Context
 
-amina.os is the personal website of Amina Zhumatayeva, an Information Systems student at KBTU. It started as a one-file English portfolio made in a vibe-coding session on 18 November 2026 (iteration 0). For TSIS #01 it was rebuilt as a static three-language website (Kazakh, Russian, English) with a documented engineering process.
+amina.os is the personal website of Amina Zhumatayeva, an Information Systems student at KBTU. It started as a one-file English portfolio made in a vibe-coding session on 18 November 2026 (iteration 0). For TSIS #01 it was rebuilt as a static multilingual website with a documented engineering process: Kazakh, Russian and English as required, plus Korean as the extra language the instructor asked for (change request CR-01, section 12).
 
 ## 2. Target audience and user goals
 
@@ -11,12 +11,13 @@ amina.os is the personal website of Amina Zhumatayeva, an Information Systems st
 | Recruiters and hiring managers (internships, junior ML or full-stack roles) | Decide in under a minute if Amina fits a role | Role, experience, skills, projects, CV, contact |
 | Admissions and exchange coordinators (Europe, Korea) | Check education and study plans | University, major, school, courses, future plans |
 | Hackathon organizers and teammates | See what she can build and how she presents | Hackathons, pitches, Hixwood, GitHub |
-| Course instructor and teaching assistants | Check every TSIS requirement | All required content, 3 languages, privacy, working links |
+| Course instructor and teaching assistants | Check every TSIS requirement | All required content, kk/ru/en plus one extra language, privacy, working links |
 | Family and friends in Kazakhstan | Read about Amina in their language | Kazakh and Russian versions |
+| Korean universities and contacts (master's plans) | Read a short profile in Korean | Korean version |
 
 ## 3. Scope
 
-In scope: a home page with introduction and language selector; education; completed and current subjects; learning portfolio; achievements, hobbies and extracurricular activities; work experience; projects with filters and safe links; future plans; contact with a validated form; a one-page CV for recruiters; a privacy statement; a 404 page; full Kazakh, Russian and English versions; desktop and mobile layouts; deployment on InfinityFree over HTTPS.
+In scope: a home page with introduction and language selector; education; completed and current subjects; learning portfolio; achievements, hobbies and extracurricular activities; work experience; projects with filters and safe links; future plans; contact with a validated form; a one-page CV for recruiters; a privacy statement; a 404 page; full Kazakh, Russian, English and Korean versions; desktop and mobile layouts; deployment on InfinityFree over HTTPS.
 
 ## 4. Constraints
 
@@ -49,8 +50,8 @@ In scope: a home page with introduction and language selector; education; comple
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-01 | The root page shows a short introduction in all three languages and a clear language selector. | Must |
-| FR-02 | Every main page (portfolio, CV, privacy) is available in Kazakh, Russian and English, and has a language switcher that opens the same page in the other language, keeps the current section and remembers the choice. | Must |
+| FR-01 | The root page shows a short introduction in all four languages and a clear language selector. | Must |
+| FR-02 | Every main page (portfolio, CV, privacy) is available in Kazakh, Russian, English and Korean, and has a language switcher that opens the same page in the other language, keeps the current section and remembers the choice. | Must |
 | FR-03 | The education section shows KBTU, the major (Information Systems), years, and the previous school. | Must |
 | FR-04 | The site lists completed and current subjects with accurate short descriptions and a small learning portfolio. | Must |
 | FR-05 | The site presents achievements (olympiads, debate, hackathons, pitches), hobbies and extracurricular activities. | Must |
@@ -58,26 +59,28 @@ In scope: a home page with introduction and language selector; education; comple
 | FR-07 | The work section presents professional experience in an interactive player. | Should |
 | FR-08 | The site presents future study and career plans. | Must |
 | FR-09 | The contact section shows the email (with a copy button), LinkedIn and GitHub, and a contact form that validates input in the page language and prepares an email. | Must |
-| FR-10 | A one-page CV ("recruiter view") is available in all three languages and prints cleanly to A4. | Should |
+| FR-10 | A one-page CV ("recruiter view") is available in all four languages and prints cleanly to A4. | Should |
 | FR-11 | A privacy statement explains what is stored, what is not collected and how photos are handled. | Must |
-| FR-12 | Unknown addresses show a 404 page in all three languages with links back home. | Should |
+| FR-12 | Unknown addresses show a 404 page in all four languages with links back home. | Should |
+| FR-13 | The diary section turns its pages like a real book (drag, swipe or buttons) and shows the page number; with reduced motion it is a plain grid of pages. | Could |
+| FR-14 | Korean (`/ko/`) is a complete fourth language with the same content as the other three (CR-01). | Must |
 
 ## 8. Non-functional requirements
 
 | ID | Category | Requirement | Measure |
 |---|---|---|---|
-| NFR-01 | Responsiveness and motion | Works from 360 px phones to 1440 px desktops; respects reduced-motion settings. | No horizontal scroll at 360, 768, 1280 px on all pages; with reduced motion the diary is open and no video autoplays |
-| NFR-02 | Accessibility and usability | WCAG 2.1 AA level for automated checks; full keyboard use; meaningful alt text; skip link; language switch in one click on every page. | axe-core: 0 serious or critical violations on 11 pages at 2 widths |
+| NFR-01 | Responsiveness and motion | Works from 360 px phones to 1440 px desktops; respects reduced-motion settings. | No horizontal scroll at 360, 768, 1280 px on all pages; with reduced motion the diary is a plain grid, 3D effects are off and no video autoplays |
+| NFR-02 | Accessibility and usability | WCAG 2.1 AA level for automated checks; full keyboard use; meaningful alt text; skip link; language switch in one click on every page. | axe-core: 0 serious or critical violations on 14 pages at 2 widths |
 | NFR-03 | Privacy | No student ID, phone, address, grades or documents; other people's faces blurred; no trackers; email not in plain HTML. | Static scan of all published files; manual photo review |
 | NFR-04 | Security | HTTPS only; Content Security Policy without inline scripts; no third-party requests; untrusted text only through textContent; no secrets in the repository. | CSP present on every page; no external resources; secret scan clean; inline script injection blocked |
-| NFR-05 | Performance and dependability | First screen loads without waiting for lower images; fonts are split by unicode range; content is readable without JavaScript. | Lazy images below the first screen; no-JS test passes |
-| NFR-06 | Maintainability | Content is separated from presentation; one build command; documented commands and conventions. | All text in content/*.json; `python3 tools/build.py`; README and AGENTS.md |
+| NFR-05 | Performance and dependability | First screen loads without waiting for lower images; fonts are split by unicode range; content is readable without JavaScript. | Lazy images below the first screen; responsive WebP; no-JS test passes; Lighthouse scores recorded in docs/evidence/lighthouse |
+| NFR-06 | Maintainability | Content is separated from presentation; one build command; documented commands and conventions. | All text in content/*.json; `python3 tools/build.py`; ESLint, Stylelint and html-validate clean; CI on every push; ADRs in docs/adr; README and AGENTS.md |
 | NFR-07 | Compatibility | Latest Chrome, Safari and Firefox on desktop; Safari on iPhone and Chrome on Android. | Automated tests in Chromium; manual checks in Safari and on a phone |
 
 ## 9. User stories and acceptance criteria
 
 **US-01 Recruiter, first look.** As a recruiter, I want to understand who Amina is and switch to my language, so that I can decide quickly if she fits.
-- AC-01.1 Given I open the root address, when the page loads, then I see an introduction in three languages and three language buttons.
+- AC-01.1 Given I open the root address, when the page loads, then I see an introduction in four languages and four language buttons.
 - AC-01.2 Given I am on the portfolio page, when I use a menu link, then the page scrolls to that section.
 
 **US-02 Recruiter, CV.** As a recruiter, I want a short CV page, so that I can save it and share it with my team.
@@ -101,10 +104,10 @@ In scope: a home page with introduction and language selector; education; comple
 
 **US-06 Instructor.** As the instructor, I want the deployed site to be complete and safe, so that I can grade it.
 - AC-06.1 Given the public URL, when I open it with http, then I am redirected to https.
-- AC-06.2 Given the site, when I look for education, subjects, achievements, activities, projects, plans, contact and privacy, then each one is present in all three languages.
+- AC-06.2 Given the site, when I look for education, subjects, achievements, activities, projects, plans, contact and privacy, then each one is present in all four languages.
 - AC-06.3 Given the published files, when they are scanned, then they contain no student ID, phone number, grades or secrets.
 - AC-06.4 Given any page, when it loads, then no link or asset returns an error.
-- AC-06.5 Given an unknown address, when I open it, then a 404 page in three languages with links home is shown.
+- AC-06.5 Given an unknown address, when I open it, then a 404 page in four languages with links home is shown.
 - AC-06.6 Given any page, when it loads, then a Content Security Policy is active and no third-party server is contacted.
 
 **US-07 Visitor who appears in a photo.** As a person in one of the photos, I want my face hidden or a way to ask for removal, so that my privacy is respected.
@@ -130,6 +133,10 @@ In scope: a home page with introduction and language selector; education; comple
 | B-13 | Agentic review and corrections | US-06 | Must | 3 | Done |
 | B-14 | Deployment on InfinityFree, HTTPS, deployed checks | US-06 | Must | 3 | To do by Amina |
 | B-15 | Manual test with another person, Safari and phone checks | US-04 | Must | 3 | To do by Amina |
+| B-16 | Korean as the fourth language (CR-01) | US-05 | Must | 4 | Done (needs a native speaker's review) |
+| B-17 | Realistic page-turn diary (StPageFlip) | US-01 | Could | 4 | Done |
+| B-18 | Depth effects: desk parallax, curved film, poster triptych, glossy passes | US-01 | Could | 4 | Done |
+| B-19 | Quality gates: linters, unit tests, CI/CD, Lighthouse, web manifest, structured data, ADRs | US-06 | Should | 4 | Done |
 
 ## 11. Iterations and supervision checkpoints
 
@@ -139,6 +146,7 @@ In scope: a home page with introduction and language selector; education; comple
 | 1 | 4 Dec 2026 | Add the SOUL CAMP final and 3D effects after Amina's feedback | Hixwood section, opening diary, 3D tiles and folders |
 | 2 | 4-5 Dec 2026 | Meet TSIS requirements: three languages, missing content, privacy, accessibility, tests | Static multi-page site, 37 automated tests passing |
 | 3 | 5-6 Dec 2026 | Agentic review, deployment, launch evidence | Release v1.0.0 on InfinityFree |
+| 4 | 6 Dec 2026 | Change request CR-01 (Korean), Amina's feedback on effects, senior-level quality gates | Korean pages, flipbook diary, depth effects, CI/CD, linters, Lighthouse |
 
 | Checkpoint | What was prepared | Teacher feedback | What changed after it |
 |---|---|---|---|
@@ -149,3 +157,12 @@ In scope: a home page with introduction and language selector; education; comple
 | #05 Launch review | Public URL, final evidence, reflection, demo | (Amina fills in) | (Amina fills in) |
 
 Changes driven by the student's own review between iterations are recorded in docs/defects.md and in the commit history.
+
+## 12. Change requests
+
+| ID | Date | From | Request | Decision | Effect |
+|---|---|---|---|---|---|
+| CR-01 | 6 Dec 2026 | Instructor (reported by Amina) | Add one more language besides Kazakh, Russian and English: Korean or a European language | Korean: it supports Amina's plan for a master's degree in Korea; Hangul uses system fonts, so no extra download (ADR 0008) | FR-14, B-16; `content/ko.json`; all tests now loop over four languages |
+| CR-02 | 6 Dec 2026 | Amina (product owner) | The diary should open with pages that really turn, and the whole site should have more depth and effort, in her own style | Real page-turn library in HTML mode (ADR 0007); depth effects as progressive enhancement (ADR 0011) | FR-13, B-17, B-18; tests T23, T25 |
+| CR-03 | 6 Dec 2026 | Amina, after the instructor's comment that the site should show real effort | Senior-level engineering quality | Linters, unit tests, CI/CD with gated FTP deploy, Lighthouse audit, web manifest, schema.org data, ADRs | B-19; NFR-05, NFR-06 measures |
+

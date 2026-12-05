@@ -30,29 +30,30 @@ Main layout rules: two columns on desktop become one column below 980 px; the la
 
 amina.os is a static website generated at build time.
 
-- **Content** lives in `content/`. `site.json` holds data that does not depend on language (image names, links, layout positions, technology tags). `kk.json`, `ru.json` and `en.json` hold every visible string: navigation, headings, body text, alt text, button labels, form messages and page metadata. The three files have exactly the same keys; the build stops if a key is missing or empty.
+- **Content** lives in `content/`. `site.json` holds data that does not depend on language (image names, links, layout positions, technology tags). `kk.json`, `ru.json`, `en.json` and `ko.json` hold every visible string: navigation, headings, body text, alt text, button labels, form messages and page metadata. The four files have exactly the same keys; the build stops if a key is missing or empty.
 - **Presentation** lives in `src/templates` (Jinja2), `src/css` and `src/js`. Templates contain no user-facing text, only references like `{{ t.contact.f_name }}`. Values are HTML-escaped by default; only fields that end in `_html` (short, trusted markup such as `<em>`) are inserted as HTML.
-- **Build**: `python3 tools/build.py [--base-url https://...]` checks the language files, renders 9 language pages (3 pages × 3 languages), the root chooser and the 404 page, copies assets, and writes `.htaccess`, `robots.txt` and `sitemap.xml` into `dist/`.
-- **Hosting**: the contents of `dist/` are uploaded to `htdocs` on InfinityFree. Apache serves files; `.htaccess` forces HTTPS, sets the 404 page and adds security headers.
+- **Build**: `python3 tools/build.py [--base-url https://...]` checks the language files, renders 12 language pages (3 pages × 4 languages), the root chooser and the 404 page, converts photos to responsive WebP sizes, copies assets, and writes `.htaccess`, `manifest.webmanifest`, `robots.txt` and `sitemap.xml` into `dist/`. Each home and CV page also carries schema.org `Person` data (JSON-LD).
+- **Quality gates**: ESLint, Stylelint and html-validate (`npm run lint`), Node unit tests for the form rules and the Python/Playwright suite (`npm test`) run locally and in GitHub Actions on every push (`.github/workflows/ci.yml`).
+- **Hosting**: the contents of `dist/` are uploaded to `htdocs` on InfinityFree, by hand or by the gated deploy workflow (`.github/workflows/deploy.yml`, ADR 0010). Apache serves files; `.htaccess` forces HTTPS, sets the 404 page and adds security headers.
 - **Run time**: `site.js` reads the strings it needs from a JSON block in the page (`<script type="application/json" id="i18n">`), so the script itself has no language-specific text. All dynamic output uses `textContent`.
 
 ### Page and component structure
 
 | Page | Sections and components |
 |---|---|
-| `/index.html` | Introduction in 3 languages, language chooser, automatic redirect to the saved language |
-| `/{lang}/index.html` | Hero photo desk, lore (then/now slider, camcorder), posters, diary book, study (passes, planner, learning portfolio), camera roll, work (media player, member cards), on stage (timer, setlist, tickets), SOUL CAMP (video, pipeline, funnel), projects (3D poster, filters, folders), stack (receipt, paint), sims, plans (board, boarding pass), contact (links, form), footer |
+| `/index.html` | Introduction in 4 languages, language chooser, automatic redirect to the saved language |
+| `/{lang}/index.html` | Hero photo desk, lore (then/now slider, camcorder), posters (triptych that opens on scroll), diary flipbook (8 pages that turn like paper), study (passes, planner, learning portfolio), camera roll (curved film strip), work (media player, member cards), on stage (timer, setlist, tickets), SOUL CAMP (video, pipeline, funnel), projects (3D poster, filters, folders), stack (receipt, paint), sims, plans (board, boarding pass), contact (links, form), footer |
 | `/{lang}/cv.html` | One-page CV with print styles |
 | `/{lang}/privacy.html` | Privacy statement |
-| `/404.html` | Not-found message in 3 languages |
+| `/404.html` | Not-found message in 4 languages |
 
 ### Navigation
 
-A fixed menu with one link per section plus a "CV" link; a fixed language menu (ҚАЗ, РУС, ENG) on every page; a skip link as the first keyboard stop; "back to the portfolio" on the CV and privacy pages; links to CV and privacy in the footer.
+A fixed menu with one link per section plus a "CV" link; a fixed language menu (ҚАЗ, РУС, ENG, KOR) on every page; a skip link as the first keyboard stop; "back to the portfolio" on the CV and privacy pages; links to CV and privacy in the footer.
 
 ### Language-switching mechanism
 
-Each language has its own URL (`/kk/`, `/ru/`, `/en/`). The language links point to the same file in the other folder (`../ru/index.html`). When clicked, `site.js` saves the choice in `localStorage` and adds the current section hash, so the visitor lands on the same section. The root page reads the saved language and redirects; `/?choose` always shows the chooser. Each page declares `lang`, a translated title and description, `og:locale`, and (when the base URL is set) `hreflang` alternates and a canonical link.
+Each language has its own URL (`/kk/`, `/ru/`, `/en/`, `/ko/`). The language links point to the same file in the other folder (`../ru/index.html`). When clicked, `site.js` saves the choice in `localStorage` and adds the current section hash, so the visitor lands on the same section. The root page reads the saved language and redirects; `/?choose` always shows the chooser. Each page declares `lang`, a translated title and description, `og:locale`, and (when the base URL is set) `hreflang` alternates and a canonical link.
 
 ### Storage approach
 
@@ -67,6 +68,11 @@ There is no database and no server-side storage. The browser stores only two val
 | DD-03 | Contact form that prepares a `mailto:` link | PHP `mail()` on the host; a third-party form service | No personal data passes through the site or a third party; nothing to store or protect; no spam bot target. | Depends on the visitor having a mail app. The page shows the address and a "copy text" button as a fallback. |
 | DD-04 | Self-hosted fonts with Kazakh-capable fallbacks | Google Fonts links | No request to Google (privacy), works under a strict CSP, and every Latin display font falls back to a face that has Ә Ғ Қ Ң Ө Ұ Ү Һ І. | 1.3 MB of font files in the repository (the browser downloads only the subsets a page uses). |
 | DD-05 | Keep the playful 3D design, add a restrained CV page | Replace the design with a minimal one | The design is Amina's own identity and the strongest part of the prototype; the "recruiter view" gives a calm one-page version, like the teacher's reference sites. | Two layouts to maintain. |
+| DD-06 | Page-turn library (StPageFlip) in HTML mode for the diary | CSS-only rotating cover; turn.js; canvas rendering | Real page curl with drag and swipe while the pages stay normal, translatable, accessible HTML (ADR 0007). | 44 KB extra JavaScript on the home page, one more licence to track. |
+| DD-07 | Korean with system fonts | Self-hosted Noto Sans KR | Hangul fonts are several MB; every modern device already has a good Korean font (ADR 0008). | The Korean text looks slightly different on Apple and Windows devices. |
+| DD-08 | Depth effects only as progressive enhancement | Always-on 3D; a WebGL scene | Effects use only transform/filter/opacity, run only with a precise pointer or wide screen, and stop with reduced motion (ADR 0011). | Phones see fewer effects than laptops. |
+
+Full records with context and consequences: `docs/adr/` (ADR 0001 to 0011).
 
 ## 6. Reuse and licenses
 
@@ -78,7 +84,9 @@ There is no database and no server-side storage. The browser stores only two val
 | Playwright | npm / PyPI | Apache-2.0 | Tests only |
 | axe-core | npm | MPL-2.0 | Accessibility tests only, not shipped |
 | fontTools | PyPI | MIT | Font coverage test only |
+| StPageFlip (page-flip) 2.0.7 | npm | MIT | Diary page turns; vendored in `src/js/vendor/` with its licence |
+| Lighthouse, ESLint, Stylelint, html-validate | npm | Apache-2.0 / MIT | Quality checks only, not shipped |
 | Hixwood pixel dinosaur and demo video | Team 12 pitch deck (Amina's team) | Team's own work | Shown in the SOUL CAMP section |
 | Photos | Amina's own photos | All rights reserved by Amina | Faces of other people blurred |
 
-No JavaScript or CSS framework is shipped. The site code is Amina's (generated with AI assistance) and is released under the MIT license; text and photos are not covered by that license.
+No JavaScript or CSS framework is shipped; the only third-party file in the browser is the page-turn library, served from the site itself. The site code is Amina's (generated with AI assistance) and is released under the MIT license; text and photos are not covered by that license.
