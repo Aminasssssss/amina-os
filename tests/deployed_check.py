@@ -11,7 +11,7 @@ from urllib.parse import urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["/", "/kk/index.html", "/ru/index.html", "/en/index.html", "/kk/cv.html", "/ru/cv.html", "/en/cv.html",
+PAGES = ["/", "/kk/index.html", "/ru/index.html", "/en/index.html", "/ko/index.html", "/kk/cv.html", "/ru/cv.html", "/en/cv.html", "/ko/cv.html", "/ko/privacy.html",
          "/kk/privacy.html", "/ru/privacy.html", "/en/privacy.html"]
 
 
@@ -68,7 +68,7 @@ def main(base):
         # D-05 404 page
         r = p.goto(base + "/no-such-page-" + datetime.date.today().isoformat(), wait_until="networkidle")
         n = p.locator(".nf-lang").count()
-        rec("D-05 unknown URL shows the trilingual 404 page", (r.status == 404) and n == 3, f"status {r.status}, language blocks {n}")
+        rec("D-05 unknown URL shows the trilingual 404 page", (r.status == 404) and n == 4, f"status {r.status}, language blocks {n}")
 
         # D-06 headers
         r = p.goto(base + "/en/index.html", wait_until="networkidle")
@@ -89,7 +89,7 @@ def main(base):
         rec("D-07 no third-party requests", not third, ", ".join(third[:5]) or "none")
 
         # D-08 mobile layout and screenshots
-        for lang in ("kk", "ru", "en"):
+        for lang in ("kk", "ru", "en", "ko"):
             for w, h_ in ((1280, 860), (390, 844)):
                 c2 = b.new_context(viewport={"width": w, "height": h_}, device_scale_factor=1)
                 q = c2.new_page()

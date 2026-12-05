@@ -4,7 +4,7 @@ import functools, http.server, json, os, pathlib, socketserver, threading
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 CONTENT = ROOT / "content"
-LANGS = ["kk", "ru", "en"]
+LANGS = ["kk", "ru", "en", "ko"]
 PAGES = ["index.html", "cv.html", "privacy.html"]
 ALL_PAGES = [f"{l}/{p}" for l in LANGS for p in PAGES] + ["index.html", "404.html"]
 

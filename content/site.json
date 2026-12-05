@@ -19,6 +19,12 @@
       "label": "ENG",
       "name": "English",
       "og": "en_US"
+    },
+    {
+      "code": "ko",
+      "label": "KOR",
+      "name": "한국어",
+      "og": "ko_KR"
     }
   ],
   "default_lang": "en",
