@@ -98,7 +98,7 @@ class T08_LanguageSwitching(unittest.TestCase):
         p.goto(SRV.url + "/index.html")
         p.wait_for_url("**/ru/index.html")
         p.goto(SRV.url + "/index.html?choose")
-        self.assertEqual(p.locator(".root-langs a").count(), 3)
+        self.assertEqual(p.locator(".root-langs a").count(), len(LANGS))
         ctx.close()
 
 
@@ -257,11 +257,13 @@ class T14_Keyboard(unittest.TestCase):
         self.assertEqual(p.evaluate("document.activeElement.className"), "skip")
         outline = p.evaluate("getComputedStyle(document.activeElement).outlineStyle")
         self.assertNotEqual(outline, "none")
-        p.focus("#bkCover")
-        before = p.get_attribute("#bkCover", "aria-expanded")
+        p.evaluate("document.getElementById('book').scrollIntoView({block:'center'})")
+        p.wait_for_timeout(2200)
+        before = p.inner_text("#fbCount")
+        p.focus("#fbNext")
         p.keyboard.press("Enter")
-        after = p.get_attribute("#bkCover", "aria-expanded")
-        self.assertNotEqual(before, after)
+        p.wait_for_timeout(1300)
+        self.assertNotEqual(before, p.inner_text("#fbCount"), "Enter on 'next page' must turn the page")
         ctx.close()
 
 
@@ -305,9 +307,72 @@ class T15_ReducedMotion(unittest.TestCase):
     def test_reduced(self):
         ctx, p = page(reduced_motion="reduce")
         p.goto(SRV.url + "/en/index.html?anim=1")
-        self.assertEqual(p.get_attribute("#bkCover", "aria-expanded"), "true")
+        self.assertEqual(p.evaluate("document.querySelector('.stf__parent')"), None, "no page-flip animation")
+        self.assertTrue(p.is_visible("#diaryPage"))
         self.assertTrue(p.evaluate("[...document.querySelectorAll('.folder')].every(f => f.classList.contains('up'))"))
         self.assertTrue(p.evaluate("document.getElementById('hxVid').paused"))
+        ctx.close()
+
+
+class T23_Flipbook(unittest.TestCase):
+    """FR-03 (diary): the diary is a real flipbook: pages turn with the buttons and the counter follows,
+    in every language and on a phone (single page mode)."""
+
+    def check(self, lang, width, height):
+        ctx, p = page(width, height, reduced_motion="no-preference")
+        p.goto(f"{SRV.url}/{lang}/index.html?anim=1")
+        p.keyboard.press("Escape")
+        p.evaluate("document.getElementById('book').scrollIntoView({block:'center'})")
+        p.wait_for_timeout(2400)
+        self.assertIsNotNone(p.query_selector("#book .stf__parent"), "PageFlip must be running")
+        a = p.inner_text("#fbCount")
+        p.click("#fbNext"); p.wait_for_timeout(1300)
+        b = p.inner_text("#fbCount")
+        self.assertNotEqual(a, b)
+        p.click("#fbPrev"); p.wait_for_timeout(1300)
+        self.assertNotEqual(b, p.inner_text("#fbCount"))
+        self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+        ctx.close()
+
+    def test_desktop_all_languages(self):
+        for lang in LANGS:
+            with self.subTest(lang=lang):
+                self.check(lang, 1280, 860)
+
+    def test_phone(self):
+        self.check("ko", 390, 844)
+
+
+class T25_Depth(unittest.TestCase):
+    """NFR-01 + FR-03: the 3D effects (curved film, poster triptych, desk parallax) run on desktop
+    and are switched off with reduced motion, without errors or sideways scrolling."""
+
+    def test_desktop(self):
+        ctx, p = page(reduced_motion="no-preference")
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        p.keyboard.press("Escape")
+        p.add_style_tag(content="html{scroll-behavior:auto!important}")
+        p.wait_for_timeout(900)  # the intro overlay fades out
+        p.mouse.move(600, 420); p.mouse.move(640, 460, steps=4); p.wait_for_timeout(300)
+        self.assertIn("rotateY", p.evaluate("document.getElementById('desk').style.transform"))
+        p.evaluate("document.getElementById('roll').scrollIntoView(); scrollBy(0, 600)")
+        p.wait_for_timeout(400)
+        tf = p.evaluate("[...document.querySelectorAll('.frame')].map(f => f.style.transform)")
+        self.assertTrue(any("rotateY" in t for t in tf))
+        self.assertTrue(p.evaluate("document.querySelector('.posters').classList.contains('hinge')"))
+        self.assertLessEqual(p.evaluate("document.documentElement.scrollWidth"), 1280)
+        self.assertEqual(errors, [])
+        ctx.close()
+
+    def test_reduced(self):
+        ctx, p = page(reduced_motion="reduce")
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        p.mouse.move(1000, 200); p.wait_for_timeout(200)
+        self.assertEqual(p.evaluate("document.getElementById('desk').style.transform"), "")
+        self.assertFalse(p.evaluate("document.querySelector('.posters').classList.contains('hinge')"))
+        self.assertTrue(p.evaluate("[...document.querySelectorAll('.frame')].every(f => !f.style.transform)"))
         ctx.close()
 
 
@@ -335,7 +400,7 @@ class T17_NotFound(unittest.TestCase):
         ctx, p = page()
         r = p.goto(SRV.url + "/no-such-page")
         self.assertEqual(r.status, 404)
-        self.assertEqual(p.locator(".nf-lang").count(), 3)
+        self.assertEqual(p.locator(".nf-lang").count(), len(LANGS))
         p.click(".nf-lang[lang='kk'] a")
         p.wait_for_url("**/kk/index.html")
         ctx.close()

@@ -96,7 +96,7 @@ class T03_LanguageMetadata(unittest.TestCase):
                 self.assertTrue(c.meta.get("description"), f"{lang}/{p} description")
                 self.assertTrue(c.title.strip())
                 titles.add(c.title.strip())
-            self.assertEqual(len(titles), 3, f"{p}: titles must differ per language")
+            self.assertEqual(len(titles), len(LANGS), f"{p}: titles must differ per language")
 
     def test_kazakh_letters_present(self):
         text = (DIST / "kk/index.html").read_text(encoding="utf-8")
@@ -146,7 +146,7 @@ class T05_SecurityStatic(unittest.TestCase):
                 if tag != "a" and urllib.parse.urlparse(ref).scheme in ("http", "https"):
                     self.fail(f"{rel}: external resource {ref}")
             for s in c.scripts:
-                self.assertTrue(s.get("src") or s.get("type") == "application/json", f"{rel}: inline executable script")
+                self.assertTrue(s.get("src") or s.get("type") in ("application/json", "application/ld+json"), f"{rel}: inline executable script")
 
     def test_blank_targets_have_noopener(self):
         for rel in ALL_PAGES:
@@ -202,3 +202,29 @@ class T21_ContentRules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class T24_Metadata(unittest.TestCase):
+    """NFR-06 (findability): a valid web manifest with existing icons, and schema.org Person data
+    on the home and CV pages in every language, without the e-mail address."""
+
+    def test_manifest(self):
+        m = json.loads((DIST / "manifest.webmanifest").read_text(encoding="utf-8"))
+        for k in ("name", "short_name", "start_url", "icons", "theme_color"):
+            self.assertIn(k, m)
+        for icon in m["icons"]:
+            self.assertTrue((DIST / icon["src"]).is_file(), icon["src"])
+        self.assertTrue(any(i.get("purpose") == "maskable" for i in m["icons"]))
+
+    def test_json_ld(self):
+        for lang in LANGS:
+            for page in ("index.html", "cv.html"):
+                text = (DIST / lang / page).read_text(encoding="utf-8")
+                block = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+                self.assertIsNotNone(block, f"{lang}/{page}")
+                self.assertNotIn("<", block.group(1))
+                data = json.loads(block.group(1))
+                self.assertEqual(data["@type"], "Person")
+                self.assertEqual(data["name"], "Amina Zhumatayeva")
+                self.assertNotIn("email", data)
+                self.assertEqual(data["jobTitle"], load(lang)["hero"]["role"])

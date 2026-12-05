@@ -6,7 +6,7 @@
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
-  var T = {};
+  var T;
   try { T = JSON.parse(document.getElementById('i18n').textContent); } catch (e) { T = {}; }
   var UI = T.ui || {};
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,14 +39,8 @@
 
   /* ---------- contact form: validate in the browser, then prepare a mailto link ---------- */
   var C = T.contact || {};
-  var EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
-  function validate(v) {
-    var out = {};
-    if (!v.name) out.name = C.err_required;
-    if (!v.email) out.email = C.err_required; else if (!EMAIL_RE.test(v.email)) out.email = C.err_email;
-    if (!v.message) out.message = C.err_required; else if (v.message.length < 10) out.message = C.err_short; else if (v.message.length > 1000) out.message = C.err_long;
-    return out;
-  }
+  var F = window.AminaForm;
+  function validate(v) { return F.validate(v, C); }
   window.__aminaValidate = validate; /* used by tests/test_browser.py T11; holds no data */
   safe('form', function () {
     var form = $('letter'); if (!form) return;
@@ -63,9 +57,8 @@
       Object.keys(fields).forEach(function (k) { showErr(k, r[k]); if (r[k] && !first) first = fields[k]; });
       $('errSum').hidden = !first; $('okBox').hidden = true;
       if (first) { first.focus(); return; }
-      var subject = (C.subject_prefix || 'amina.os') + ': ' + v.topic;
-      lastBody = v.message + '\r\n\r\n' + v.name + ' <' + v.email + '>';
-      var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastBody);
+      var mail = F.mailto(EMAIL, C.subject_prefix, v), href = mail.href;
+      lastBody = mail.body;
       var okMail = $('okMail'); okMail.setAttribute('href', href);
       $('okBox').hidden = false; okMail.focus();
       location.href = href;
@@ -115,7 +108,8 @@
   safe('desk', function () {
     var z = 10, moving = false;
     var S = [].slice.call(desk.querySelectorAll('.pol')).map(function (el) { return { el: el, x: 0, y: 0, vx: 0, vy: 0, r: +el.dataset.r || 0, drag: false }; });
-    function apply(s) { s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,0) rotate(' + s.r.toFixed(2) + 'deg)'; }
+    S.forEach(function (s, i) { s.d = 0; s.dd = [6, 30, 16, 40, 2, 24, 34, 12][i % 8]; });
+    function apply(s) { s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,' + s.d + 'px) rotate(' + s.r.toFixed(2) + 'deg)'; }
     function layout() {
       var W = desk.clientWidth, H = desk.clientHeight, m = W < 700;
       S.forEach(function (s) { var px = +(m ? s.el.dataset.mx : s.el.dataset.x), py = +(m ? s.el.dataset.my : s.el.dataset.y); s.x = px / 100 * W - s.el.offsetWidth / 2; s.y = py / 100 * H - s.el.offsetHeight / 2; s.vx = s.vy = 0; s.r = +s.el.dataset.r || 0; apply(s); });
@@ -150,6 +144,34 @@
     $('shuffle').addEventListener('click', function () { S.forEach(function (s) { s.vx = (Math.random() - .5) * 60; s.vy = (Math.random() - .5) * 50; s.el.style.zIndex = ++z; }); if (reduce) layout(); else kick(); });
     var lw = innerWidth; addEventListener('resize', function () { if (Math.abs(innerWidth - lw) > 40) { lw = innerWidth; layout(); } });
     layout(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    /* 3D parallax: the desk tilts towards the pointer; photos sit at different heights above it */
+    if (!fine || reduce) return;
+    var hero = $('top'), htxt = hero.querySelector('.hero-txt'), hr = 0, he = null;
+    desk.classList.add('d3'); hero.classList.add('p3d'); S.forEach(function (s) { s.d = s.dd; apply(s); });
+    function still() { return S.some(function (s) { return s.drag; }); }
+    hero.addEventListener('pointermove', function (e) {
+      he = e; if (hr) return;
+      hr = requestAnimationFrame(function () {
+        hr = 0; if (still()) return;
+        var b = hero.getBoundingClientRect(), px = (he.clientX - b.left) / b.width - .5, py = (he.clientY - b.top) / b.height - .5;
+        desk.style.transform = 'rotateX(' + (-py * 7).toFixed(2) + 'deg) rotateY(' + (px * 9).toFixed(2) + 'deg)';
+        htxt.style.transform = 'translate3d(' + (-px * 14).toFixed(1) + 'px,' + (-py * 10).toFixed(1) + 'px,0)';
+      });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { desk.style.transform = ''; htxt.style.transform = ''; });
+    desk.addEventListener('pointerdown', function () { desk.style.transform = ''; }, true);
+  });
+
+  /* ---------- 3D: the three posters open like a triptych while scrolling in ---------- */
+  safe('triptych', function () {
+    var tp = document.querySelector('.posters');
+    if (reduce) return;
+    tp.classList.add('hinge');
+    function upd() {
+      var r = tp.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight * .75), 0, 1);
+      tp.style.setProperty('--open', (1 - Math.pow(1 - p, 3)).toFixed(3));
+    }
+    addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true }); upd();
   });
 
   /* ---------- boot screen (once per tab); any key closes it ---------- */
@@ -158,7 +180,7 @@
     var boot = $('boot'), seen = false; try { seen = sessionStorage.getItem('aminaBoot') === '1'; } catch (e) { }
     if (reduce || bot || seen) { startSite(); return; }
     boot.hidden = false;
-    var lines = boot.querySelectorAll('.boot-lines div'), cells = boot.querySelectorAll('.boot-bar i'), t0 = performance.now(), D = 1900, done = false;
+    var lines = boot.querySelectorAll('.boot-lines div'), cells = boot.querySelectorAll('.boot-bar i'), t0 = performance.now(), D = 1300, done = false;
     function onKey() { finish(); }
     function finish() {
       if (done) return; done = true; removeEventListener('keydown', onKey);
@@ -227,8 +249,27 @@
   safe('roll', function () {
     var roll = $('roll'), film = $('film'), dist = 0;
     if (reduce) { film.tabIndex = 0; return; } /* with reduced motion the strip scrolls sideways, so it must be reachable by keyboard */
-    function onScroll() { var r = roll.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, roll.offsetHeight - innerHeight), 0, 1); film.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)'; }
-    function sizeRoll() { dist = Math.max(0, film.scrollWidth - innerWidth + Math.max(32, innerWidth * .08)); roll.style.height = (innerHeight + dist) + 'px'; onScroll(); }
+    var frames = [].slice.call(film.querySelectorAll('.frame')), fx = [], filmLeft = 0, wide = matchMedia('(min-width: 981px)');
+    /* curved film: frames turn away from the viewer towards the edges, like a strip wound on a reel */
+    function bend(shift) {
+      var mid = innerWidth / 2;
+      frames.forEach(function (f, i) {
+        var c = filmLeft + fx[i] - shift, x = clamp((c - mid) / mid, -1.6, 1.6);
+        var ax = Math.min(Math.abs(x), 1); f.style.transform = 'perspective(1100px) rotateY(' + (-clamp(x, -1, 1) * 24).toFixed(2) + 'deg) scale(' + (1 - ax * .1).toFixed(3) + ')'; f.style.filter = 'brightness(' + (1 - ax * .35).toFixed(3) + ')';
+      });
+    }
+    function onScroll() {
+      var r = roll.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, roll.offsetHeight - innerHeight), 0, 1), shift = p * dist;
+      film.style.transform = 'translate3d(' + (-shift).toFixed(1) + 'px,0,0)';
+      if (wide.matches && r.bottom > 0 && r.top < innerHeight) bend(shift);
+    }
+    function sizeRoll() {
+      dist = Math.max(0, film.scrollWidth - innerWidth + Math.max(32, innerWidth * .08)); roll.style.height = (innerHeight + dist) + 'px';
+      film.style.transform = 'none'; filmLeft = film.getBoundingClientRect().left;
+      fx = frames.map(function (f) { return f.offsetLeft + f.offsetWidth / 2; });
+      if (!wide.matches) frames.forEach(function (f) { f.style.transform = f.style.filter = ''; });
+      onScroll();
+    }
     var ticking = false;
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true });
     addEventListener('resize', sizeRoll); addEventListener('load', sizeRoll); sizeRoll();
@@ -272,13 +313,33 @@
     if (canIO) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (hvOn) hxSet(true); } else if (!hv.paused) hv.pause(); }, { threshold: .35 }).observe(hv);
   });
 
-  /* ---------- 3D: diary book ---------- */
-  safe('book', function () {
-    var book = $('book'), bkc = $('bkCover');
-    function bookSet(o) { book.classList.toggle('open', o); bkc.setAttribute('aria-expanded', o ? 'true' : 'false'); bkc.setAttribute('aria-label', o ? UI.close_diary : UI.open_diary); }
-    bkc.addEventListener('click', function () { bookSet(!book.classList.contains('open')); });
-    bkc.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bookSet(!book.classList.contains('open')); } });
-    if (reduce || !canIO) bookSet(true); else onView(book, function () { setTimeout(function () { bookSet(true); }, 500); }, .45);
+  /* ---------- diary flip-book: real page curl with StPageFlip; calm grid without it ---------- */
+  safe('flipbook', function () {
+    var el = $('flipbook'), wrap = $('book');
+    if (!el || !window.St || !window.St.PageFlip || reduce) return;
+    var pages = el.querySelectorAll('.fb-page');
+    var pf = new window.St.PageFlip(el, {
+      width: 400, height: 540, size: 'stretch', minWidth: 260, maxWidth: 440, minHeight: 350, maxHeight: 600,
+      showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .6, flippingTime: 950, drawShadow: true, autoSize: true
+    });
+    pf.loadFromHTML(pages);
+    wrap.classList.add('fb-on');
+    var prev = $('fbPrev'), next = $('fbNext'), count = $('fbCount'), total = pages.length;
+    function upd() {
+      var i = pf.getCurrentPageIndex();
+      count.textContent = (T.diary && T.diary.count ? T.diary.count + ' ' : '') + (i + 1) + ' / ' + total;
+      prev.disabled = i <= 0; next.disabled = i >= total - 1;
+    }
+    pf.on('flip', upd); pf.on('changeOrientation', upd);
+    prev.addEventListener('click', function () { pf.flipPrev(); });
+    next.addEventListener('click', function () { pf.flipNext(); });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); pf.flipNext(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pf.flipPrev(); }
+    });
+    upd();
+    /* open the cover once when the book comes into view, so visitors see that pages turn */
+    onView(wrap, function () { setTimeout(function () { if (pf.getCurrentPageIndex() === 0) pf.flipNext(); }, 650); }, .5);
   });
 
   /* ---------- 3D: poster tiles ---------- */

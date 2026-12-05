@@ -1,5 +1,8 @@
-{% macro img(name, alt, lazy=true, cls='', extra='') -%}
-<img src="{{ root }}media/{{ name }}.jpg" alt="{{ alt }}"{% if dims.get(name) %} width="{{ dims[name][0] }}" height="{{ dims[name][1] }}"{% endif %}{% if lazy %} loading="lazy" decoding="async"{% endif %}{% if cls %} class="{{ cls }}"{% endif %}{{ extra|safe }}>
+{% macro img(name, alt, lazy=true, cls='', extra='', sizes='(max-width: 620px) 100vw, 50vw', picture=true) -%}
+{%- set tag -%}<img src="{{ root }}media/{{ name }}.jpg" alt="{{ alt }}"{% if dims.get(name) %} width="{{ dims[name][0] }}" height="{{ dims[name][1] }}"{% endif %}{% if lazy %} loading="lazy" decoding="async"{% else %} fetchpriority="high"{% endif %}{% if cls %} class="{{ cls }}"{% endif %}{{ extra|safe }}>{%- endset -%}
+{%- if picture and variants.get(name) -%}
+<picture><source type="image/webp" srcset="{% for w in variants[name] %}{{ root }}media/{{ name }}-{{ w }}.webp {{ w }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}">{{ tag }}</picture>
+{%- else -%}{{ tag }}{%- endif -%}
 {%- endmacro %}
 
 {% macro langswitch(t, site, lang, page_file) -%}

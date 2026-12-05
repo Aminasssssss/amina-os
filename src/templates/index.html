@@ -35,7 +35,7 @@
   <div class="hint"><span>{{ t.hero.hint }}</span><button type="button" id="shuffle">{{ t.hero.shuffle }}</button></div>
   <div class="desk" id="desk" role="group" aria-label="{{ t.hero.desk_label }}">
     {%- for p in site.polaroids %}{% set tp = t.hero.polaroids[loop.index0] %}
-    <div class="pol{% if p.get("big") %} big{% endif %}" data-x="{{ p.x }}" data-y="{{ p.y }}" data-mx="{{ p.mx }}" data-my="{{ p.my }}" data-r="{{ p.r }}" style="--d:{{ p.d }}s"><div class="pol-in"><div class="ph flashable">{{ img(p.img, tp.alt, lazy=false) }}</div><span class="pc">{{ tp.cap }}</span></div></div>
+    <div class="pol{% if p.get("big") %} big{% endif %}" data-x="{{ p.x }}" data-y="{{ p.y }}" data-mx="{{ p.mx }}" data-my="{{ p.my }}" data-r="{{ p.r }}" style="--d:{{ p.d }}s"><div class="pol-in"><div class="ph flashable">{{ img(p.img, tp.alt, lazy=false, sizes='(max-width: 700px) 40vw, 280px') }}</div><span class="pc">{{ tp.cap }}</span></div></div>
     {%- endfor %}
     <div class="pol stick ring" data-x="55" data-y="70" data-mx="12" data-my="58" data-r="0" style="--d:.8s"><div class="pol-in"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="{{ t.hero.sticker_label }}"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><circle cx="60" cy="60" r="58" fill="#F6E83A"/><text font-family="Archivo, Onest, Arial" font-weight="800" font-size="12" letter-spacing="2.5" fill="#141114"><textPath href="#circ">{{ t.hero.sticker }}</textPath></text><path d="M60 44l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#FF4FA8"/></svg></div></div>
     <div class="pol stick" data-x="63" data-y="90" data-mx="90" data-my="49" data-r="-10" style="--d:.9s"><div class="pol-in">{{ star('#FFC6E3', 74, ' class="shadowstar"') }}</div></div>
@@ -54,8 +54,8 @@
       <div class="tn" data-pop>
         <span class="tape pk"></span>
         <div class="tn-frame" id="tnFrame">
-          {{ img('stage-face', t.lore.now_alt, cls='now') }}
-          {{ img('kid-mic', t.lore.then_alt, cls='then') }}
+          {{ img('stage-face', t.lore.now_alt, cls='now', sizes='(max-width: 980px) 90vw, 400px') }}
+          {{ img('kid-mic', t.lore.then_alt, cls='then', sizes='(max-width: 980px) 90vw, 400px') }}
           <div class="tn-line"><span class="tn-knob" aria-hidden="true">↔</span></div>
           <span class="tn-lab l">{{ t.lore.then }}</span><span class="tn-lab r">{{ t.lore.now }}</span>
           <input type="range" min="0" max="100" value="50" id="tnRange" aria-label="{{ t.lore.slider }}">
@@ -66,14 +66,14 @@
         <div class="cam-body">
           <div class="cam-top"><b>{{ t.lore.cam_name }}</b><span>{{ t.lore.cam_mode }}</span><button type="button" class="cam-pause" id="camPause" aria-pressed="false">{{ t.ui.cam_pause }}</button></div>
           <div class="cam-screen flashable" id="camScreen">
-            <div class="fill" id="camFill" style="background-image:url({{ root }}media/kid-tiara.jpg)"></div>{{ img('kid-tiara', t.lore.tapes[0].alt, extra=' id="camImg"') }}
+            <div class="fill" id="camFill" style="background-image:url({{ root }}media/kid-tiara.jpg)"></div>{{ img('kid-tiara', t.lore.tapes[0].alt, extra=' id="camImg"', picture=false) }}
             <div class="cam-ui" aria-hidden="true"><span class="rec">● REC</span><span class="tc" id="tc">00:00:00</span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><span class="mode">PLAY ▶ SP</span><span class="bat">▮▮▮▯</span></div>
           </div>
         </div>
         <div class="cam-cap" id="camCap">{{ t.lore.tapes[0].cap }}</div>
         <div class="cam-thumbs" id="camThumbs">
           {%- for tp in site.tapes %}
-          <button type="button" data-i="{{ loop.index0 }}" data-src="{{ root }}media/{{ tp.img }}.jpg" aria-pressed="{{ 'true' if loop.first else 'false' }}" style="--r:{{ tp.r }}deg" aria-label="{{ t.lore.tapes[loop.index0].label }}"><img src="{{ root }}media/{{ tp.img }}.jpg" alt="" loading="lazy" width="56" height="56"></button>
+          <button type="button" data-i="{{ loop.index0 }}" data-src="{{ root }}media/{{ tp.img }}.jpg" aria-pressed="{{ 'true' if loop.first else 'false' }}" style="--r:{{ tp.r }}deg" aria-label="{{ t.lore.tapes[loop.index0].label }}"><img src="{{ root }}media/{{ tp.img }}-112.webp" alt="" loading="lazy" width="56" height="56"></button>
           {%- endfor %}
         </div>
       </div>
@@ -84,25 +84,17 @@
 <section class="wallsec" aria-label="{{ t.posters.label }}">
   <div class="posters">
     <div class="poster blk" data-pop><div class="pt">{{ t.posters.p1_html|safe }}</div><div class="ps">{{ t.posters.p1_sub }}</div></div>
-    <div class="poster pnk" data-pop style="--dl:.1s">{{ img('park', '') }}<div class="pt">{{ t.posters.p2_html|safe }}</div><div class="ps">{{ star('#fff', 34, ' style="display:block;margin:0 auto"') }}</div></div>
+    <div class="poster pnk" data-pop style="--dl:.1s">{{ img('park', '', sizes='(max-width: 980px) 100vw, 40vw') }}<div class="pt">{{ t.posters.p2_html|safe }}</div><div class="ps">{{ star('#fff', 34, ' style="display:block;margin:0 auto"') }}</div></div>
     <div class="poster ylw" data-pop style="--dl:.2s"><div class="pt">{{ t.posters.p3_html|safe }}</div><div class="ps">{{ t.posters.p3_sub }}</div></div>
   </div>
 </section>
 
 <section class="sec diarysec" id="diary">
-  <div class="wrap diary book3d" id="book">
-    <div class="bk-left" aria-hidden="true"><div class="bk-hint">{{ t.diary.hint_html|safe }}</div></div>
-    <div class="pagewrap" data-pop style="--dl:.12s">
-      <div class="diary-ph"><span class="tape"></span><div class="ph flashable">{{ img('gingham', t.diary.photo_alt) }}</div><span>{{ t.diary.photo_cap }}</span></div>
-      <div class="page" id="diaryPage">
-        <div class="spiral" aria-hidden="true"></div>
-        <div class="date">{{ t.diary.date }}</div>
-        {%- for p in t.diary.paras_html %}
-        <p>{{ p|safe }}</p>
-        {%- endfor %}
-      </div>
-      <div class="bk-cover" id="bkCover" role="button" tabindex="0" aria-expanded="false" aria-controls="diaryPage" aria-label="{{ t.ui.open_diary }}">
-        <div class="bk-face bk-front cover" data-tap="{{ t.diary.tap }}">
+  <div class="wrap fb-wrap" id="book">
+    <div class="fb-stage" data-pop style="--dl:.1s">
+      <div class="flipbook" id="flipbook">
+        <div class="fb-page fb-cover" data-density="hard">
+          <div class="fb-in cover">
           <div class="letters" aria-hidden="true"><div><span class="cl">D</span><span class="cl">E</span><span class="cl">A</span><span class="cl">R</span></div><div><span class="cl">D</span><span class="cl">i</span><span class="cl">A</span><span class="cl">R</span><span class="cl">Y</span></div></div>
           {{ star('#F6E83A', 86, ' class="stk paperstar" style="left:6%;top:8%"') }}
           {{ star('#F6E83A', 74, ' class="stk paperstar" style="right:8%;bottom:9%"') }}
@@ -113,19 +105,70 @@
           <div class="stk gem" style="--s:22px;--g1:#d9b8ff;--g2:#6a2fc2;right:8%;top:42%"></div>
           <svg class="stk" style="left:24%;bottom:28%" width="160" height="22" viewBox="0 0 160 22" aria-hidden="true"><path d="M2 11 Q12 1 22 11 T42 11 T62 11 T82 11 T102 11 T122 11 T142 11 T158 11" fill="none" stroke="#3E4FC4" stroke-width="4" stroke-linecap="round"/></svg>
           <svg class="stk" style="left:66%;top:22%" width="44" height="40" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 019-3 5 5 0 019 3c0 6.4-9 12-9 12z" fill="#B85BD6" opacity=".8"/></svg>
+          </div>
         </div>
-        <div class="bk-face bk-back">
-          <span class="bkx">{{ t.diary.close }}</span>
-          <div class="own">{{ t.diary.belongs }}</div>
-          <div class="nm">{{ t.diary.name }}</div>
-          <div class="ln2"></div>
-          <div class="sub2">{{ t.diary.belongs_sub }}</div>
-          <div class="gem" style="--s:30px;--g1:#7fe0ff;--g2:#1e8fc9;left:12%;bottom:12%"></div>
-          <div class="gem" style="--s:22px;--g1:#c9ff8a;--g2:#4c9a12;left:24%;bottom:20%"></div>
-          <div class="gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:14%;top:22%"></div>
-          {{ star('#F6E83A', 64, ' style="position:absolute;right:12%;bottom:12%"') }}
+        <div class="fb-page">
+          <div class="fb-in paper inside">
+            <div class="own">{{ t.diary.belongs }}</div>
+            <div class="nm">{{ t.diary.name }}</div>
+            <div class="ln2"></div>
+            <div class="sub2">{{ t.diary.belongs_sub }}</div>
+            <div class="fb-ph"><span class="tape"></span><div class="ph">{{ img('gingham', t.diary.photo_alt, sizes='220px') }}</div><span>{{ t.diary.photo_cap }}</span></div>
+            <div class="gem" style="--s:26px;--g1:#ff9bd0;--g2:#c2187a;right:12%;top:9%"></div>
+            <div class="gem" style="--s:20px;--g1:#7fe0ff;--g2:#1e8fc9;left:10%;bottom:8%"></div>
+          </div>
+        </div>
+        <div class="fb-page">
+          <div class="fb-in paper lined" id="diaryPage">
+            <div class="date">{{ t.diary.date }}</div>
+            {%- for p in t.diary.paras_html[:3] %}
+            <p>{{ p|safe }}</p>
+            {%- endfor %}
+            <span class="pg">1</span>
+          </div>
+        </div>
+        <div class="fb-page">
+          <div class="fb-in paper lined">
+            {%- for p in t.diary.paras_html[3:] %}
+            <p>{{ p|safe }}</p>
+            {%- endfor %}
+            <span class="pg">2</span>
+          </div>
+        </div>
+        <div class="fb-page">
+          <div class="fb-in paper collage">
+            <h3>{{ t.diary.collage_title }}</h3>
+            <figure class="cp c1"><div class="ph">{{ img('hanbok', t.hero.polaroids[2].alt, sizes='160px') }}</div><figcaption>{{ t.hero.polaroids[2].cap }}</figcaption></figure>
+            <figure class="cp c2"><div class="ph">{{ img('painting', t.shop.paint_alt, sizes='160px') }}</div><figcaption>{{ t.shop.paint_cap }}</figcaption></figure>
+            <figure class="cp c3"><div class="ph">{{ img('stage-face', t.lore.now_alt, sizes='160px') }}</div><figcaption>{{ t.roll.frames[28].cap }}</figcaption></figure>
+            <span class="pg">3</span>
+          </div>
+        </div>
+        <div class="fb-page">
+          <div class="fb-in paper next">
+            <div class="nx">{{ t.diary.next_html|safe }}</div>
+            <a class="btn hot" href="#education">{{ t.ui.nav.education }} ↓</a>
+            {{ star('#F6E83A', 70, ' class="nx-star"') }}
+            <span class="pg">4</span>
+          </div>
+        </div>
+        <div class="fb-page">
+          <div class="fb-in paper sign">
+            <div class="sg">{{ t.diary.sign }}</div>
+            <svg class="sg-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 019-3 5 5 0 019 3c0 6.4-9 12-9 12z" fill="#FF4FA8"/></svg>
+            <span class="pg">5</span>
+          </div>
+        </div>
+        <div class="fb-page fb-back" data-density="hard">
+          <div class="fb-in cover back"><div class="bc-logo">amina<span>.os</span></div><div class="pass-bc" aria-hidden="true"></div></div>
         </div>
       </div>
+    </div>
+    <div class="fb-ctrl">
+      <button type="button" class="fb-btn" id="fbPrev" aria-label="{{ t.diary.prev }}">←</button>
+      <span class="fb-count" id="fbCount" aria-live="polite"></span>
+      <button type="button" class="fb-btn" id="fbNext" aria-label="{{ t.diary.next_page }}">→</button>
+      <span class="fb-hint">{{ t.diary.drag }}</span>
     </div>
   </div>
 
@@ -133,7 +176,7 @@
     <div class="label">{{ t.education.label }}</div>
     <h2 class="h-sec">{{ t.education.title_html|safe }}</h2>
     <div class="passes">
-      <article class="pass" data-pop>
+      <article class="pass tilty" data-pop>
         <span class="tape pk"></span>
         <div class="pass-k">{{ t.education.kbtu_kicker }}</div>
         <h3>{{ t.education.kbtu_name }}</h3>
@@ -141,7 +184,7 @@
         <p>{{ t.education.kbtu_note }}</p>
         <div class="pass-bc" aria-hidden="true"></div>
       </article>
-      <article class="pass alt" data-pop style="--dl:.1s">
+      <article class="pass alt tilty" data-pop style="--dl:.1s">
         <span class="tape bl"></span>
         <div class="pass-k">{{ t.education.school_kicker }}</div>
         <h3>{{ t.education.school_name }}</h3>
@@ -188,7 +231,7 @@
     </div>
     <div class="film" id="film" role="group" aria-labelledby="rollTitle">
       {%- for f in site.frames %}{% set tf = t.roll.frames[loop.index0] %}
-      <figure class="frame{% if f.get("wide") %} wide{% endif %}"><span class="fn" aria-hidden="true">{{ '%02d'|format(loop.index) }}A ▸{% if loop.first %} KODAK 400{% endif %}</span><div class="ph flashable">{{ img(f.img, tf.alt) }}</div><figcaption>{{ tf.cap }}</figcaption></figure>
+      <figure class="frame{% if f.get("wide") %} wide{% endif %}"><span class="fn" aria-hidden="true">{{ '%02d'|format(loop.index) }}A ▸{% if loop.first %} KODAK 400{% endif %}</span><div class="ph flashable">{{ img(f.img, tf.alt, sizes='(max-width: 620px) 70vw, 520px') }}</div><figcaption>{{ tf.cap }}</figcaption></figure>
       {%- endfor %}
       <div class="roll-end">{{ t.roll.end_html|safe }}</div>
     </div>
@@ -240,7 +283,7 @@
 
 <section class="stage" id="pitch">
   <div class="stage-hero">
-    <div class="imgbox">{{ img('stage', t.pitch.stage_alt) }}<div class="ov"></div></div>
+    <div class="imgbox">{{ img('stage', t.pitch.stage_alt, sizes='100vw') }}<div class="ov"></div></div>
     <div class="stage-txt">
       <div class="label">{{ t.pitch.label }}</div>
       <h2>{{ t.pitch.h2_html|safe }}</h2>
@@ -260,7 +303,7 @@
           {%- endfor %}
         </ol>
       </div>
-      <div class="pz" data-pop style="--dl:.15s"><span class="tape bl"></span><div class="ph flashable">{{ img('pizza', t.pitch.pz_alt) }}</div><span>{{ t.pitch.pz_cap }}</span></div>
+      <div class="pz" data-pop style="--dl:.15s"><span class="tape bl"></span><div class="ph flashable">{{ img('pizza', t.pitch.pz_alt, sizes='(max-width: 620px) 90vw, 380px') }}</div><span>{{ t.pitch.pz_cap }}</span></div>
     </div>
   </div>
   <div class="wrap olys">
@@ -276,7 +319,7 @@
 </section>
 
 <section class="starband" aria-label="{{ t.starband.label }}">
-  {{ img('lake', '') }}
+  {{ img('lake', '', sizes='100vw') }}
   <svg class="mask" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0 H1200 V420 H0 Z M110.0 36.0 L119.0 57.6 L142.3 59.5 L124.6 74.7 L130.0 97.5 L110.0 85.3 L90.0 97.5 L95.4 74.7 L77.7 59.5 L101.0 57.6 Z M270.0 270.0 L277.9 289.1 L298.5 290.7 L282.8 304.2 L287.6 324.3 L270.0 313.5 L252.4 324.3 L257.2 304.2 L241.5 290.7 L262.1 289.1 Z M420.0 86.0 L426.3 101.3 L442.8 102.6 L430.3 113.3 L434.1 129.4 L420.0 120.8 L405.9 129.4 L409.7 113.3 L397.2 102.6 L413.7 101.3 Z M560.0 310.0 L570.6 335.4 L598.0 337.6 L577.1 355.6 L583.5 382.4 L560.0 368.0 L536.5 382.4 L542.9 355.6 L522.0 337.6 L549.4 335.4 Z M760.0 52.0 L767.4 69.8 L786.6 71.3 L772.0 83.9 L776.5 102.7 L760.0 92.6 L743.5 102.7 L748.0 83.9 L733.4 71.3 L752.6 69.8 Z M880.0 266.0 L889.0 287.6 L912.3 289.5 L894.6 304.7 L900.0 327.5 L880.0 315.3 L860.0 327.5 L865.4 304.7 L847.7 289.5 L871.0 287.6 Z M1060.0 112.0 L1070.1 136.2 L1096.1 138.3 L1076.3 155.3 L1082.3 180.7 L1060.0 167.1 L1037.7 180.7 L1043.7 155.3 L1023.9 138.3 L1049.9 136.2 Z M190.0 170.0 L195.3 182.7 L209.0 183.8 L198.6 192.8 L201.8 206.2 L190.0 199.0 L178.2 206.2 L181.4 192.8 L171.0 183.8 L184.7 182.7 Z M980.0 360.0 L985.3 372.7 L999.0 373.8 L988.6 382.8 L991.8 396.2 L980.0 389.0 L968.2 396.2 L971.4 382.8 L961.0 373.8 L974.7 372.7 Z M320.0 43.0 L324.5 53.8 L336.2 54.7 L327.3 62.4 L330.0 73.8 L320.0 67.7 L310.0 73.8 L312.7 62.4 L303.8 54.7 L315.5 53.8 Z M660.0 199.0 L664.2 209.2 L675.2 210.1 L666.8 217.2 L669.4 227.9 L660.0 222.2 L650.6 227.9 L653.2 217.2 L644.8 210.1 L655.8 209.2 Z" fill="#FFB8DA" fill-rule="evenodd"/></svg>
   <div class="bandtext">{{ t.starband.text_html|safe }}</div>
 </section>
@@ -295,7 +338,7 @@
           <span class="tape pk"></span>
           <div class="sh">SOUL CAMP<small>{{ t.soul.strip_by }}</small></div>
           {%- for n in ['soul-booth', 'soul-stage', 'soul-bag'] %}
-          <div class="fr flashable">{{ img(n, t.soul.strip_alts[loop.index0]) }}</div>
+          <div class="fr flashable">{{ img(n, t.soul.strip_alts[loop.index0], sizes='250px') }}</div>
           {%- endfor %}
           <div class="sf">{{ t.soul.strip_foot_html|safe }}</div>
         </div>
@@ -306,7 +349,8 @@
       <div class="hx-win" data-pop>
         <div class="hx-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ t.soul.bar }}</span></div>
         <div class="hx-vid">
-          <video id="hxVid" src="{{ root }}media/hixwood-demo.mp4" poster="{{ root }}media/hixwood-poster.jpg" muted loop playsinline preload="metadata" aria-label="{{ t.soul.video_label }}"></video>
+          <video id="hxVid" src="{{ root }}media/hixwood-demo.mp4" poster="{{ root }}media/hixwood-poster.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="vh" id="hxVidLabel">{{ t.soul.video_label }}</span>
           <button class="hx-play" type="button" id="hxPlay" aria-pressed="false">{{ t.ui.play_demo }}</button>
         </div>
         <div class="hx-cap"><b>{{ t.soul.cap_b }}</b><span>{{ t.soul.cap_s }}</span></div>
@@ -319,7 +363,8 @@
         </ol>
       </div>
     </div>
-    <ul class="hx-pipe" aria-label="{{ t.soul.pipe_label }}">
+    <h3 class="vh" id="pipeTitle">{{ t.soul.pipe_label }}</h3>
+    <ul class="hx-pipe">
       {%- for p in t.soul.pipe %}
       <li class="{% if p.get("ai") %}ai{% elif p.get("ok") %}ok{% endif %}">{{ p.h }}<small>{{ p.s }}</small></li>
       {%- endfor %}
@@ -343,7 +388,7 @@
     </div>
     <div class="soul-pics">
       {%- for n in ['soul-room', 'soul-generate'] %}{% set sp = t.soul.pics[loop.index0] %}
-      <figure class="spic" data-pop style="--dl:{{ loop.index0 * 0.06 }}s"><div class="ph flashable">{{ img(n, sp.alt) }}</div><figcaption>{{ sp.cap }}</figcaption></figure>
+      <figure class="spic" data-pop style="--dl:{{ loop.index0 * 0.06 }}s"><div class="ph flashable">{{ img(n, sp.alt, sizes='(max-width: 620px) 50vw, 400px') }}</div><figcaption>{{ sp.cap }}</figcaption></figure>
       {%- endfor %}
     </div>
     <p class="soul-note">{{ t.soul.note }}</p>
@@ -355,7 +400,7 @@
     <div class="masthead"><h2 class="mt">{{ t.projects.mt_html|safe }}</h2><div class="issue">{{ t.projects.issue_html|safe }}</div></div>
     <div class="gridposter" id="gp" role="img" aria-label="{{ t.projects.poster_label }}">
       <div class="gp-inner">
-        {{ img('autumn', '', extra=' id="gpImg"') }}
+        {{ img('autumn', '', extra=' id="gpImg"', sizes='(max-width: 1200px) 100vw, 1140px') }}
         <div class="gp-tiles" id="gpTiles" aria-hidden="true"></div>
         <div class="gw" style="left:calc(100%/16*8);top:calc(100%/8*1);width:calc(100%/16*8)" aria-hidden="true">{% for c in 'PROJECTS' %}<span style="--i:{{ loop.index0 }}">{{ c }}</span>{% endfor %}</div>
         <div class="gw" style="left:calc(100%/16*13);top:calc(100%/8*2);width:calc(100%/16*2)" aria-hidden="true"><span style="--i:8">O</span><span style="--i:9">F</span></div>
@@ -401,7 +446,7 @@
         <div class="thx">{{ t.shop.thx }}</div>
       </div>
       <div class="paint" data-pop style="--dl:.12s;position:relative">
-        <div class="paint-ph"><span class="tape pk"></span><div class="ph flashable">{{ img('painting', t.shop.paint_alt) }}</div><span>{{ t.shop.paint_cap }}</span></div>
+        <div class="paint-ph"><span class="tape pk"></span><div class="ph flashable">{{ img('painting', t.shop.paint_alt, sizes='170px') }}</div><span>{{ t.shop.paint_cap }}</span></div>
         <div class="ptitle" aria-hidden="true"><span>{{ t.shop.paint_title }}</span><span class="sp"></span><span class="pbtn">–</span><span class="pbtn">□</span><span class="pbtn x">×</span></div>
         <div class="pmenu" aria-hidden="true">{% for m in t.shop.paint_menu %}<span>{{ m }}</span>{% endfor %}</div>
         <div class="pbody">
@@ -429,7 +474,7 @@
     <div>
       <div class="simsphoto" data-pop>
         <svg class="plumbob" viewBox="0 0 64 110" aria-hidden="true"><defs><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9FFA0"/><stop offset=".5" stop-color="#34D84A"/><stop offset="1" stop-color="#0E8A2A"/></linearGradient></defs><path d="M32 2 L62 50 L32 108 L2 50 Z" fill="url(#pb)"/><path d="M32 2 L32 108 M2 50 L62 50" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M32 2 L46 50 L32 108" fill="rgba(255,255,255,.2)"/></svg>
-        <div class="ph flashable">{{ img('umbrella', t.sims.photo_alt) }}</div>
+        <div class="ph flashable">{{ img('umbrella', t.sims.photo_alt, sizes='(max-width: 980px) 90vw, 440px') }}</div>
         <div id="pills">
           <a class="pill" href="#mail" style="left:-12%;top:18%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="#FF4FA8"/></svg>{{ t.sims.pills[0] }}</a>
           <a class="pill" href="#projects" style="right:-12%;top:26%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#7FA8FF"/></svg>{{ t.sims.pills[1] }}</a>
@@ -443,11 +488,12 @@
       <div class="label">{{ t.sims.label }}</div>
       <h2 class="big2" id="simsTitle">{{ t.sims.big_html|safe }}</h2>
       <p>{{ t.sims.p }}</p>
-      <div class="needs" role="list" aria-label="{{ t.sims.needs_label }}">
+      <h3 class="vh" id="needsTitle">{{ t.sims.needs_label }}</h3>
+      <ul class="needs">
         {%- for n in t.sims.needs %}
-        <div class="need{% if loop.last %} lo{% endif %}" role="listitem">{{ n }}<div role="meter" aria-label="{{ n }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ site.needs[loop.index0] }}"><i style="--v:{{ site.needs[loop.index0] }}%"></i></div></div>
+        <li class="need{% if loop.last %} lo{% endif %}">{{ n }}<div role="meter" aria-label="{{ n }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ site.needs[loop.index0] }}"><i style="--v:{{ site.needs[loop.index0] }}%"></i></div></li>
         {%- endfor %}
-      </div>
+      </ul>
     </div>
   </div>
 </section>
@@ -490,7 +536,7 @@
       <div class="mb-tall">{{ t.contact.sheet }}</div>
       <div class="mb-grey"><b>24/7</b><br>{{ t.contact.grey }}</div>
       <div class="mb-pink">{{ t.contact.pink_html|safe }}</div>
-      <div class="mb-env"><div class="stamp"><img src="{{ root }}media/sunny.jpg" alt="" loading="lazy" width="70" height="88"></div><span class="js-email">{{ site.email_user }} [at] {{ site.email_domain }}</span></div>
+      <div class="mb-env"><div class="stamp"><img src="{{ root }}media/sunny-112.webp" alt="" loading="lazy" width="70" height="88"></div><span class="js-email">{{ site.email_user }} [at] {{ site.email_domain }}</span></div>
     </div>
     <div>
       <div class="label">{{ t.contact.label }}</div>
