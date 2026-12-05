@@ -6,3 +6,5 @@ dist/
 submission/
 release.zip
 .cache/
+# private data for the submission title pages only (student ID); never committed
+docs/report_meta.local.json

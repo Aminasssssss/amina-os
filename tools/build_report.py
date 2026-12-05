@@ -3,7 +3,7 @@
     python3 tools/build_report.py            -> submission/01_Report.pdf, submission/03_AI_Evidence.pdf
 
 Needs: pip install markdown playwright && python3 -m playwright install chromium"""
-import base64, datetime, html, json, pathlib, re, subprocess
+import base64, os, datetime, html, json, pathlib, re, subprocess
 
 import markdown
 from playwright.sync_api import sync_playwright
@@ -12,6 +12,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 OUT = ROOT / "submission"
 META = json.loads((DOCS / "report_meta.json").read_text(encoding="utf-8"))
+# the student ID is needed on the submission title pages but must not be in the public repository:
+# it comes from the git-ignored docs/report_meta.local.json or the AMINA_STUDENT_ID environment variable
+_local = DOCS / "report_meta.local.json"
+if _local.exists():
+    META.update(json.loads(_local.read_text(encoding="utf-8")))
+META.setdefault("student_id", os.environ.get("AMINA_STUDENT_ID", "(student ID)"))
 
 CSS = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
@@ -138,7 +144,7 @@ def evidence():
 def demo():
     m = META
     lines = [
-        "Software Engineering - TSIS #01 - Zhumatayeva Amina ([student ID])",
+        f"Software Engineering - TSIS #01 - {META['student']} ({META['student_id']})",
         "",
         f"Public HTTPS URL: {m['url'] or '(not deployed yet)'}",
         f"Repository: {m['repo'] or '(not pushed yet)'}",

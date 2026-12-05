@@ -1,6 +1,6 @@
 """Static checks on content files and the built site (no browser needed).
 Run: python3 tools/build.py && python3 -m unittest discover -s tests -v"""
-import html.parser, json, pathlib, re, unittest, urllib.parse
+import html.parser, json, os, pathlib, re, unittest, urllib.parse
 
 from helpers import ALL_PAGES, CONTENT, DIST, LANGS, PAGES, ROOT, load, walk_strings
 
@@ -167,7 +167,10 @@ class T05_SecurityStatic(unittest.TestCase):
 
     def test_no_private_identifiers(self):
         """NFR-03: no student ID, phone number or GPA anywhere in the published files."""
-        pat = re.compile(r"\d{2}[A-Z]\d{6}|\+7\s?\d{3}|GPA")
+        # generic patterns only: the real values must not be written into a public repository.
+        # KBTU student IDs look like [student ID]; extra private words can be given in AMINA_PRIVATE_TERMS (comma-separated).
+        extra = [re.escape(w.strip()) for w in os.environ.get("AMINA_PRIVATE_TERMS", "").split(",") if w.strip()]
+        pat = re.compile("|".join([r"\b\d{2}[A-Z]\d{6}\b", r"\+7\s?\d{3}", r"\bGPA\b"] + extra))
         for f in DIST.rglob("*.html"):
             self.assertIsNone(pat.search(f.read_text(encoding="utf-8")), str(f))
 
