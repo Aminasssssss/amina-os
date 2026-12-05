@@ -76,7 +76,7 @@ class T01_ContentCompleteness(unittest.TestCase):
 
 
 class T02_BuildOutput(unittest.TestCase):
-    """AC-01.1: every main page exists in all three languages, plus root chooser, 404 and server config."""
+    """AC-01.1: every main page exists in all four languages, plus root chooser, 404 and server config."""
 
     def test_pages_exist(self):
         for rel in ALL_PAGES + [".htaccess", "robots.txt", "favicon.svg"]:
@@ -231,3 +231,38 @@ class T24_Metadata(unittest.TestCase):
                 self.assertEqual(data["name"], "Amina Zhumatayeva")
                 self.assertNotIn("email", data)
                 self.assertEqual(data["jobTitle"], load(lang)["hero"]["role"])
+
+
+class T28_RequiredContent(unittest.TestCase):
+    """AC-06.2 and AC-07.2: every content item the TSIS slides ask for is on the built pages of every language,
+    in its own findable section, and the privacy page explains how to ask for removal (text taken from the
+    language files, so a missing translation or a removed section fails the test)."""
+
+    SECTIONS = {
+        "education": ("education", "kbtu_name"), "school": ("education", "school_name"),
+        "current subjects": ("education", "now_title_html"), "completed subjects": ("education", "done_title_html"),
+        "learning portfolio": ("education", "portfolio_title"),
+    }
+
+    def test_portfolio_sections(self):
+        ids = ["top", "lore", "education", "work", "pitch", "projects", "shop", "plans", "mail", "letter"]
+        for lang in LANGS:
+            t = load(lang)
+            text = (DIST / lang / "index.html").read_text(encoding="utf-8")
+            for i in ids:
+                self.assertIn(f'id="{i}"', text, f"{lang}: section #{i} missing")
+            for name, (sec, key) in self.SECTIONS.items():
+                value = re.sub(r"<[^>]+>", "", t[sec][key])
+                self.assertIn(html.escape(value, quote=False).split("&")[0][:20], re.sub(r"<[^>]+>", "", text), f"{lang}: {name}")
+            self.assertIn(t["shop"]["hobbies"], text, f"{lang}: hobbies")
+            self.assertIn('class="hobbies"', text)
+
+    def test_privacy_removal_and_contact(self):
+        for lang in LANGS:
+            t = load(lang)
+            text = (DIST / lang / "privacy.html").read_text(encoding="utf-8")
+            removal = t["privacy"]["sections"][-1]
+            self.assertIn(html.escape(removal["h"], quote=False), text, f"{lang}: removal heading")
+            self.assertIn('class="pv-mail', text, f"{lang}: the removal address is on the privacy page itself")
+            for s in t["privacy"]["sections"]:
+                self.assertIn(html.escape(s["h"], quote=False), text)

@@ -627,6 +627,7 @@
     "note": "Цифры из питча взяты из исследования нашей команды для финала. Фото мои, с кэмпа."
   },
   "projects": {
+    "tag_names": {"anomaly detection": "поиск аномалий", "time series": "временные ряды", "ensemble": "ансамбли"},
     "mt_html": "выпуск <em>проектов</em>",
     "issue_html": "07 · журнал amina.os<br>12 репозиториев · ML, MLOps, full-stack<br>github.com/Aminasssssss",
     "poster_label": "Проекты моей мечты, 2026",

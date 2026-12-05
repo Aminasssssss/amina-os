@@ -51,7 +51,7 @@ AMINA_BASE_URL=https://SUBDOMAIN python3 -m unittest discover -s tests -p "test_
 If L-01..L-08 fail, show which and stop. In the browser tests on the live site, T16 (JavaScript off) can fail because the host shows a JavaScript cookie check to the first request; if only T16 fails for that reason, record it and continue. If the site shows "500 Internal Server Error", tell Amina to delete the `<IfModule mod_headers.c>` block from `htdocs/.htaccess` in File Manager, then run the checks again and add one line about it to `docs/08_deployment.md` section 3.
 
 ## Step 6. Record the launch
-1. In `docs/report_meta.json` set `"url"` to the subdomain and `"repo"` to the GitHub URL.
+1. In `docs/report_meta.json` set `"url"` to the subdomain and `"repo"` to the GitHub URL. Check that `docs/report_meta.local.json` exists (it holds the student ID for the PDF title pages, is git-ignored and must never be committed); if it is missing, ask Amina for the ID and create it as `{"student_id": "..."}`.
 2. In `docs/08_deployment.md` section 2 fill: Public URL, Launch date (today), Deployed checks result. For "Final commit" write "the v1.0.0 tag (hash printed on the report title page and in 04_Demo.txt)".
 3. Append to `docs/ai_evidence.md` under "E9": this task text (exact, as a quoted block) and your final summary of what you did (exact).
 4. Commit:

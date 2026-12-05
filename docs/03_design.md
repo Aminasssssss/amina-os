@@ -14,7 +14,7 @@ Low-fidelity wireframes for the portfolio page: desktop (900 px drawing of a 128
 |---|---|
 | ![Desktop wireframe](wireframes/desktop.png) | ![Mobile wireframe](wireframes/mobile.png) |
 
-Main layout rules: two columns on desktop become one column below 980 px; the language menu stays visible at the top right on every width; the menu scrolls sideways on phones; the diary cover opens to the left on desktop and flips up on phones.
+Main layout rules: two columns on desktop become one column below 980 px; the language menu stays visible at the top right on every width; the menu scrolls sideways on phones; the diary is a flipbook: a two-page spread on desktop and single pages on phones (8 pages in total); with reduced motion or without JavaScript its pages are shown as a grid.
 
 ## 3. UML
 

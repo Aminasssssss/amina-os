@@ -627,6 +627,7 @@
     "note": "Питчтегі сандар командамыздың финалға арналған зерттеуінен алынған. Суреттер менікі, кэмптен."
   },
   "projects": {
+    "tag_names": {"anomaly detection": "аномалияларды анықтау", "time series": "уақыттық қатарлар", "ensemble": "ансамбльдер"},
     "mt_html": "<em>жобалар</em> нөмірі",
     "issue_html": "07 · amina.os журналы<br>12 репозиторий · ML, MLOps, full-stack<br>github.com/Aminasssssss",
     "poster_label": "Арманымдағы жобалар, 2026",

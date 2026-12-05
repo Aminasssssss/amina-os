@@ -419,7 +419,7 @@
     </div>
     <div class="folders">
       {%- for f in site.folders %}{% set tf = t.projects.folders[loop.index0] %}
-      <article class="folder" data-c="{{ f.c }}" style="--fc:{{ f.fc }}"><div class="back" data-tab="{{ f.tab }}"></div>{% if tf.get("stat") %}<span class="stat">{{ tf.stat }}</span>{% elif f.get('deco') == 'clip' %}<span class="clipper" aria-hidden="true"></span>{% endif %}<div class="sheet"><h3>{{ tf.h }}</h3><p>{{ tf.p }}</p></div><div class="front"><div class="tg">{% for g in f.tags %}<span>{{ g }}</span>{% endfor %}</div>{% if f.get("url") %}<a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ t.projects[f.link] }}{{ ext(t) }}</a>{% endif %}</div></article>
+      <article class="folder" data-c="{{ f.c }}" style="--fc:{{ f.fc }}"><div class="back" data-tab="{{ f.tab }}"></div>{% if tf.get("stat") %}<span class="stat">{{ tf.stat }}</span>{% elif f.get('deco') == 'clip' %}<span class="clipper" aria-hidden="true"></span>{% endif %}<div class="sheet"><h3>{{ tf.h }}</h3><p>{{ tf.p }}</p></div><div class="front"><div class="tg">{% for g in f.tags %}<span>{{ t.projects.tag_names.get(g, g) }}</span>{% endfor %}</div>{% if f.get("url") %}<a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ t.projects[f.link] }}{{ ext(t) }}</a>{% endif %}</div></article>
       {%- endfor %}
     </div>
   </div>

@@ -1,1 +1,13 @@
-{}
+{
+  "tool": "axe-core 4.10.2",
+  "rules": "WCAG 2.0/2.1 A and AA",
+  "impact counted": "serious, critical",
+  "pages": 14,
+  "widths_px": [
+    1280,
+    390
+  ],
+  "checked_runs": 28,
+  "pages_with_violations": 0,
+  "violations": {}
+}

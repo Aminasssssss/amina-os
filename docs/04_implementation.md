@@ -11,11 +11,11 @@ The full prompts and responses are in `03_AI_Evidence.pdf`. Short version:
 | Iteration | Initial prompt (exact excerpt, Russian; full text in 03_AI_Evidence) | First usable output | Where it is saved |
 |---|---|---|---|
 | 0 (18 Nov) | «...тебе надо теперь мне сделать классный портфолио прям gen z aesthetic прям dreamy vibes как soul higgsfield ... то что мы с тобой делали сюда не выкладывай ... больше то что я fullstack ml engineer ...» (with five reference videos and Pinterest screenshots; full text in 03_AI_Evidence, E0) | First version: a pastel "desktop" page with Windows-style windows (badge, Sims actions, experience.exe, project files, achievements board). Amina rejected the look in her next message; it was not kept in the repository, only its description (E0) | none (replaced) |
-| 0 (18 Nov) | Follow-up after the first version: the look did not match her references (exact words in E1) | First usable output: the scrapbook rebuild where each section copies one object from her moodboard (diary cover, media player, folders, receipt, tickets, Sims scene, mailbox) | commit `6cdfa32`, `prototype/index.html` |
-| 1 (4 Dec) | «...была на хигсфилд хакатоне для девочек в алматы прошла на финал среди 100 девушек по тех направлению защитила свой проект который сделала на их supercomputer вот его тоже надо добавить в мой портфолио...» | SOUL CAMP section with the Hixwood demo video | commit `254f618` |
-| 1 (4 Dec) | «...добавим 3d что то например чтобы там дневник открывался и еще чтобы the projects issue там моя фотка ... из квадратиков ... 3d ... с файлами тоже можно поиграться...» | 3D diary, tile poster, folders, holo tickets | commit `f8bc7f5` |
-| 2 (4 Dec) | «прям чтобы по тсис я набрала фулку ... это портфолио которое буду показывать например гугл ...», then «давай там чтобы фуллку брать все делай» | Trilingual static build from content files; first build screenshot showed 3 defects (D-01..D-03) | commits `419af3a` to `90e7996` |
-| 4 (6 Dec) | «и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались ...», «он говорил чтобы мы еще на каком то допол языке делали кроме kaz rus eng корейский либо какой то европейский», «...чтобы прям на уровне рил сениора было» | Flipbook diary, Korean pages, depth effects, quality gates; screenshots showed 2 visual defects (D-19, D-20) | commits after `2e48bca` |
+| 0 (18 Nov) | Follow-up after the first version: the look did not match her references (exact words in E1) | First usable output: the scrapbook rebuild where each section copies one object from her moodboard (diary cover, media player, folders, receipt, tickets, Sims scene, mailbox) | commit `ebbcbd3`, `prototype/index.html` |
+| 1 (4 Dec) | «...была на хигсфилд хакатоне для девочек в алматы прошла на финал среди 100 девушек по тех направлению защитила свой проект который сделала на их supercomputer вот его тоже надо добавить в мой портфолио...» | SOUL CAMP section with the Hixwood demo video | commit `3c50294` |
+| 1 (4 Dec) | «...добавим 3d что то например чтобы там дневник открывался и еще чтобы the projects issue там моя фотка ... из квадратиков ... 3d ... с файлами тоже можно поиграться...» | 3D diary, tile poster, folders, holo tickets | commit `9c26ac2` |
+| 2 (4 Dec) | «прям чтобы по тсис я набрала фулку ... это портфолио которое буду показывать например гугл ...», then «давай там чтобы фуллку брать все делай» | Trilingual static build from content files; first build screenshot showed 3 defects (D-01..D-03) | commits `95b5dce` to `970d9d8` |
+| 4 (6 Dec) | «и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались ...», «он говорил чтобы мы еще на каком то допол языке делали кроме kaz rus eng корейский либо какой то европейский», «...чтобы прям на уровне рил сениора было» | Flipbook diary, Korean pages, depth effects, quality gates; screenshots showed 2 visual defects (D-19, D-20) | commits after `2ddcd9d` |
 
 ## 3. Code structure
 
@@ -26,7 +26,7 @@ The full prompts and responses are in `03_AI_Evidence.pdf`. Short version:
 
 ## 4. Repository
 
-GitHub repository with meaningful commits (see `git log`), `README.md` (purpose, structure, commands, deploy, licenses), `AGENTS.md` (scope, commands, conventions, acceptance criteria), Architecture Decision Records in `docs/adr/`, and GitHub Actions workflows in `.github/workflows/` (CI on every push, deploy only after tests pass).
+Git repository with meaningful commits (see `git log`; pushed to GitHub at launch, see docs/08), `README.md` (purpose, structure, commands, deploy, licenses), `AGENTS.md` (scope, commands, conventions, acceptance criteria), Architecture Decision Records in `docs/adr/`, and GitHub Actions workflows in `.github/workflows/` (CI on every push, deploy only after tests pass).
 
 ## 5. Inspection of generated files
 

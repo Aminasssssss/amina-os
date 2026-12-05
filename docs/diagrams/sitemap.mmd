@@ -1,17 +1,19 @@
 flowchart LR
-  R["/ (root)<br/>intro in 3 languages<br/>language chooser"] --> KK["/kk/"]
+  R["/ (root)<br/>intro in 4 languages<br/>language chooser"] --> KK["/kk/"]
   R --> RU["/ru/"]
   R --> EN["/en/"]
+  R --> KO["/ko/ (extra language)"]
   subgraph L["each language folder: same pages and section ids"]
     I["index.html portfolio"] --> S1["#top hero"]
     I --> S2["#lore"]
+    I --> S2b["#diary flipbook"]
     I --> S3["#education study"]
     I --> S4["#roll camera roll"]
     I --> S5["#work"]
     I --> S6["#pitch on stage"]
     I --> S7["#soulcamp"]
     I --> S8["#projects"]
-    I --> S9["#shop stack"]
+    I --> S9["#shop stack + hobbies"]
     I --> S10["#plans"]
     I --> S11["#mail contact + form"]
     I --> CV["cv.html recruiter view"]
@@ -21,4 +23,5 @@ flowchart LR
   KK --> I
   RU --> I
   EN --> I
-  X["any unknown URL"] --> NF["404.html (3 languages)"]
+  KO --> I
+  X["any unknown URL"] --> NF["404.html (4 languages)"]

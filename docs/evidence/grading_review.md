@@ -20,3 +20,21 @@ Its estimate: about 60 % as the work stood (mainly because the site is not deplo
 | Teammates named on the site without recorded permission | SOUL CAMP chip | Open | Amina to confirm her teammates agree |
 | Not deployed; reflection, user test, Safari/phone tests, language review, checkpoint feedback empty | docs/06, docs/08 | Student-only | Amina does these; nothing is written for her |
 | Git history is compressed into two days; strong engineering extras must be explained at the demo | git log | Noted | History is left as it is (no rewriting); Amina prepares to explain the architecture |
+
+# Third independent review (6 Dec 2026, after the fixes above)
+
+A new agent instance, which had not seen how the work was produced (it could read the record of the second review above), repeated the grading. Estimate: about 66 % now, about 84 % with the student-only items, about 90 % with the repository fixes below as well.
+
+| Finding | Decision | Action |
+|---|---|---|
+| Unblurred original photos, the friends' photo-booth strips, the student ID and GPA were still in the local git history (`prototype/media/`, an old test) | Accepted | History cleaned before the first push (D-29, `history_cleanup.md`); privacy test uses generic patterns; student ID kept in a git-ignored file |
+| Sitemap and component diagrams still showed 3 languages and missed iteration 4 | Accepted | Diagrams updated and re-rendered; design text about the diary updated |
+| "The assistant did not work from vague prompts" contradicts the exact prompts | Accepted | Section rewritten: the short prompts worked because the context files were built once and given with every step |
+| Stale numbers (37 tests in iteration 2, D-14..D-22, Lighthouse 98, "GitHub repository", `release.zip` kept with the submission, iteration 3 "released", "three languages" in test docstrings, ADR 0003 claim about the slides) | Accepted | Corrected; the Lighthouse number inside an exact quote is kept and explained with a note |
+| AC-06.2 and AC-07.2 mapped to tests that do not check them | Accepted | New test T28 checks every required content item and the privacy removal section in all languages |
+| Descriptive project tags shown in English on all language pages | Accepted | Translated per language (`projects.tag_names`) |
+| Korean hero mixed informal 나는 with polite endings | Accepted | Korean made consistently polite (저는, 제); "내 메일 앱" (my mail app) corrected to the visitor's mail app |
+| E1 printed a raw tool call; no separate refactoring exchange | Accepted | E1 questions formatted as text; E1 relabelled as redesign, refactoring linked to E4 and its commit |
+| `axe_report.json` contained only `{}` | Accepted | The report now records tool, rules, pages, widths and the (empty) list of violations |
+| Final commit hash on the title pages will go stale | Noted | PDFs are rebuilt last, after the launch commit (TSIS_TASK step 7) |
+| Deployment, reflection, user test, language review, checkpoint feedback, own evaluations, course list, teammates' permission | Student-only | Left for Amina |

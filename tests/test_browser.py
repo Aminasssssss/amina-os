@@ -233,7 +233,10 @@ class T12_Accessibility(unittest.TestCase):
                     report[f"{rel}@{w}"] = res
             ctx.close()
         (ROOT / "docs" / "evidence").mkdir(parents=True, exist_ok=True)
-        (ROOT / "docs" / "evidence" / "axe_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+        summary = {"tool": "axe-core 4.10.2", "rules": "WCAG 2.0/2.1 A and AA", "impact counted": "serious, critical",
+                   "pages": len(ALL_PAGES), "widths_px": [1280, 390], "checked_runs": len(ALL_PAGES) * 2,
+                   "pages_with_violations": len(report), "violations": report}
+        (ROOT / "docs" / "evidence" / "axe_report.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
         self.assertEqual(report, {}, json.dumps(report, indent=1, ensure_ascii=False)[:3000])
 
 
@@ -467,7 +470,7 @@ class T16_NoJavaScript(unittest.TestCase):
 
 
 class T17_NotFound(unittest.TestCase):
-    """AC-06.5: unknown addresses show a trilingual 404 page with links home."""
+    """AC-06.5: unknown addresses show a four-language 404 page with links home."""
 
     def test_404(self):
         ctx, p = page()

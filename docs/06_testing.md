@@ -12,7 +12,7 @@ AMINA_BASE_URL=https://YOURNAME.free.nf python3 -m unittest discover -s tests -p
 python3 tests/deployed_check.py https://YOURNAME.free.nf                              # launch checks L-01..L-08
 ```
 
-Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (47 Python tests and 6 Node tests, OK).
+Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (49 Python tests and 6 Node tests, OK).
 
 ## 2. Automated tests
 
@@ -45,6 +45,7 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | T25 | test_browser.py | Depth effects run on desktop (desk tilts with the pointer, film frames turn, triptych active) without errors or sideways scroll, and are all off with reduced motion | feature, accessibility |
 | T26 | test_browser.py | Diary intro: waits closed and tilted below the middle of the screen, opens and riffles by itself when centred, ends flat on the first spread; a click during the intro stops it at once | feature, user control |
 | T27 | test_browser.py | Section titles rise out of a mask and then lose it; buttons lean towards the mouse; cross-page view transitions declared; none of it with reduced motion | feature, accessibility |
+| T28 | test_static.py | Every required content item (education, school, current and completed subjects, learning portfolio, work, achievements, projects, hobbies, plans, contact form) is on the built home page of every language; the privacy page has all sections, the removal request section and the address | content completeness, privacy |
 | U01-U06 | tests/js/form-validate.test.js | Node unit tests of the form module: valid input, required fields, e-mail format, length boundaries 10 and 1000, HTML-like text encoded in the link, CRLF mail body | forms (unit) |
 | L01 | npm run lint | ESLint (no `innerHTML`, no unused code), Stylelint (CSS errors), html-validate (HTML errors and accessibility rules on built pages) | static analysis |
 | P01 | tools/lighthouse.py | Lighthouse performance, accessibility, best practices and SEO for 4 pages, mobile and desktop | performance |
@@ -68,13 +69,13 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | AC-05.4 alt text, no serious a11y problems | NFR-02 | T12, T13, T22 | Pass |
 | AC-05.5 keyboard use | NFR-02 | T14, T23 | Pass |
 | AC-06.1 http → https | NFR-04 | L-01 | After deploy |
-| AC-06.2 all required content in 4 languages | FR-03..FR-11 | T01, T16, content inventory in docs/02 | Pass |
+| AC-06.2 all required content in 4 languages | FR-03..FR-11 | T01, T16, T28, content inventory in docs/02 | Pass |
 | AC-06.3 no private data or secrets | NFR-03, NFR-04 | T05, T16 (no data in URL), T21 | Pass |
 | AC-06.4 no broken links or assets | NFR-05 | T04, T10, L-04 | Pass (local) |
 | AC-06.5 four-language 404 | FR-12 | T17, L-05 | Pass (local) |
 | AC-06.6 CSP, no third parties | NFR-04 | T05, L-06, L-07 | Pass (local) |
 | AC-07.1 other faces blurred | NFR-03 | M-04 (manual photo review) | Pass (reviewed 7 photos) |
-| AC-07.2 removal contact in privacy page | FR-11 | T04 (page exists, links), M-04 | Pass |
+| AC-07.2 removal contact in privacy page | FR-11 | T28 (removal section and address on the privacy page in every language), M-04 | Pass |
 | NFR-01 reduced motion | NFR-01 | T15, T25, T27 | Pass |
 | FR-13 page-turn diary and intro | FR-13 | T14, T23, T26 | Pass |
 | NFR-06 maintainability (lint, CI, metadata) | NFR-06 | L01, U01-U06, T24, CI workflow | Pass |
@@ -134,6 +135,6 @@ All defects found by tests, visual checks and the agentic review are in `docs/de
 | Secrets | No API keys or passwords exist in this project; secret scan in T05; hosting and GitHub passwords are never written in the repository or submission | T05 |
 | Authentication | Not used (no private content); so there is no login page to attack | Requirements §5 |
 | Graceful failure | Works without JavaScript; storage errors caught; video autoplay failure caught; mail app missing → copy button and visible address; unknown URLs → 404 page | T16, T17, site.js |
-| Backup of source files | Git history in GitHub; `release.zip` of the built site kept with the submission; build is reproducible from source with one command | README |
+| Backup of source files | Git history (pushed to GitHub at launch); `release.zip` of the built site is made at release (docs/08 step 5) and kept by Amina; build is reproducible from source with one command | README |
 | Dependencies | One runtime file: StPageFlip 2.0.7 (MIT), vendored and served from the site. Dev tools pinned in `package.json` and `package-lock.json`; Python tools pinned in `requirements.txt`; CI uses `npm ci` | package.json, requirements.txt |
 | Release safety | Deploy workflow runs only for a tag or by hand, rebuilds with the public URL, runs lint and all tests on that exact build, then uploads and runs the launch checks; FTP data only in GitHub secrets | .github/workflows/deploy.yml, ADR 0010 |

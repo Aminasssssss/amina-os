@@ -627,6 +627,7 @@
     "note": "Pitch figures come from our team's research for the final. Photos: my own, from the camp."
   },
   "projects": {
+    "tag_names": {"anomaly detection": "anomaly detection", "time series": "time series", "ensemble": "ensemble"},
     "mt_html": "the <em>projects</em> issue",
     "issue_html": "07 · amina.os magazine<br>12 repos · ML, MLOps, full-stack<br>github.com/Aminasssssss",
     "poster_label": "Projects of my dreams, 2026",

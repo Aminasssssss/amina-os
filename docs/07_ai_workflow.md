@@ -5,22 +5,23 @@
 | Exchange | Date | Activity | Tool and model | Prompt summary | Output used |
 |---|---|---|---|---|---|
 | E0 | 18 Nov 2026 | First generation | Claude (claude.ai) | Initial prompt: a Gen Z, dreamy portfolio like Higgsfield Soul, from her GitHub, achievements and reference videos; leave out joint client work | First version (pastel desktop), rejected in E1; not kept in the repository |
-| E1 | 18 Nov 2026 | Design and refactoring | Claude (claude.ai) | Amina rejected the first look ("not the vibe I wanted") and chose a mood; the assistant rebuilt the page from her references | Prototype v3 (`6cdfa32`) |
-| E2 | 4 Dec 2026 | Implementation | Claude, configured model `claude-opus-5-5` | Add the SOUL CAMP final and the Hixwood project | SOUL CAMP section (`254f618`) |
-| E3 | 4 Dec 2026 | Implementation | same | Add 3D: opening diary, photo tiles, folders | 3D pass (`f8bc7f5`) |
-| E4 | 4 Dec 2026 | Planning | same | Make the portfolio a full-mark TSIS #01 project at a professional level, keep all ideas | Requirements, architecture, trilingual build plan |
+| E1 | 18 Nov 2026 | Design (redesign) | Claude (claude.ai) | Amina rejected the first look ("not the vibe I wanted") and chose a mood; the assistant rebuilt the page from her references | Prototype v3 (`ebbcbd3`) |
+| E2 | 4 Dec 2026 | Implementation | Claude, configured model `claude-opus-5-5` | Add the SOUL CAMP final and the Hixwood project | SOUL CAMP section (`3c50294`) |
+| E3 | 4 Dec 2026 | Implementation | same | Add 3D: opening diary, photo tiles, folders | 3D pass (`9c26ac2`) |
+| E4 | 4 Dec 2026 | Planning and refactoring (prototype split into content, templates, CSS, JS: `62de41d`) | same | Make the portfolio a full-mark TSIS #01 project at a professional level, keep all ideas | Requirements, architecture, trilingual build plan |
 | E5 | 4-5 Dec 2026 | Testing and debugging | same, with Playwright and axe-core | Test failures and screenshots given to the assistant as input | Fixes D-01..D-07 |
 | E6 | 5 Dec 2026 | Review | separate Claude agent instance (read-only) | Review against requirements, security, accessibility, maintainability | 15 findings, decisions below |
-| E7 | 6 Dec 2026 | Change requests, implementation, testing | Claude, configured model `claude-opus-5-5`, with Playwright, axe-core, Lighthouse | Korean as extra language; realistic page-turn diary; more depth in her style; senior-level quality | Korean pages, flipbook, depth effects, CI/CD, linters, unit tests, ADRs (D-14..D-22) |
+| E7 | 6 Dec 2026 | Change requests, implementation, testing | Claude, configured model `claude-opus-5-5`, with Playwright, axe-core, Lighthouse | Korean as extra language; realistic page-turn diary; more depth in her style; senior-level quality | Korean pages, flipbook, depth effects, CI/CD, linters, unit tests, ADRs (D-14..D-24) |
 | E8 | 6 Dec 2026 | Change request, implementation | same | Opening animation for the diary when it reaches the middle of the screen; more animation like top specialists | Diary intro, title reveal, magnetic buttons, view transitions (D-25) |
 | R2 | 6 Dec 2026 | Second review (grading) | separate Claude agent instance (read-only) | Grade the work against the TSIS slides, verify claims, list gaps by points at stake | 14 findings: 10 accepted and fixed (the course list still needs facts from Amina), 1 rejected after checking, 2 left to Amina, 1 noted (`docs/evidence/grading_review.md`) |
+| R3 | 6 Dec 2026 | Third review (grading) | new separate Claude agent instance (read-only) | Same task as R2 (it could read the R2 record in the repository, but had not seen how the work was produced) | 11 findings: 9 accepted and fixed, 1 noted, 1 group left to Amina (`docs/evidence/grading_review.md`) |
 | E9 | after deploy | Deployment and deployed checks | Claude Code on Amina's Mac | Create the GitHub repository, push, run deployed checks | To be added by Amina |
 
 The exact prompts and complete responses with Amina's evaluation are in `03_AI_Evidence.pdf`.
 
 ## 2. Context engineering
 
-The assistant did not work from vague prompts. Each step gave it:
+Amina's own messages were short and informal (see the exact prompts in 03_AI_Evidence). The structure came from context that was built once and then given with every step: the requirements and conventions were written as files early in the TSIS work (by the assistant, checked by Amina), and every later step worked from them:
 - **Requirements**: the 55-page TSIS #01 slides, then `docs/01_requirements.md` with FR, NFR and AC IDs.
 - **Repository map**: the folder layout in `README.md` and `AGENTS.md`, and the build and test commands.
 - **Constraints**: `AGENTS.md` conventions (text only in content files, no inline scripts, no private data, no invented facts, no em dashes).
@@ -31,7 +32,7 @@ The reviewer agent got the same context: AGENTS.md, requirements, design, and th
 
 ## 3. Agentic code review
 
-**Prompt (summary).** A separate agent instance reviewed commit `2a6d10e` read-only from four views: requirements, security, accessibility and maintainability. It had to give ID, severity, file and line, evidence, a fix, and say which suggestions the student might reasonably reject. Full prompt and full output: `03_AI_Evidence.pdf`, exchange E6; raw output saved in `docs/evidence/agent_review.md`.
+**Prompt (summary).** A separate agent instance reviewed commit `06b4f0c` read-only from four views: requirements, security, accessibility and maintainability. It had to give ID, severity, file and line, evidence, a fix, and say which suggestions the student might reasonably reject. Full prompt and full output: `03_AI_Evidence.pdf`, exchange E6; raw output saved in `docs/evidence/agent_review.md`.
 
 **Independent verification.** Before changing anything, the important findings were reproduced with a browser script (`docs/evidence/review_verification_before.txt`):
 

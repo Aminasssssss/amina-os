@@ -76,3 +76,5 @@ Test T05 (`test_no_private_identifiers`) scans every published HTML file for the
 ## 5. Contact method
 
 The contact section offers a copy-to-clipboard email address, LinkedIn and GitHub links, and a form that only prepares an email in the visitor's own mail app. No phone number, no address and no server-side form. The email address is not written as plain text in the HTML, which reduces scraping by spam bots.
+
+**Repository history.** Before the first push the git history was cleaned so that no unblurred original photo, the unpublished photo-booth strips, the student ID or GPA exist in any commit (defect D-29, `docs/evidence/history_cleanup.md`).
