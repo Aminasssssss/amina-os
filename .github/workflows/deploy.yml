@@ -18,6 +18,9 @@ concurrency:
 
 jobs:
   deploy:
+    # skipped (not failed) until the repository variable SITE_URL and the FTP secrets are set;
+    # the first release is uploaded by hand through the InfinityFree file manager (docs/08)
+    if: ${{ vars.SITE_URL != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment:

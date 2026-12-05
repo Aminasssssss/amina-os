@@ -3,7 +3,7 @@
 ## 1. Deployment steps (InfinityFree, free plan)
 
 1. Sign up at https://www.infinityfree.com (free). Do not buy any host or domain.
-2. **Create Account** → choose a free subdomain, for example `aminaz.free.nf` (or `[student-id].freedev.app`; the student ID in a subdomain is allowed by the teacher's example, but a name-based subdomain avoids publishing the ID).
+2. **Create Account** → choose a free subdomain, for example `aminaz.free.nf` (a name-based subdomain; a subdomain made from the student ID would publish the ID).
 3. Wait until the account is **Active**.
 4. **SSL Certificates** → request the free certificate for the subdomain → install it. Open `https://<subdomain>` to confirm the lock icon.
 5. On the computer: `python3 tools/build.py --base-url https://<subdomain>` and make `release.zip` from the contents of `dist/` (the zip must contain `index.html`, `.htaccess`, `manifest.webmanifest`, `kk/`, `ru/`, `en/`, `ko/`, `assets/`, `media/`, `icons/` at its top level).

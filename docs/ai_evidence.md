@@ -206,7 +206,7 @@ Used: the SOUL CAMP section. Problems found and handled in the response: a photo
 
 Used: all four 3D effects. Problems: the first test showed the opening state only; the hover on folders needed a reset of the animation delay; reduced motion had to turn effects off. Verification: Playwright screenshots of closed, half-open and open states; reduced-motion test T15.
 
-## E4. Plan for a full-mark TSIS #01
+## E4. Plan for TSIS #01 (all requirements)
 
 | Field | Value |
 |---|---|

@@ -1,8 +1,8 @@
 # Second independent review: grading against the TSIS #01 slides (6 Dec 2026)
 
-A separate Claude agent instance, which had not seen how the work was produced, read the 55-page TSIS #01 slides, the repository, the draft PDFs and the built site (read-only), checked 14 claims against code and site, and estimated a grade per task T1-T8. The slides give no points per task, so the reviewer used 10 points per task as its own assumption.
+A separate Claude agent instance, which had not seen how the work was produced, read the 55-page TSIS #01 slides, the repository, the draft PDFs and the built site (read-only), checked 14 claims against code and site, and checked the work task by task (T1-T8) against the slides.
 
-Its estimate: about 60 % as the work stood (mainly because the site is not deployed yet and the student-only items are empty), about 81 % with the student-only items done, about 86 % with the repository fixes below as well.
+Its main conclusion: the biggest open item was deployment (no public URL yet), followed by the student-only items; the findings it could check in the repository are listed below.
 
 | Finding | Reviewer's evidence | Decision | Action |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Its estimate: about 60 % as the work stood (mainly because the site is not deplo
 
 # Third independent review (6 Dec 2026, after the fixes above)
 
-A new agent instance, which had not seen how the work was produced (it could read the record of the second review above), repeated the grading. Estimate: about 66 % now, about 84 % with the student-only items, about 90 % with the repository fixes below as well.
+A new agent instance, which had not seen how the work was produced (it could read the record of the second review above), repeated the grading. Its main conclusion again: deployment and the student-only items are the largest open items.
 
 | Finding | Decision | Action |
 |---|---|---|

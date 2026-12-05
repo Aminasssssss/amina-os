@@ -28,7 +28,8 @@ def main():
     for page in PAGES:
         for preset in ("mobile", "desktop"):
             name = page.replace("/", "_").replace(".html", "") + "_" + preset
-            cmd = ["npx", "lighthouse", base + page, "--quiet", "--output=json", "--output=html",
+            # ?anim=1: measure the real animated page, not the still test mode used by automated browsers
+            cmd = ["npx", "lighthouse", base + page + "?anim=1", "--quiet", "--output=json", "--output=html",
                    f"--output-path={OUT / name}", "--only-categories=" + ",".join(CATS),
                    "--chrome-flags=--headless=new --no-sandbox"]
             if preset == "desktop":

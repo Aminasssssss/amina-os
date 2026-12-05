@@ -1,6 +1,6 @@
 # Git history cleanup before the first push (6 Dec 2026)
 
-**Why.** The second independent review found private material in the local git history: the folder `prototype/media/` (imported with the iteration-0 prototype) held the original photos before face blurring, including children and other adults, and the photo-booth strips with friends that were never meant to be published. An early test also contained Amina's student ID and GPA values as search patterns. The repository had not been pushed anywhere, so the history could still be cleaned before anything became public.
+**Why.** The third independent review (the second grading review) found private material in the local git history: the folder `prototype/media/` (imported with the iteration-0 prototype) held the original photos before face blurring, including children and other adults, and the photo-booth strips with friends that were never meant to be published. An early test also contained Amina's student ID and GPA values as search patterns. The repository had not been pushed anywhere, so the history could still be cleaned before anything became public.
 
 **What was done** (with `git filter-repo`, after a full backup of the old history was kept outside the repository):
 - every version of every photo in `prototype/media/` was replaced with the reviewed, blurred version used by the site; `src/media/pizza.jpg` (weak blur in an earlier commit) was replaced with the final version;

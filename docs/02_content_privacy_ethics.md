@@ -58,7 +58,7 @@ Brand and technology names (amina.os, Hixwood, Enactus KBTU, Python, FastAPI and
 | Phone number, home address, date of birth | Private, omitted | nowhere |
 | Exact class schedule, tutoring hours | Private, omitted | nowhere |
 | Teammates' surnames, family members, friends | Omitted | not on the site |
-| Company internal details (clients, revenue, code) | Omitted | only public-level descriptions of work projects |
+| Company internal details (clients, revenue, code) | Omitted from the site text | only public-level descriptions of work projects. Exception to confirm: the stage photo `stage.jpg` shows Amina's pitch slide at AI & Digital Bridge 2026 with the growth figures (MRR) she presented publicly on stage. Amina to confirm the company is fine with this; otherwise the figures are blurred |
 
 Test T05 (`test_no_private_identifiers`) scans every published HTML file for the student ID, phone patterns and GPA.
 

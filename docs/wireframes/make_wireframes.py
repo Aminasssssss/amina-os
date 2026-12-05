@@ -16,12 +16,12 @@ def svg(w, h, body):
 
 def desktop():
     W = 900; b = []; y = 10
-    b.append(box(10, y, W - 20, 300, fill="#f7f7f7")); b.append(box(250, y + 10, 400, 30, "nav pill: sections + CV")); b.append(box(680, y + 10, 160, 30, "ҚАЗ | РУС | ENG"))
+    b.append(box(10, y, W - 20, 300, fill="#f7f7f7")); b.append(box(250, y + 10, 400, 30, "nav pill: sections + CV")); b.append(box(680, y + 10, 160, 30, "ҚАЗ | РУС | ENG | KOR"))
     for i, (xx, yy) in enumerate([(420, 60), (560, 70), (700, 60), (520, 150), (680, 170)]):
         b.append(x_img(xx, y + yy, 100, 110))
     b.append(box(30, y + 170, 330, 70, "H1: I always build what I want", size=16)); b.append(box(30, y + 250, 330, 34, "buttons: projects · hire · recruiter view"))
     y += 320
-    rows = [("01 lore: then/now slider | camcorder", 170, 2), ("posters wall (3 columns)", 110, 3), ("diary book (cover opens) | page", 190, 2),
+    rows = [("01 lore: then/now slider | camcorder", 170, 2), ("posters wall (3 columns)", 110, 3), ("diary flipbook: two-page spread, turns", 190, 1),
             ("02 study: KBTU pass | lyceum pass", 120, 2), ("planner: now enrolled (4) · completed · learning portfolio", 130, 1),
             ("03 camera roll: film strip moves with scroll", 140, 1), ("04 work: media player + playlist", 180, 1), ("member cards (3)", 80, 3),
             ("05 on stage: photo + pitch timer", 150, 1), ("setlist | pizza pitch photo", 130, 2), ("olympiad tickets (4)", 90, 4),
@@ -38,12 +38,12 @@ def desktop():
 
 def mobile():
     W = 300; b = []; y = 10
-    b.append(box(10, y, 280, 420, fill="#f7f7f7")); b.append(box(18, y + 8, 180, 28, "nav (scrolls)", size=12)); b.append(box(204, y + 8, 78, 28, "ҚАЗ РУС ENG", size=10))
+    b.append(box(10, y, 280, 420, fill="#f7f7f7")); b.append(box(18, y + 8, 180, 28, "nav (scrolls)", size=12)); b.append(box(204, y + 8, 78, 28, "ҚАЗ РУС ENG KOR", size=10))
     for xx, yy in [(25, 50), (110, 60), (200, 50), (60, 150), (170, 160)]:
         b.append(x_img(xx, y + yy, 70, 80))
     b.append(box(20, y + 270, 260, 70, "H1 (2-3 lines)")); b.append(box(20, y + 350, 260, 60, "buttons wrap"))
     y += 440
-    for label, h in [("lore: slider", 220), ("camcorder", 200), ("posters stacked", 300), ("diary: cover flips up", 300), ("study passes stacked", 260),
+    for label, h in [("lore: slider", 220), ("camcorder", 200), ("posters stacked", 300), ("diary flipbook: one page, swipe", 300), ("study passes stacked", 260),
                      ("planner 1 column", 300), ("film strip", 220), ("media player", 300), ("member cards stacked", 220), ("on stage", 260),
                      ("tickets 1 column", 260), ("soul camp", 420), ("projects: tiles poster", 150), ("folders 1 column", 320), ("receipt", 260),
                      ("paint", 220), ("sims + pills under photo", 300), ("plans: board scrolls sideways", 220), ("boarding pass", 160),

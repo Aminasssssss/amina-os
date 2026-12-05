@@ -26,7 +26,7 @@ h1 { font-size: 19pt; margin: 0 0 8pt; page-break-before: always; } h1.first { p
 h2 { font-size: 14pt; margin: 16pt 0 6pt; page-break-after: avoid; } h3 { font-size: 12pt; page-break-after: avoid; }
 p, li { text-align: left; } table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.6pt; }
 tr { page-break-inside: avoid; } th, td { border: 1px solid #666; padding: 3pt 5pt; vertical-align: top; text-align: left; }
-th { background: #eee; } code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+th { background: #eee; } td:first-child { white-space: nowrap; } code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
 pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; white-space: pre-wrap; word-break: break-word; border: 1px solid #aaa; padding: 6pt; background: #fafafa; }
 img { max-width: 100%; max-height: 225mm; } figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; } figcaption { font-size: 9.5pt; color: #333; }
 td img { max-height: 160mm; }

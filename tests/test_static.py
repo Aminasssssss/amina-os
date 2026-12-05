@@ -175,6 +175,22 @@ class T05_SecurityStatic(unittest.TestCase):
             self.assertIsNone(pat.search(f.read_text(encoding="utf-8")), str(f))
 
 
+    def test_no_private_identifiers_in_repository(self):
+        """D-29/D-30: the student ID format (any letter case) must not appear in any tracked text file,
+        because the repository is public. Lighthouse reports are skipped (long numeric data)."""
+        import subprocess
+        files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        pat = re.compile(r"\b\d{2}[a-z]\d{6}\b", re.I)
+        extra = [w.strip() for w in os.environ.get("AMINA_PRIVATE_TERMS", "").split(",") if w.strip()]
+        for f in files:
+            if not f.endswith((".md", ".txt", ".json", ".py", ".js", ".css", ".html", ".yml", ".mmd", ".svg")) or "/lighthouse/" in f:
+                continue
+            text = (ROOT / f).read_text(encoding="utf-8", errors="ignore")
+            self.assertIsNone(pat.search(text), f"{f}: looks like a student ID")
+            for w in extra:
+                self.assertNotIn(w, text, f"{f}: private term")
+
+
 class T13_AltText(unittest.TestCase):
     """AC-05.4: every image has an alt attribute; meaningful photos have non-empty alt."""
 
