@@ -461,6 +461,7 @@
             {%- for tl in t.shop.tiles %}
             <div class="tile"><div class="box"><svg viewBox="0 0 48 48" aria-hidden="true">{{ tiles[loop.index0]|safe }}</svg></div><b>No 00{{ loop.index }}</b><span>{{ tl }}</span></div>
             {%- endfor %}
+            <p class="hobbies"><b>{{ t.shop.hobbies_h }}</b> {{ t.shop.hobbies }}</p>
           </div>
         </div>
         <div class="palette" aria-hidden="true">{% for c in ['#FFC6E3','#fff','#C8C2B8','#6B5360','#DCE7F7','#FF4FA8','#6A0F2E','#111','#C8BFA9','#4A3A30','#7A1033','#F6E83A','#B5D43F','#CDEEE8'] %}<i style="background:{{ c }}"></i>{% endfor %}</div>

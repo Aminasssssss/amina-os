@@ -16,7 +16,7 @@ Its estimate: about 60 % as the work stood (mainly because the site is not deplo
 | "12 pinned dev packages" was wrong | 20 packages, 8 with `^` | Accepted | All 20 pinned to exact versions; text corrected |
 | Blur on the person next to Amina in the Pizza Pitch photo was weak | `pizza.jpg` | Accepted | Stronger blur on all three other people (D-27) |
 | Smaller stale items: T-08 vs T05, "3 languages", CR and exchange order, CI only on main, `markdown` missing from requirements | Various | Accepted | Corrected |
-| Only one completed course; hobbies not labelled as such; menu labels "next" and "mail" unclear | Content | Accepted | Hobbies: CV line "Interests and hobbies" from facts already on the site; English menu says "plans" and "contact" (D-28). Completed courses: waiting for Amina's list |
+| Only one completed course; hobbies not labelled as such; menu labels "next" and "mail" unclear | Content | Accepted | Hobbies: Amina listed them; added to the creative section and the CV in four languages; English menu says "plans" and "contact" (D-28). Completed courses: waiting for Amina's list |
 | Teammates named on the site without recorded permission | SOUL CAMP chip | Open | Amina to confirm her teammates agree |
 | Not deployed; reflection, user test, Safari/phone tests, language review, checkpoint feedback empty | docs/06, docs/08 | Student-only | Amina does these; nothing is written for her |
 | Git history is compressed into two days; strong engineering extras must be explained at the demo | git log | Noted | History is left as it is (no rewriting); Amina prepares to explain the architecture |

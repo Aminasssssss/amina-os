@@ -743,7 +743,9 @@
       "fashion and branding"
     ],
     "paint_alt": "Amina painting a landscape at an art café",
-    "paint_cap": "yes, I actually paint"
+    "paint_cap": "yes, I actually paint",
+    "hobbies_h": "hobbies:",
+    "hobbies": "painting · travel · vocals and dombra (2 years of music school) · swimming"
   },
   "sims": {
     "label": "09 · choose an action",
@@ -952,7 +954,7 @@
     "plans_h": "Next",
     "plans": "Master's degree in machine learning, data science or AI in Europe or Korea; long term, AI products as an ML engineer.",
     "int_h": "Interests and hobbies",
-    "ints": "Painting, fashion moodboards on Pinterest, hackathons and pitching, debate."
+    "ints": "Painting and drawing, travel, two years of music school (vocals and dombra), swimming, fashion moodboards on Pinterest."
   },
   "privacy": {
     "h1": "Privacy note",

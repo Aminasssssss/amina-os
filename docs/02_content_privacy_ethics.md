@@ -16,7 +16,7 @@ All visible text is stored per language in `content/kk.json`, `content/ru.json`,
 | On stage | setlist (6), olympiad tickets (4), note | ✓ | ✓ | ✓ | ✓ | Amina |
 | SOUL CAMP | lead, 3 chips, 9 demo steps, 7 pipeline steps, 6 funnel labels, insight | ✓ | ✓ | ✓ | ✓ | Amina + Team 12 pitch deck |
 | Projects | 12 folders, filters | ✓ | ✓ | ✓ | ✓ | Amina's GitHub |
-| Stack, sims | 14 receipt lines, 4 creative tiles, 5 actions, 6 needs | ✓ | ✓ | ✓ | ✓ | Amina |
+| Stack, hobbies, sims | 14 receipt lines, 4 creative tiles, hobbies line (painting, travel, vocals and dombra, swimming), 5 actions, 6 needs | ✓ | ✓ | ✓ | ✓ | Amina |
 | Plans | 4 rows, boarding pass | ✓ | ✓ | ✓ | ✓ | Amina (chat of 4 Dec 2026): exchange in Europe in spring, then a master's in Europe or Korea in ML, data science or AI |
 | Contact | links, form labels, 4 topics, 5 validation messages, success text | ✓ | ✓ | ✓ | ✓ | written for the site |
 | CV page | summary, 3 experience items, 3 education items, 5 projects, 6 achievements, skills, languages, plans | ✓ | ✓ | ✓ | ✓ | Amina |
