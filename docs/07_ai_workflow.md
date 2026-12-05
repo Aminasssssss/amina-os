@@ -13,7 +13,7 @@
 | E6 | 5 Dec 2026 | Review | separate Claude agent instance (read-only) | Review against requirements, security, accessibility, maintainability | 15 findings, decisions below |
 | E7 | 6 Dec 2026 | Change requests, implementation, testing | Claude, configured model `claude-opus-5-5`, with Playwright, axe-core, Lighthouse | Korean as extra language; realistic page-turn diary; more depth in her style; senior-level quality | Korean pages, flipbook, depth effects, CI/CD, linters, unit tests, ADRs (D-14..D-22) |
 | E8 | 6 Dec 2026 | Change request, implementation | same | Opening animation for the diary when it reaches the middle of the screen; more animation like top specialists | Diary intro, title reveal, magnetic buttons, view transitions (D-25) |
-| R2 | 6 Dec 2026 | Second review (grading) | separate Claude agent instance (read-only) | Grade the work against the TSIS slides, verify claims, list gaps by points at stake | 13 findings: 8 accepted and fixed, 1 rejected after checking, 3 left to Amina, 1 noted (`docs/evidence/grading_review.md`) |
+| R2 | 6 Dec 2026 | Second review (grading) | separate Claude agent instance (read-only) | Grade the work against the TSIS slides, verify claims, list gaps by points at stake | 14 findings: 10 accepted and fixed (the course list still needs facts from Amina), 1 rejected after checking, 2 left to Amina, 1 noted (`docs/evidence/grading_review.md`) |
 | E9 | after deploy | Deployment and deployed checks | Claude Code on Amina's Mac | Create the GitHub repository, push, run deployed checks | To be added by Amina |
 
 The exact prompts and complete responses with Amina's evaluation are in `03_AI_Evidence.pdf`.

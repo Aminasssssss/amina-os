@@ -148,7 +148,7 @@ def demo():
         "",
         "Test credentials: none. The site has no login.",
         "",
-        "Pages: / (language chooser), /kk/, /ru/, /en/ (portfolio), /<lang>/cv.html (recruiter view), /<lang>/privacy.html, any unknown URL shows the 404 page.",
+        "Pages: / (language chooser), /kk/, /ru/, /en/, /ko/ (portfolio; Korean is the extra language), /<lang>/cv.html (recruiter view), /<lang>/privacy.html, any unknown URL shows the 404 page.",
         "",
         "Known limitations:",
         "- Hosted on a free InfinityFree subdomain: can be slow at peak times; non-browser clients get a JavaScript cookie check.",
