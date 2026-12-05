@@ -1,6 +1,55 @@
 # AI evidence
 
-Tool: Claude by Anthropic (claude.ai, agentic workspace; configured model `claude-opus-5-5`, the serving model is not shown by the platform), Claude Code for deployment. Prompts are copied exactly as Amina wrote them (Russian, informal). Responses are complete as shown to Amina; where a response also produced code, the code is in the commit named in the record. The evaluation after each exchange was prepared with the assistant and checked by Amina.
+Tool: Claude by Anthropic (claude.ai, agentic workspace; configured model `claude-opus-5-5`, the serving model is not shown by the platform), Claude Code for deployment. Prompts are copied exactly as Amina wrote them (Russian, informal, including slang). Each response is labelled honestly: "exact" means copied word for word from the chat; where a long working session produced many messages, the final message to Amina is given in full and the label says so; one input (E5) was tool output, not a typed prompt. Where a response also produced code, the code is in the commit named in the record. One phrase is redacted for privacy (E4). The evaluations were drafted with the assistant; Amina reviews and corrects them before submission.
+
+## E0. Initial prompt and first version of the portfolio
+
+| Field | Value |
+|---|---|
+| Date | 18 Nov 2026 |
+| Activity | first generation (vibe coding) |
+| Output used | content and structure ideas only; the look was rejected (see E1) |
+| Code produced | not kept: the first version was a single-file page in the chat and was replaced by the rebuild in E1; its description below is the only record |
+
+**Prompt (exact; sent with five reference videos and Pinterest screenshots attached)**
+
+<div class="q">корочеее тут такие дела ты же все знаешь да обо мне теперь мой гитхаб и там то что я участвовала где и там выступала то что да? тебе надо теперь мне сделать классный портфолио прям gen z aesthetic прям dreamy vibes как soul higgsfield и какие то такие вайбы и еще есть видео https://www.instagram.com/reel/DdVOM2BOvDa/?knvt=MWY0M3B6MnB2OGIxcw== ну короче ты мой вайб понял да и если что если не хватают инфо я тебе еще скину и то что мы с тобой делали сюда не выкладывай сюда только будем мою часть без репетиторства ну можно куда то добавить как опыт но оч мало и то что могу делать смм и как креативно тоже могу делать штучки с ии тоже можешь добавить но какие то видео и продукты что с тобой делали туда не выкладывай вот только мой вот то что github linkdin и еще то что есть бэк и какие то достижения и еще мою личность что раскрывает и такой больше то что я fullstack ml engineer и я если что напишу то что я делала и вообще занималась распишу подробно но больше можешь про уник и активности мои вне уника организации и тд и потом то что я кодю и на работе и тд если что я тебе скину нужные фото если надо но ты мой вайб понял да и какой партфолио хочу и я еще прикрепила видео и рилсы тебе дала примерно показывая с какими фичами и какой примерно портфолио я себе хочу понял и нам надо начать делать и еще я распишу тебе если что то нужно и фото тоже если че</div>
+
+**Response (exact)**
+
+<div class="a">
+
+Первая версия **amina.os** готова. Портфолио сделано как dreamy рабочий стол: пастельное небо, окна в стиле Windows, пиксельный шрифт для интерфейса и курсивная антиква для заголовков.
+
+**Что внутри:**
+- **Бейдж на ленте** с твоим фото. Его можно потянуть мышкой, и он качается обратно на пружине.
+- **«Choose an action for Amina»** как в Sims: кнопки ведут к разделам, а «Sleep» выдает шутку.
+- **about_me.txt** в окне Notepad: кто ты, твой характер и откуда ты пришла.
+- **experience.exe**: Truckdriver+, CRM с госпорталами и ЭЦП, AI-распознавание документов, транспортная платформа. Сбоку Enactus KBTU, Tech Lead и одна строчка про репетиторство.
+- **my_projects/**: 12 проектов-«файлов» с фильтром по вкладкам (ML, MLOps, full-stack) и ссылками на GitHub.
+- **Доска достижений**: Astana Hub, Digital Bridge AI, Pizza Pitch, Mastercard, олимпиады, дебаты.
+- **«What's in my bag?»**: стек кнопками, при нажатии видно, как ты его используешь.
+- Образование, небольшая карточка «creative side» (SMM, AI-визуалы, деки) без работ, контакты в виде конверта.
+
+Работы, которые мы делали вместе, сюда не попали, как ты просила.
+
+**Что я не смогла и что взяла сама:**
+- Instagram-рилс не открылся: Instagram закрыт для меня. Ориентировалась на 5 видео и Pinterest.
+- Должность «Full-stack & ML Developer, 2025 - now», «Tech Lead 3 проектов» и описание Tech Lead взяла из твоего старого резюме. Проверь, что все верно.
+- По Mastercard Data Quest не указала результат. Если было место, напиши.
+
+**Пришли, чтобы усилить:**
+1. Подробно, что ты делала на работе и в активностях. Я переработаю описания.
+2. Фото: с выступлений (Astana Hub, Pizza Pitch, Digital Bridge), с хакатонов, с Enactus и еще одно-два твоих. Они встанут полароидами на доску достижений и в about me.
+3. Что еще есть: победы, места, сертификаты, организации, волонтерство.
+
+Сайт пока приватный. Когда будет готов, открой доступ через Share.
+
+</div>
+
+**Evaluation**
+
+Used: the section list (experience, projects with filters, achievements, stack, creative side, contact), the rule to leave out joint client work, and the honest list of facts taken from an old CV to check. Problems: the look was a flat pastel "desktop" that did not match the references; the Instagram reference could not be opened. Change: Amina rejected the look in the next message (E1). Verification: Amina's visual review of the published page.
 
 ## E1. Redesign of the first portfolio
 
@@ -11,11 +60,11 @@ Tool: Claude by Anthropic (claude.ai, agentic workspace; configured model `claud
 | Output used | prototype v3 layout |
 | Code produced | commit 6cdfa32 (prototype/index.html) |
 
-**Prompt (exact)**
+**Prompt (exact; follow-up after the first version in E0)**
 
 <div class="q">ну бля не тот вайб что я хотела</div>
 
-**Response (complete)**
+**Response (exact; the rebuild reply was written in English in the chat)**
 
 <div class="a">
 
@@ -70,7 +119,7 @@ Used: the full layout idea of the prototype (each section copies one object from
 <div class="q">и есть примерно то что я имею щя еще была на хигсфилд хакатоне для девочек в алматы прошла на финал среди 100 девушек по тех направлению защитила свой проект который сделала на их supercomputer вот его тоже надо доьбавить в мой портфолио как будто @https://claude.ai/artifact/1KZmnvc8qNSCmrZuMHBG24
 [attached: 7 photos from SOUL CAMP, Hixwood_Pitch_Team_12_Creative_Brief.pptx, Lesson_14_-_Software_Engineering_-_TSIS_01.pdf]</div>
 
-**Response (complete)**
+**Response (exact)**
 
 <div class="a">
 
@@ -117,7 +166,7 @@ Used: the SOUL CAMP section. Problems found and handled in the response: a photo
 ты можешь необычность креативность и такой очень какой то 3d или супер хард что тоо добавить
 а так мне нрав все</div>
 
-**Response (complete)**
+**Response (exact)**
 
 <div class="a">
 
@@ -168,9 +217,11 @@ Used: all four 3D effects. Problems: the first test showed the opening state onl
 давай там чтобы фуллку брать все делай
 1. ... да вот весной буду в европе и потом магистратура в европе или в корее на мл и дата сайнс
 или что то с ии
-там астана хаб хэд рядом со мной в пицца пич</div>
+там [роль человека скрыта] рядом со мной в пицца пич</div>
 
-**Response (complete)**
+(One phrase in this prompt and the response is redacted: it named the role of the person whose face is blurred on the site, which would undo the blur in a public repository.)
+
+**Response (exact status message sent while building; the earlier reply with the four questions is quoted in E3)**
 
 <div class="a">
 
@@ -182,17 +233,17 @@ Progress message sent to Amina while building (exact):
 - **Новые разделы:** «оқу / учёба» (КБТУ, лицей «Білім-инновация», текущие и пройденные курсы), «планы» в виде табло вылетов и посадочного талона Алматы → Острава, форма «напиши письмо» с проверкой полей на трёх языках, страница-резюме для рекрутера, страница конфиденциальности и страница 404.
 - **Шрифты:** теперь хранятся на самом сайте и правильно показывают казахские буквы (ә, ғ, қ, ң, ө, ұ, ү, һ, і).
 
-Про фото с главой Astana Hub. Для сайта ТСИС я размыла её лицо и лица на заднем плане: по заданию на публикацию фото другого человека нужно его разрешение. В твоём обычном портфолио фото осталось как было. Если она разрешит, верну оригинал. Так же размыты лица других детей и взрослых на детских фото.
+Про фото с [роль скрыта]. Для сайта ТСИС я размыла её лицо и лица на заднем плане: по заданию на публикацию фото другого человека нужно его разрешение. В твоём обычном портфолио фото осталось как было. Если она разрешит, верну оригинал. Так же размыты лица других детей и взрослых на детских фото.
 
 Дальше делаю тесты, документацию и отчёт.
 
-Plan carried out: requirements with IDs, static trilingual architecture, new sections (education, plans, contact form, CV, privacy, 404), self-hosted fonts with Kazakh glyphs, tests, agentic review, deployment guide (docs/01 to docs/08).
-
 </div>
+
+Plan carried out after this message: requirements with IDs, static trilingual architecture, new sections (education, plans, contact form, CV, privacy, 404), self-hosted fonts with Kazakh glyphs, tests, agentic review, deployment guide (docs/01 to docs/08).
 
 **Evaluation**
 
-Used: the plan and the trilingual architecture (DD-01..DD-05). Problems: the assistant first asked 4 questions; Amina answered only the plans question, so it took the most reasonable reading for the rest (school name from her earlier statements, faces of other people blurred, GitHub through Claude Code) and said so in the chat. Amina confirmed that the woman next to her in the Pizza Pitch photo is the head of Astana Hub; her face stays blurred until she gives permission. Verification: requirements checked against all 55 slides; 37 automated tests.
+Used: the plan and the trilingual architecture (DD-01..DD-05). Problems: the assistant first asked 4 questions; Amina answered only the plans question, so it took the most reasonable reading for the rest (school name from her earlier statements, faces of other people blurred, GitHub through Claude Code) and said so in the chat. Amina confirmed that she identified the person next to her in the Pizza Pitch photo; that face stays blurred until the person gives permission. Verification: requirements checked against all 55 slides; 37 automated tests.
 
 ## E5. Testing and debugging loop
 
@@ -203,7 +254,7 @@ Used: the plan and the trilingual architecture (DD-01..DD-05). Problems: the ass
 | Output used | fixes D-01..D-07 |
 | Code produced | commits 90e7996, 8ebefda |
 
-**Prompt (exact)**
+**Input (exact): tool output given to the assistant as the prompt**
 
 <div class="q">Playwright full-page screenshot of the first build (desktop, English) showed in the contact block:
   copy button text: &lt;built-in method copy of dict object at 0x7f7672121a80&gt;
@@ -222,7 +273,7 @@ axe-core 4.10.2, first run of T12 (11 pages x 2 widths), grouped by colors:
 (&#x27;color-contrast&#x27;, &#x27;#ffffff&#x27;, &#x27;#9e9a90&#x27;) 8    .mb-grey b r=2.8
 (&#x27;scrollable-region-focusable&#x27;) 8             #film</div>
 
-**Response (complete)**
+**Response (summary of the assistant's diagnosis; the code changes are in the commits named above)**
 
 <div class="a">
 
@@ -233,8 +284,12 @@ Diagnosis and fix applied by the assistant:
 Verified by a new screenshot and by test T05 (`no raw template text`).
 
 The assistant computed contrast ratios for candidate colors before changing CSS:
+
+```
 #C2187A white 5.67, on #F5EFE6 4.96, on #FBE3EF 4.68
 #A0105E on lime 5.94;  #6b6b6b on #f6f6f6 4.93;  white on #6F6A60 5.38;  hot pink on dark #1A0710 6.41
+```
+
 Fix: new variable --hot-ink:#C2187A for pink text on light backgrounds and for buttons with white text;
 decorative large pink on dark backgrounds kept as #FF4FA8; slogan #A0105E; darker mailbox greys;
 film strip focusable. Re-run: 0 serious or critical violations (D-04, D-05).
@@ -270,7 +325,7 @@ For each finding give: ID (R1.., S1.., A1.., M1..), severity (high/medium/low/in
 
 Return the full review as Markdown (a table of findings plus short notes). Your final message is the review itself.</div>
 
-**Response (complete)**
+**Response (exact)**
 
 <div class="a">
 
@@ -345,7 +400,7 @@ The real problems are in behaviour that the tests skip: the no-JS form, the live
 
 Used: 12 findings accepted (one partly), 3 corrected, 3 rejected with reasons (docs/07_ai_workflow.md). Problems: the agent could not verify hosting behaviour (redirect, headers) and marked it unverified; this is covered by deployed_check.py after deployment. Verification: 4 important findings reproduced in a browser before any change (docs/evidence/review_verification_before.txt); new tests T21, T22 and extra cases in T08, T14, T16, T12.
 
-## E8. Korean, a real page-turn diary, depth effects and senior-level quality gates
+## E7. Korean, a real page-turn diary, depth effects and senior-level quality gates
 
 | Field | Value |
 |---|---|
@@ -369,15 +424,46 @@ Used: 12 findings accepted (one partly), 3 corrected, 3 rejected with reasons (d
 
 English meaning: the instructor said the site must show real effort, at a real senior level; the diary should open realistically, with pages turning like in cartoons, because now it looks childish and many parts are not impressive or 3D enough; use the methods that good projects use; add one more language besides Kazakh, Russian and English (Korean or a European one); do everything she asks, including more 3D "wow" moments; keep her aesthetic, tasteful, not "AI-looking".
 
-**Response (summary; the full replies are in the chat history of the session linked in the commit trailers)**
+**Response (exact final message to Amina after the work; a short status message was sent earlier: «Поняла, делаю всё. Сейчас добавляю 3D-вау-эффекты (дневник с настоящим перелистыванием уже работает, плёнка камеры теперь изгибается как барабан, дальше 3D-параллакс стола и остальное), корейский язык и «сеньорную» часть (CI/CD, линтеры, тесты, Lighthouse). Пришлю превью, когда всё пройдёт тесты.»)**
 
-The assistant restated the plan in Russian and worked through it: (1) replaced the CSS cover with StPageFlip in HTML mode, so the eight diary pages bend and turn with drag, swipe or buttons, with a page counter for keyboard and screen-reader users, and a plain grid with reduced motion (ADR 0007); (2) wrote `content/ko.json` with every key in polite Korean and `/ko/` pages with system Korean fonts (ADR 0008); (3) added depth effects that follow the existing look instead of new decoration: photos on the hero desk at different heights with a gentle tilt towards the mouse, film frames that turn away towards the edges like a strip on a reel, the three posters opening like a triptych, a soft glare on the education passes (ADR 0011); (4) added senior-level quality gates: ESLint/Stylelint/html-validate, the form rules extracted into a module with Node unit tests, GitHub Actions CI and a deploy workflow that runs only after all tests pass, a web manifest with icons, schema.org Person data, ADRs and a Lighthouse script.
+<div class="a">
+
+Всё готово. Превью обновлено по прежней ссылке. Там сайт для ТСИС на четырёх языках: ҚАЗ, РУС, ENG и новый KOR. Твой amina.os я не трогала.
+
+**Эффекты.** Всё в твоей эстетике, без лишнего декора:
+- **Дневник** теперь настоящая книга. Страницы гнутся и перелистываются, как в мультиках: можно тянуть за уголок, свайпать или жать стрелки, внизу видно номер страницы. Когда доскроллишь, обложка открывается сама.
+- **Плёнка в «camera roll»** изгибается как лента на катушке: кадры по краям отворачиваются и темнеют.
+- **Полароиды на главном экране** лежат на разной высоте, и стол чуть наклоняется за мышкой.
+- **Три постера** раскрываются как триптих, когда до них доскроллишь.
+- **Карточки KBTU и лицея** ловят мягкий блик за курсором. Сначала я сделала на них радужный голо-блик, но на белом фоне он делал текст зелёно-красным и выглядел «иишно». Поэтому оставила его только на тёмных билетах.
+
+На телефоне и при «уменьшить движение» эти эффекты выключаются: так сайт не тормозит и не укачивает.
+
+**Корейский** сделан полностью, со всеми теми же текстами, что и в остальных языках. Сайт использует корейские шрифты, которые уже стоят на телефоне или компьютере, поэтому ничего лишнего не грузится.
+
+**Уровень сеньора:**
+- Скорость сайта на телефоне выросла с 71 до 98 по Lighthouse. Доступность, best practices и SEO по 100.
+- Проверки кода (линтеры) проходят чисто, все тесты тоже: 43 на Python и 6 на Node.
+- В репозитории есть автоматическая проверка на GitHub при каждом push. Есть и автодеплой на InfinityFree, который запускается только после того, как прошли все тесты.
+- Добавлены записи архитектурных решений (ADR), иконки сайта и данные для поисковиков. Твой email туда не попадает.
+- В отчёт добавлены требования учителя как change requests и дефекты D-14 до D-24, которые я нашла и исправила по ходу.
+
+Сам ты сайт пока не на InfinityFree: регистрация и заливка остаются за тобой. В отчёте ещё нужно кое-что от тебя:
+1. **Подписка.** Скажи, у тебя бесплатный или платный план Claude? В отчёте сейчас пустое место, придумывать я не стала.
+2. **Корейский текст** лучше показать носителю языка, это записано как ручной тест M-07.
+3. **Отзывы учителя** по чекпоинтам и рефлексию пишешь ты, рефлексию на русском, я переведу.
+
+Обновлённые файлы: `amina-os.zip`, `TSIS_TASK.md`, `01_Report_DRAFT.pdf` и `03_AI_Evidence_DRAFT.pdf`. Архив весит около 90 МБ, в основном из-за скриншотов в истории git. Картинку для карточки превью можно поставить через меню Share.
+
+</div>
+
+What was done, in short: (1) replaced the CSS cover with StPageFlip in HTML mode, so the eight diary pages bend and turn with drag, swipe or buttons, with a page counter for keyboard and screen-reader users, and a plain grid with reduced motion (ADR 0007); (2) wrote `content/ko.json` with every key in polite Korean and `/ko/` pages with system Korean fonts (ADR 0008); (3) added depth effects that follow the existing look instead of new decoration: photos on the hero desk at different heights with a gentle tilt towards the mouse, film frames that turn away towards the edges like a strip on a reel, the three posters opening like a triptych, a soft glare on the education passes (ADR 0011); (4) added senior-level quality gates: ESLint/Stylelint/html-validate, the form rules extracted into a module with Node unit tests, GitHub Actions CI and a deploy workflow that runs only after all tests pass, a web manifest with icons, schema.org Person data, ADRs and a Lighthouse script.
 
 **Evaluation**
 
 Used: all of it. Problems found and fixed during the work (docs/defects.md D-14 to D-22): the curved film first made every frame invisible (3D context behind the film background), the rainbow glare made text on the white passes look green and red, the first JSON-LD exposed the e-mail address, the old diary tests referred to elements that no longer existed, and the linters found unused code and wrong ARIA use. Amina's last request ("not tasteless, not AI-looking, keep my aesthetic") led to one rejected idea: the rainbow holo effect on light cards was replaced by a soft white glare. Verification: screenshots at each step, new tests T23 (flipbook in every language and on a phone), T24 (manifest, structured data), T25 (depth effects on and off), full test suite, lint, Lighthouse.
 
-## E9. Diary opening animation and motion polish
+## E8. Diary opening animation and motion polish
 
 | Field | Value |
 |---|---|
@@ -392,14 +478,39 @@ Used: all of it. Problems found and fixed during the work (docs/defects.md D-14 
 
 English meaning: when the diary is in the middle of the screen, there should be an opening animation: the first page opens and the pages turn like an animation; she likes what was just done and wants more animations and 3D features like the best specialists make today.
 
-**Response (summary)**
+**Response (exact final message to Amina)**
 
-The assistant designed the intro as a short sequence instead of one more effect: the closed book waits tilted on the desk, lifts when it is centred, opens the cover slowly while sliding to the centre, riffles the pages forward and back, and stops on the first spread. Every step waits for the page-turn library to report that the previous turn has finished. A click, touch or key stops the sequence. In the same pass it added three details common on strong portfolio sites, chosen to fit the existing look: titles rising out of a mask, buttons that lean towards the mouse, and soft cross-page transitions with the View Transitions API.
+<div class="a">
+
+Дневник теперь открывается с анимацией, превью обновлено по той же ссылке.
+
+**Как это выглядит:**
+1. Пока листаешь к дневнику, он лежит закрытый, наклонённый, как на столе.
+2. Когда он доходит до середины экрана, книга приподнимается.
+3. Обложка медленно открывается, и книга одновременно съезжает в центр, как настоящая.
+4. Страницы быстро пролистываются вперёд и назад, как будто их листают пальцем, и книга останавливается на первом развороте «dear diary».
+
+Если кликнуть, тапнуть или нажать клавишу во время анимации, она сразу останавливается, и дальше листаешь сама. Проигрывается один раз. Посмотреть по кадрам можно в `en_diary_intro_sequence_desktop.png`.
+
+**Что ещё добавила, в твоём стиле:**
+- **Заголовки секций** выезжают снизу из-под «маски», когда до них доскроллишь.
+- **Кнопки** слегка тянутся за мышкой, как магнит.
+- **Переход между страницами:** при смене языка или открытии CV страница плавно перетекает, меню остаётся на месте. Работает в Chrome и в новом Safari, в других браузерах страница просто открывается как обычно.
+
+Все тесты проходят, их стало 47. Сначала один новый тест упал: заголовки вообще не появлялись. Я это исправила и записала в отчёт как дефект D-25. Отчёт, записи решений (ADR 0012) и доказательства по AI в PDF тоже обновлены.
+
+Про твой вопрос: сохранённой библиотеки чужих промптов у меня нет. Но эти приёмы я знаю по сильным портфолио-сайтам (таким, что попадают на Awwwards). Это настоящий page-curl для книги, появление по скроллу, «маска» на заголовках, магнитные кнопки и плавные переходы между страницами. Я выбирала из них то, что подходит к твоему дизайну, и не добавляла ничего чужого по стилю.
+
+Обновлённые файлы: `amina-os.zip`, `01_Report_DRAFT.pdf` и `03_AI_Evidence_DRAFT.pdf`.
+
+</div>
+
+Design notes: The assistant designed the intro as a short sequence instead of one more effect: the closed book waits tilted on the desk, lifts when it is centred, opens the cover slowly while sliding to the centre, riffles the pages forward and back, and stops on the first spread. Every step waits for the page-turn library to report that the previous turn has finished. A click, touch or key stops the sequence. In the same pass it added three details common on strong portfolio sites, chosen to fit the existing look: titles rising out of a mask, buttons that lean towards the mouse, and soft cross-page transitions with the View Transitions API.
 
 **Evaluation**
 
 Used: all of it. Problem found by the new test T27 before release: the clipped titles never became visible, because a fully clipped element does not count as intersecting (D-25); fixed with a marker element. Verification: a frame-by-frame capture of the intro (closed, lifting, opening, riffling, open), tests T14, T23, T26, T27 and the full suite.
 
-## E7. Deployment with Claude Code
+## E9. Deployment with Claude Code
 
 (Added after deployment: the exact task given to Claude Code on Amina's Mac and its complete answer. Task file: `for_claude_code/TSIS_TASK.md`.)

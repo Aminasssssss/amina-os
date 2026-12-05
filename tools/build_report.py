@@ -51,7 +51,11 @@ def embed_images(html_text, base):
 
 def md(path):
     text = path.read_text(encoding="utf-8")
-    out = markdown.markdown(text, extensions=["tables", "fenced_code"])
+    # responses inside <div class="a"> contain Markdown (tables, code); md_in_html renders it,
+    # so code like `<script>` is escaped instead of becoming a real tag that swallows the rest
+    text = text.replace('<div class="a">', '<div class="a" markdown="1">')
+    out = markdown.markdown(text, extensions=["tables", "fenced_code", "md_in_html"])
+    out = re.sub(r"<script\b", "&lt;script", out)  # nothing in a document should ever run
     out = out.replace("<h1>", "<h1>", 1)
     return embed_images(out, path.parent)
 

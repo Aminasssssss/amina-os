@@ -23,12 +23,14 @@ def tearDownModule():
     SRV.__exit__()
 
 
-def settle(p, rounds=30):
-    """Wait until smooth scrolling has stopped (polling; the CSP blocks wait_for_function)."""
-    last = None
+def settle(p, rounds=40):
+    """Wait until smooth scrolling has stopped (polling; the CSP blocks wait_for_function).
+    Needs three equal readings in a row: on a busy machine one equal pair can come too early (D-26)."""
+    last, same = None, 0
     for _ in range(rounds):
         y = p.evaluate("scrollY")
-        if y == last:
+        same = same + 1 if y == last else 0
+        if same >= 2:
             return
         last = y
         p.wait_for_timeout(150)

@@ -9,7 +9,7 @@ npm run lint                                        # ESLint (JS), Stylelint (CS
 npm test                                            # Node unit tests for the form rules, then the Python suite
 python3 tools/lighthouse.py                         # Lighthouse scores -> docs/evidence/lighthouse/scores.md
 AMINA_BASE_URL=https://YOURNAME.free.nf python3 -m unittest discover -s tests -p "test_browser.py" -v   # same browser tests on the live site (T16 runs with JavaScript off and can be stopped by the host's cookie check)
-python3 tests/deployed_check.py https://YOURNAME.free.nf                              # launch checks D-01..D-08
+python3 tests/deployed_check.py https://YOURNAME.free.nf                              # launch checks L-01..L-08
 ```
 
 Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (47 Python tests and 6 Node tests, OK).
@@ -48,31 +48,31 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | U01-U06 | tests/js/form-validate.test.js | Node unit tests of the form module: valid input, required fields, e-mail format, length boundaries 10 and 1000, HTML-like text encoded in the link, CRLF mail body | forms (unit) |
 | L01 | npm run lint | ESLint (no `innerHTML`, no unused code), Stylelint (CSS errors), html-validate (HTML errors and accessibility rules on built pages) | static analysis |
 | P01 | tools/lighthouse.py | Lighthouse performance, accessibility, best practices and SEO for 4 pages, mobile and desktop | performance |
-| D-01..D-08 | deployed_check.py | HTTPS redirect, all pages 200 over HTTPS with the right language, Kazakh glyphs and font on the server, all assets 200, real 404, CSP, no third-party requests, no horizontal scroll and screenshots | deployed-site checks |
+| L-01..L-08 | deployed_check.py (launch checks; L = live, to keep them apart from defects D-xx) | HTTPS redirect, all pages 200 over HTTPS with the right language, Kazakh glyphs and font on the server, all assets 200, real 404, CSP, no third-party requests, no horizontal scroll and screenshots | deployed-site checks |
 
 ## 3. Requirements traceability
 
 | Acceptance criterion | Requirement | Test(s) | Result |
 |---|---|---|---|
-| AC-01.1 root intro + 4 language buttons | FR-01 | T02, T08 (`/index.html?choose` has 4 links), D-02 | Pass (local); D-02 after deploy |
+| AC-01.1 root intro + 4 language buttons | FR-01 | T02, T08 (`/index.html?choose` has 4 links), L-02 | Pass (local); L-02 after deploy |
 | AC-01.2 menu scrolls to sections | FR-02 | T07 | Pass |
 | AC-02.1 CV opens in same language | FR-10 | T07 (`test_cv_and_back`), T08 | Pass |
 | AC-02.2 CV prints cleanly | FR-10 | T18 | Pass |
 | AC-03.1 empty fields: errors in page language, focus first error | FR-09 | T11 | Pass |
 | AC-03.2 invalid email / short message errors | FR-09 | T11 | Pass |
 | AC-03.3 valid form prepares email | FR-09 | T11 | Pass |
-| AC-04.1 no horizontal scroll at 360 px, language menu visible | NFR-01 | T09, D-08, M-02 | Pass (local) |
+| AC-04.1 no horizontal scroll at 360 px, language menu visible | NFR-01 | T09, L-08, M-02 | Pass (local) |
 | AC-05.1 all content in kk/ru (and ko) | FR-02, FR-14 | T01, T06, T23, M-03, M-07 | Pass (automated); M-03 Kazakh review by Amina; M-07 Korean review open |
-| AC-05.2 lang, title, description, UTF-8 | FR-02 | T03, D-03 | Pass |
+| AC-05.2 lang, title, description, UTF-8 | FR-02 | T03, L-03 | Pass |
 | AC-05.3 switch keeps page and section, remembered | FR-02 | T08 (3 tests) | Pass |
 | AC-05.4 alt text, no serious a11y problems | NFR-02 | T12, T13, T22 | Pass |
 | AC-05.5 keyboard use | NFR-02 | T14, T23 | Pass |
-| AC-06.1 http → https | NFR-04 | D-01 | After deploy |
-| AC-06.2 all required content in 3 languages | FR-03..FR-11 | T01, T16, content inventory in docs/02 | Pass |
+| AC-06.1 http → https | NFR-04 | L-01 | After deploy |
+| AC-06.2 all required content in 4 languages | FR-03..FR-11 | T01, T16, content inventory in docs/02 | Pass |
 | AC-06.3 no private data or secrets | NFR-03, NFR-04 | T05, T16 (no data in URL), T21 | Pass |
-| AC-06.4 no broken links or assets | NFR-05 | T04, T10, D-04 | Pass (local) |
-| AC-06.5 trilingual 404 | FR-12 | T17, D-05 | Pass (local) |
-| AC-06.6 CSP, no third parties | NFR-04 | T05, D-06, D-07 | Pass (local) |
+| AC-06.4 no broken links or assets | NFR-05 | T04, T10, L-04 | Pass (local) |
+| AC-06.5 four-language 404 | FR-12 | T17, L-05 | Pass (local) |
+| AC-06.6 CSP, no third parties | NFR-04 | T05, L-06, L-07 | Pass (local) |
 | AC-07.1 other faces blurred | NFR-03 | M-04 (manual photo review) | Pass (reviewed 7 photos) |
 | AC-07.2 removal contact in privacy page | FR-11 | T04 (page exists, links), M-04 | Pass |
 | NFR-01 reduced motion | NFR-01 | T15, T25, T27 | Pass |
@@ -126,11 +126,11 @@ All defects found by tests, visual checks and the agentic review are in `docs/de
 
 | Area | Status | Evidence |
 |---|---|---|
-| HTTPS | `.htaccess` redirects HTTP to HTTPS (needs the free InfinityFree certificate installed) | src/htaccess.txt; D-01 |
+| HTTPS | `.htaccess` redirects HTTP to HTTPS (needs the free InfinityFree certificate installed) | src/htaccess.txt; L-01 |
 | Input validation | Form fields are trimmed and checked (required, email pattern, 10 to 1000 characters, `maxlength`); values are never inserted as HTML, only URL-encoded into a `mailto:` link | `src/js/form-validate.js`; T11 incl. `<script>`-like input; U01-U06 |
 | Output encoding | Jinja2 autoescape for all content; `_html` keys only for trusted short markup; JSON block escapes `<`, `>`, `&`; run-time text set with `textContent` | build.py `js_json`; T05 |
 | Content Security Policy | `default-src 'self'`, `script-src 'self'` (no inline scripts, no eval), `object-src 'none'`, `base-uri 'self'`; header version also sets `frame-ancestors 'none'`. `style-src` allows inline styles because layout positions are written as `style` attributes (documented trade-off) | T05; T12 note D-06 (CSP blocked test injection) |
-| Third parties | None: fonts, images, scripts are self-hosted; external links only as `<a>` with `noopener noreferrer` | T05, D-07 |
+| Third parties | None: fonts, images, scripts are self-hosted; external links only as `<a>` with `noopener noreferrer` | T05, L-07 |
 | Secrets | No API keys or passwords exist in this project; secret scan in T05; hosting and GitHub passwords are never written in the repository or submission | T05 |
 | Authentication | Not used (no private content); so there is no login page to attack | Requirements §5 |
 | Graceful failure | Works without JavaScript; storage errors caught; video autoplay failure caught; mail app missing → copy button and visible address; unknown URLs → 404 page | T16, T17, site.js |

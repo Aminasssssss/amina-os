@@ -34,11 +34,11 @@ def main(base):
         p = ctx.new_page()
         p.goto(base + "/?choose", wait_until="networkidle")  # pass the host's cookie check once
 
-        # D-01 HTTP goes to HTTPS
+        # L-01 HTTP goes to HTTPS
         r = p.goto("http://" + host + "/?choose", wait_until="networkidle")
-        rec("D-01 HTTP redirects to HTTPS", p.url.startswith("https://"), p.url)
+        rec("L-01 HTTP redirects to HTTPS", p.url.startswith("https://"), p.url)
 
-        # D-02/D-03 pages load over HTTPS with the right language
+        # L-02/L-03 pages load over HTTPS with the right language
         assets = set()
         for path in PAGES:
             r = p.goto(base + path, wait_until="networkidle")
@@ -47,38 +47,38 @@ def main(base):
             status = r.status if r else 0
             lang = p.evaluate("document.documentElement.lang")
             expect = path.split("/")[1] if path != "/" else "en"
-            rec(f"D-02 {path}", status == 200 and p.url.startswith("https://") and lang == expect, f"status {status}, lang {lang}")
+            rec(f"L-02 {path}", status == 200 and p.url.startswith("https://") and lang == expect, f"status {status}, lang {lang}")
             for u in p.evaluate("[...document.querySelectorAll('img[src],link[href],script[src],video[src],video[poster]')].map(e => e.src || e.href || e.poster)"):
                 if urlparse(u).netloc == host:
                     assets.add(u.split("#")[0])
         p.goto(base + "/kk/index.html", wait_until="networkidle")
         text = p.inner_text("body")
-        rec("D-03 Kazakh letters render on the deployed page", all(c in text for c in "әғқңөұүі"), "ә ғ қ ң ө ұ ү і found")
+        rec("L-03 Kazakh letters render on the deployed page", all(c in text for c in "әғқңөұүі"), "ә ғ қ ң ө ұ ү і found")
         fonts = p.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)")
-        rec("D-03b Kazakh fallback font loaded", any("Onest" in f for f in fonts), ", ".join(sorted(set(fonts))))
+        rec("L-03b Kazakh fallback font loaded", any("Onest" in f for f in fonts), ", ".join(sorted(set(fonts))))
 
-        # D-04 every asset answers 200
+        # L-04 every asset answers 200
         bad = []
         for u in sorted(assets):
             resp = ctx.request.get(u)
             if resp.status != 200:
                 bad.append(f"{resp.status} {u}")
-        rec("D-04 assets (images, CSS, JS, fonts, video)", not bad, f"{len(assets)} checked" + ("; " + "; ".join(bad[:5]) if bad else ""))
+        rec("L-04 assets (images, CSS, JS, fonts, video)", not bad, f"{len(assets)} checked" + ("; " + "; ".join(bad[:5]) if bad else ""))
 
-        # D-05 404 page
+        # L-05 404 page
         r = p.goto(base + "/no-such-page-" + datetime.date.today().isoformat(), wait_until="networkidle")
         n = p.locator(".nf-lang").count()
-        rec("D-05 unknown URL shows the trilingual 404 page", (r.status == 404) and n == 4, f"status {r.status}, language blocks {n}")
+        rec("L-05 unknown URL shows the four-language 404 page", (r.status == 404) and n == 4, f"status {r.status}, language blocks {n}")
 
-        # D-06 headers
+        # L-06 headers
         r = p.goto(base + "/en/index.html", wait_until="networkidle")
         h = {k.lower(): v for k, v in r.headers.items()}
         csp_meta = p.evaluate("!!document.querySelector('meta[http-equiv=\"Content-Security-Policy\"]')")
-        rec("D-06 CSP active (header or meta)", "content-security-policy" in h or csp_meta, "header" if "content-security-policy" in h else "meta tag")
+        rec("L-06 CSP active (header or meta)", "content-security-policy" in h or csp_meta, "header" if "content-security-policy" in h else "meta tag")
         for name in ("x-content-type-options", "referrer-policy", "x-frame-options"):
-            rows.append((f"D-06 header {name}", "INFO", h.get(name, "not sent by host")))
+            rows.append((f"L-06 header {name}", "INFO", h.get(name, "not sent by host")))
 
-        # D-07 no third-party requests
+        # L-07 no third-party requests
         third = []
         p2 = ctx.new_page()
         p2.on("request", lambda req: third.append(req.url) if urlparse(req.url).netloc not in (host, "") and not req.url.startswith(("data:", "blob:")) else None)
@@ -86,9 +86,9 @@ def main(base):
         p2.evaluate("window.scrollTo(0, document.body.scrollHeight)")
         p2.wait_for_timeout(1500)
         third = [u for u in third if not re.search(r"infinityfree|free\.nf|aes\.js", u)]
-        rec("D-07 no third-party requests", not third, ", ".join(third[:5]) or "none")
+        rec("L-07 no third-party requests", not third, ", ".join(third[:5]) or "none")
 
-        # D-08 mobile layout and screenshots
+        # L-08 mobile layout and screenshots
         for lang in ("kk", "ru", "en", "ko"):
             for w, h_ in ((1280, 860), (390, 844)):
                 c2 = b.new_context(viewport={"width": w, "height": h_}, device_scale_factor=1)
@@ -96,7 +96,7 @@ def main(base):
                 q.goto(base + "/?choose", wait_until="networkidle")
                 q.goto(f"{base}/{lang}/index.html", wait_until="networkidle")
                 sw = q.evaluate("document.documentElement.scrollWidth")
-                rec(f"D-08 {lang} at {w}px no horizontal scroll", sw <= w, f"scrollWidth {sw}")
+                rec(f"L-08 {lang} at {w}px no horizontal scroll", sw <= w, f"scrollWidth {sw}")
                 q.screenshot(path=str(out_dir / f"{lang}_{w}.png"))
                 c2.close()
         b.close()
