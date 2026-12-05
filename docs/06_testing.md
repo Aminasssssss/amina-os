@@ -12,7 +12,7 @@ AMINA_BASE_URL=https://YOURNAME.free.nf python3 -m unittest discover -s tests -p
 python3 tests/deployed_check.py https://YOURNAME.free.nf                              # launch checks D-01..D-08
 ```
 
-Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (43 Python tests and 6 Node tests, OK).
+Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 768 px, phone 360 and 390 px), axe-core 4.10.2 (WCAG 2.1 A and AA rules), fontTools (glyph coverage). Node's built-in test runner (`node:test`) for the form module. The same commands run in GitHub Actions on every push (`.github/workflows/ci.yml`). Full log of the last run: `docs/evidence/test_run.txt` (47 Python tests and 6 Node tests, OK).
 
 ## 2. Automated tests
 
@@ -43,6 +43,8 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | T23 | test_browser.py | Diary flipbook runs in every language at 1280 px and in Korean on a 390 px phone; next and previous buttons turn pages and the counter changes; no sideways scroll | feature, multilingual |
 | T24 | test_static.py | Web manifest is valid and its icons exist; schema.org Person data on home and CV pages in every language, translated job title, no e-mail | findability, privacy |
 | T25 | test_browser.py | Depth effects run on desktop (desk tilts with the pointer, film frames turn, triptych active) without errors or sideways scroll, and are all off with reduced motion | feature, accessibility |
+| T26 | test_browser.py | Diary intro: waits closed and tilted below the middle of the screen, opens and riffles by itself when centred, ends flat on the first spread; a click during the intro stops it at once | feature, user control |
+| T27 | test_browser.py | Section titles rise out of a mask and then lose it; buttons lean towards the mouse; cross-page view transitions declared; none of it with reduced motion | feature, accessibility |
 | U01-U06 | tests/js/form-validate.test.js | Node unit tests of the form module: valid input, required fields, e-mail format, length boundaries 10 and 1000, HTML-like text encoded in the link, CRLF mail body | forms (unit) |
 | L01 | npm run lint | ESLint (no `innerHTML`, no unused code), Stylelint (CSS errors), html-validate (HTML errors and accessibility rules on built pages) | static analysis |
 | P01 | tools/lighthouse.py | Lighthouse performance, accessibility, best practices and SEO for 4 pages, mobile and desktop | performance |
@@ -73,8 +75,8 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | AC-06.6 CSP, no third parties | NFR-04 | T05, D-06, D-07 | Pass (local) |
 | AC-07.1 other faces blurred | NFR-03 | M-04 (manual photo review) | Pass (reviewed 7 photos) |
 | AC-07.2 removal contact in privacy page | FR-11 | T04 (page exists, links), M-04 | Pass |
-| NFR-01 reduced motion | NFR-01 | T15, T25 | Pass |
-| FR-13 page-turn diary | FR-13 | T14, T23 | Pass |
+| NFR-01 reduced motion | NFR-01 | T15, T25, T27 | Pass |
+| FR-13 page-turn diary and intro | FR-13 | T14, T23, T26 | Pass |
 | NFR-06 maintainability (lint, CI, metadata) | NFR-06 | L01, U01-U06, T24, CI workflow | Pass |
 | NFR-05 lazy loading, works without JS | NFR-05 | T16, T20, P01 | Pass |
 | NFR-07 Safari, Firefox, phones | NFR-07 | M-01, M-02 | To do by Amina |

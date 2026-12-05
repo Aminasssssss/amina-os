@@ -42,7 +42,7 @@ amina.os is a static website generated at build time.
 | Page | Sections and components |
 |---|---|
 | `/index.html` | Introduction in 4 languages, language chooser, automatic redirect to the saved language |
-| `/{lang}/index.html` | Hero photo desk, lore (then/now slider, camcorder), posters (triptych that opens on scroll), diary flipbook (8 pages that turn like paper), study (passes, planner, learning portfolio), camera roll (curved film strip), work (media player, member cards), on stage (timer, setlist, tickets), SOUL CAMP (video, pipeline, funnel), projects (3D poster, filters, folders), stack (receipt, paint), sims, plans (board, boarding pass), contact (links, form), footer |
+| `/{lang}/index.html` | Hero photo desk, lore (then/now slider, camcorder), posters (triptych that opens on scroll), diary flipbook (8 pages that turn like paper, with a one-time opening animation), study (passes, planner, learning portfolio), camera roll (curved film strip), work (media player, member cards), on stage (timer, setlist, tickets), SOUL CAMP (video, pipeline, funnel), projects (3D poster, filters, folders), stack (receipt, paint), sims, plans (board, boarding pass), contact (links, form), footer |
 | `/{lang}/cv.html` | One-page CV with print styles |
 | `/{lang}/privacy.html` | Privacy statement |
 | `/404.html` | Not-found message in 4 languages |
@@ -72,7 +72,7 @@ There is no database and no server-side storage. The browser stores only two val
 | DD-07 | Korean with system fonts | Self-hosted Noto Sans KR | Hangul fonts are several MB; every modern device already has a good Korean font (ADR 0008). | The Korean text looks slightly different on Apple and Windows devices. |
 | DD-08 | Depth effects only as progressive enhancement | Always-on 3D; a WebGL scene | Effects use only transform/filter/opacity, run only with a precise pointer or wide screen, and stop with reduced motion (ADR 0011). | Phones see fewer effects than laptops. |
 
-Full records with context and consequences: `docs/adr/` (ADR 0001 to 0011).
+Full records with context and consequences: `docs/adr/` (ADR 0001 to 0012).
 
 ## 6. Reuse and licenses
 

@@ -22,7 +22,7 @@ tools/lighthouse.py  Lighthouse audit -> docs/evidence/lighthouse/scores.md
 tests/            Python unittest + Playwright + axe-core suite; tests/js/ Node unit tests
 .github/workflows ci.yml (build, lint, test on every push), deploy.yml (FTP deploy only after tests pass)
 docs/             requirements, privacy review, design and UML, implementation, testing, AI workflow, deployment
-docs/adr/         Architecture Decision Records (why the project is built this way)
+docs/adr/         Architecture Decision Records 0001-0012 (why the project is built this way)
 prototype/        iteration 0-1: the original one-file page from the first vibe-coding session
 AGENTS.md         instructions for AI coding agents working in this repository
 ```

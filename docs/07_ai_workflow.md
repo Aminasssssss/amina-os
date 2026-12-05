@@ -11,6 +11,7 @@
 | E5 | 4-5 Dec 2026 | Testing and debugging | same, with Playwright and axe-core | Test failures and screenshots given to the assistant as input | Fixes D-01..D-07 |
 | E6 | 5 Dec 2026 | Review | separate Claude agent instance (read-only) | Review against requirements, security, accessibility, maintainability | 15 findings, decisions below |
 | E8 | 6 Dec 2026 | Change requests, implementation, testing | Claude, configured model `claude-opus-5-5`, with Playwright, axe-core, Lighthouse | Korean as extra language; realistic page-turn diary; more depth in her style; senior-level quality | Korean pages, flipbook, depth effects, CI/CD, linters, unit tests, ADRs (D-14..D-22) |
+| E9 | 6 Dec 2026 | Change request, implementation | same | Opening animation for the diary when it reaches the middle of the screen; more animation like top specialists | Diary intro, title reveal, magnetic buttons, view transitions (D-25) |
 | E7 | after deploy | Deployment and deployed checks | Claude Code on Amina's Mac | Create the GitHub repository, push, run deployed checks | To be added by Amina |
 
 The exact prompts and complete responses with Amina's evaluation are in `03_AI_Evidence.pdf`.

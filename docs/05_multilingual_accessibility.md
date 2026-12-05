@@ -47,4 +47,4 @@ Automated translation helped with the first drafts. Untranslated or misleading t
 - Screen readers: alt text for every meaningful photo in all four languages; decorative images have `alt=""` or `aria-hidden`; the split-flap board has a hidden plain-text copy; the camcorder caption is not a live region, so it does not interrupt (review finding A1).
 - Motion: `prefers-reduced-motion` turns off animations, shows the diary pages as a plain grid, switches off all depth effects and stops autoplay (T15, T25).
 - Without JavaScript the content stays readable, including every diary page (T16).
-- Depth effects (desk parallax, curved film, poster triptych, glossy cards) use only transforms and never hide or move content that is needed to use the page (ADR 0011).
+- Depth effects (desk parallax, curved film, poster triptych, glossy cards, diary intro, title reveal, magnetic buttons) use only transforms, opacity and clipping, never hide content for longer than the animation, and the diary intro stops on the first click, touch or key (WCAG 2.2.2, ADR 0011 and 0012).

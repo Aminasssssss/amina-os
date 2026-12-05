@@ -11,7 +11,7 @@ Every depth effect is added by JavaScript on top of a page that is already compl
 - curved film strip in the camera roll (frames turn away towards the edges): only on wide screens, where the strip is pinned;
 - poster triptych that opens while scrolling in;
 - holographic tickets and glossy cards that follow the pointer;
-- real page-turn diary (ADR 0007).
+- real page-turn diary (ADR 0007) with its intro (ADR 0012).
 Each effect uses only `transform`, `filter` and `opacity` (GPU-friendly), is skipped under `prefers-reduced-motion`, and is wrapped in a `safe()` guard so one failure does not stop the rest of the page. Test T25 checks that the effects run on desktop and are off with reduced motion.
 
 ## Consequences

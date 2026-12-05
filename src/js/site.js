@@ -207,6 +207,37 @@
     } else { pops.forEach(function (p) { p.classList.add('in'); }); gp.classList.add('in'); }
   });
 
+  /* ---------- section titles rise out of a mask when they come into view ---------- */
+  safe('titles', function () {
+    if (reduce || !canIO) return;
+    var hs = document.querySelectorAll('.h-sec');
+    /* the observer watches a plain marker next to the title: a fully clipped title would never count as visible */
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var m = en.target, h = m.nextElementSibling; o.unobserve(m); m.remove(); h.classList.add('in');
+        setTimeout(function () { h.classList.remove('rv', 'in'); }, 1300);
+      });
+    }, { rootMargin: '0px 0px -18% 0px' });
+    hs.forEach(function (h) {
+      if (h.getBoundingClientRect().top <= innerHeight) return;
+      var m = document.createElement('span'); m.className = 'rv-mark'; m.setAttribute('aria-hidden', 'true');
+      h.parentNode.insertBefore(m, h); h.classList.add('rv'); o.observe(m);
+    });
+  });
+
+  /* ---------- buttons lean towards the pointer (mouse or trackpad only) ---------- */
+  safe('magnet', function () {
+    if (!fine || reduce) return;
+    document.querySelectorAll('.btn, .fb-btn, .ftab').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / r.width, y = (e.clientY - r.top - r.height / 2) / r.height;
+        b.style.translate = (x * 10).toFixed(1) + 'px ' + (y * 8).toFixed(1) + 'px';
+      });
+      b.addEventListener('pointerleave', function () { b.style.translate = ''; });
+    });
+  });
+
   /* ---------- then / now slider ---------- */
   var swept = false;
   function sweep() {
@@ -330,16 +361,55 @@
       count.textContent = (T.diary && T.diary.count ? T.diary.count + ' ' : '') + (i + 1) + ' / ' + total;
       prev.disabled = i <= 0; next.disabled = i >= total - 1;
     }
-    pf.on('flip', upd); pf.on('changeOrientation', upd);
-    prev.addEventListener('click', function () { pf.flipPrev(); });
-    next.addEventListener('click', function () { pf.flipNext(); });
+    /* intro, once: the closed diary lies tilted on the desk; when it reaches the middle of the screen
+       it lifts, the cover opens slowly while the book slides to the centre, then the pages riffle
+       forward and back like someone thumbing through them. Any touch, click or key stops it. */
+    var S = pf.getSettings(), base = S.flippingTime, stage = wrap.querySelector('.fb-stage'), pending = null, stopped = false;
+    function setX() { wrap.style.setProperty('--fbx', (pf.getOrientation() === 'landscape' ? -el.offsetWidth / 4 : 0).toFixed(1) + 'px'); }
+    function stop() { if (stopped) return; stopped = true; pending = null; S.flippingTime = base; wrap.dataset.intro = 'done'; }
+    function turn(dir, ms, corner, cb) {
+      if (stopped) return;
+      S.flippingTime = ms; pending = cb;
+      if (dir > 0) pf.flipNext(corner); else pf.flipPrev(corner);
+    }
+    pf.on('changeState', function (e) {
+      if (e.data === 'read' && pending) { var f = pending; pending = null; setTimeout(function () { if (!stopped) f(); }, 70); }
+    });
+    function play() {
+      if (stopped) return;
+      wrap.dataset.intro = 'lift';
+      setTimeout(function () {
+        if (stopped) return;
+        wrap.dataset.intro = 'open';
+        turn(1, 1250, 'top', function () {
+          turn(1, 560, 'bottom', function () {
+            turn(1, 500, 'top', function () {
+              turn(-1, 500, 'bottom', function () {
+                turn(-1, 620, 'top', stop);
+              });
+            });
+          });
+        });
+      }, 850);
+    }
+    if (bot || !canIO) stop();
+    else {
+      wrap.dataset.intro = 'wait'; setX();
+      var check = function () {
+        var r = el.getBoundingClientRect(), c = r.top + r.height / 2;
+        if (r.height && Math.abs(c - innerHeight / 2) < innerHeight * .2) { removeEventListener('scroll', check); play(); }
+      };
+      addEventListener('scroll', check, { passive: true }); check();
+      stage.addEventListener('pointerdown', stop, true);
+    }
+    pf.on('flip', upd); pf.on('changeOrientation', function () { setX(); upd(); });
+    prev.addEventListener('click', function () { stop(); pf.flipPrev(); });
+    next.addEventListener('click', function () { stop(); pf.flipNext(); });
     wrap.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); pf.flipNext(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); pf.flipPrev(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stop(); pf.flipNext(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); pf.flipPrev(); }
     });
     upd();
-    /* open the cover once when the book comes into view, so visitors see that pages turn */
-    onView(wrap, function () { setTimeout(function () { if (pf.getCurrentPageIndex() === 0) pf.flipNext(); }, 650); }, .5);
   });
 
   /* ---------- 3D: poster tiles ---------- */

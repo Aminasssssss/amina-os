@@ -377,6 +377,29 @@ The assistant restated the plan in Russian and worked through it: (1) replaced t
 
 Used: all of it. Problems found and fixed during the work (docs/defects.md D-14 to D-22): the curved film first made every frame invisible (3D context behind the film background), the rainbow glare made text on the white passes look green and red, the first JSON-LD exposed the e-mail address, the old diary tests referred to elements that no longer existed, and the linters found unused code and wrong ARIA use. Amina's last request ("not tasteless, not AI-looking, keep my aesthetic") led to one rejected idea: the rainbow holo effect on light cards was replaced by a soft white glare. Verification: screenshots at each step, new tests T23 (flipbook in every language and on a phone), T24 (manifest, structured data), T25 (depth effects on and off), full test suite, lint, Lighthouse.
 
+## E9. Diary opening animation and motion polish
+
+| Field | Value |
+|---|---|
+| Date | 6 Dec 2026, 01:45 |
+| Activity | change request, implementation, testing |
+| Output used | diary intro (wait, lift, open, riffle), section title reveal, magnetic buttons, cross-page view transitions |
+| Code produced | commit after the iteration 4 docs (see `git log`) |
+
+**Prompt (exact)**
+
+<div class="q">нет когда первая страница открылась тоже чтобы первый типа короче аннимация была как будто именно когда дневник будет по середине и потом типа чтобы первая стр открылась перелистывается типа как анимация листы и страницы а так нрав что ты только что сделал ну короче такие анимации и 3d фичи которые делают щя наши самые классные специалисты неужели у тя нет промптов и то что они делали с твоей памяти</div>
+
+English meaning: when the diary is in the middle of the screen, there should be an opening animation: the first page opens and the pages turn like an animation; she likes what was just done and wants more animations and 3D features like the best specialists make today.
+
+**Response (summary)**
+
+The assistant designed the intro as a short sequence instead of one more effect: the closed book waits tilted on the desk, lifts when it is centred, opens the cover slowly while sliding to the centre, riffles the pages forward and back, and stops on the first spread. Every step waits for the page-turn library to report that the previous turn has finished. A click, touch or key stops the sequence. In the same pass it added three details common on strong portfolio sites, chosen to fit the existing look: titles rising out of a mask, buttons that lean towards the mouse, and soft cross-page transitions with the View Transitions API.
+
+**Evaluation**
+
+Used: all of it. Problem found by the new test T27 before release: the clipped titles never became visible, because a fully clipped element does not count as intersecting (D-25); fixed with a marker element. Verification: a frame-by-frame capture of the intro (closed, lifting, opening, riffling, open), tests T14, T23, T26, T27 and the full suite.
+
 ## E7. Deployment with Claude Code
 
 (Added after deployment: the exact task given to Claude Code on Amina's Mac and its complete answer. Task file: `for_claude_code/TSIS_TASK.md`.)

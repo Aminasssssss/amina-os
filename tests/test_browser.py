@@ -34,6 +34,15 @@ def settle(p, rounds=30):
         p.wait_for_timeout(150)
 
 
+def intro_done(p, rounds=60):
+    """Wait until the diary intro (lift, open, riffle) has finished (polling; the CSP blocks wait_for_function)."""
+    for _ in range(rounds):
+        if p.evaluate("document.getElementById('book').dataset.intro") == "done":
+            return True
+        p.wait_for_timeout(150)
+    return False
+
+
 def page(width=1280, height=860, **kw):
     ctx = BROWSER.new_context(viewport={"width": width, "height": height}, **kw)
     return ctx, ctx.new_page()
@@ -258,7 +267,8 @@ class T14_Keyboard(unittest.TestCase):
         outline = p.evaluate("getComputedStyle(document.activeElement).outlineStyle")
         self.assertNotEqual(outline, "none")
         p.evaluate("document.getElementById('book').scrollIntoView({block:'center'})")
-        p.wait_for_timeout(2200)
+        self.assertTrue(intro_done(p), "diary intro must finish by itself")
+        p.wait_for_timeout(300)
         before = p.inner_text("#fbCount")
         p.focus("#fbNext")
         p.keyboard.press("Enter")
@@ -323,8 +333,10 @@ class T23_Flipbook(unittest.TestCase):
         p.goto(f"{SRV.url}/{lang}/index.html?anim=1")
         p.keyboard.press("Escape")
         p.evaluate("document.getElementById('book').scrollIntoView({block:'center'})")
-        p.wait_for_timeout(2400)
         self.assertIsNotNone(p.query_selector("#book .stf__parent"), "PageFlip must be running")
+        self.assertTrue(intro_done(p), "diary intro must finish by itself")
+        self.assertIn("2 /" if width > 900 else "/", p.inner_text("#fbCount"), "intro ends on the first spread")
+        p.wait_for_timeout(300)
         a = p.inner_text("#fbCount")
         p.click("#fbNext"); p.wait_for_timeout(1300)
         b = p.inner_text("#fbCount")
@@ -341,6 +353,65 @@ class T23_Flipbook(unittest.TestCase):
 
     def test_phone(self):
         self.check("ko", 390, 844)
+
+
+class T26_DiaryIntro(unittest.TestCase):
+    """FR-13: the diary waits closed and tilted until it reaches the middle of the screen, then opens by itself;
+    a click during the intro stops it at once (the visitor is always in control)."""
+
+    def test_waits_then_opens(self):
+        ctx, p = page(reduced_motion="no-preference")
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        p.keyboard.press("Escape")
+        p.add_style_tag(content="html{scroll-behavior:auto!important}")
+        p.evaluate("var r=document.getElementById('flipbook').getBoundingClientRect(); scrollBy(0, r.top + r.height/2 - innerHeight*1.05)")
+        p.wait_for_timeout(500)
+        self.assertEqual(p.evaluate("document.getElementById('book').dataset.intro"), "wait")
+        p.evaluate("var r=document.getElementById('flipbook').getBoundingClientRect(); scrollBy(0, r.top + r.height/2 - innerHeight/2)")
+        self.assertTrue(intro_done(p))
+        self.assertEqual(p.evaluate("getComputedStyle(document.querySelector('.fb-stage')).transform"), "none")
+        ctx.close()
+
+    def test_click_stops_intro(self):
+        ctx, p = page(reduced_motion="no-preference")
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        p.keyboard.press("Escape")
+        p.add_style_tag(content="html{scroll-behavior:auto!important}")
+        p.evaluate("var r=document.getElementById('flipbook').getBoundingClientRect(); scrollBy(0, r.top + r.height/2 - innerHeight/2)")
+        p.wait_for_timeout(1200)
+        p.click("#fbNext")
+        self.assertEqual(p.evaluate("document.getElementById('book').dataset.intro"), "done")
+        ctx.close()
+
+
+class T27_Polish(unittest.TestCase):
+    """NFR-01: section titles rise out of a mask once and then lose the mask; buttons follow the mouse;
+    cross-page transitions are declared; nothing of this runs with reduced motion."""
+
+    def test_titles_and_magnet(self):
+        ctx, p = page(reduced_motion="no-preference")
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        p.keyboard.press("Escape")
+        p.add_style_tag(content="html{scroll-behavior:auto!important}")
+        p.wait_for_timeout(900)
+        self.assertGreater(p.evaluate("document.querySelectorAll('.h-sec.rv').length"), 3)
+        p.evaluate("document.getElementById('rollTitle').scrollIntoView({block:'center'})")
+        p.wait_for_timeout(1600)
+        self.assertFalse(p.evaluate("document.getElementById('rollTitle').classList.contains('rv')"))
+        p.evaluate("document.querySelector('.hero .btn').scrollIntoView({block:'center'})")
+        bx = p.query_selector(".hero .btn").bounding_box()
+        p.mouse.move(bx["x"] + bx["width"] * .9, bx["y"] + bx["height"] * .5, steps=3)
+        self.assertNotEqual(p.evaluate("document.querySelector('.hero .btn').style.translate"), "")
+        css = p.evaluate("[...document.styleSheets].map(s => [...s.cssRules].map(r => r.cssText).join(' ')).join(' ')")
+        self.assertIn("view-transition", css)
+        ctx.close()
+
+    def test_reduced(self):
+        ctx, p = page(reduced_motion="reduce")
+        p.goto(SRV.url + "/en/index.html?anim=1")
+        self.assertEqual(p.evaluate("document.querySelectorAll('.h-sec.rv').length"), 0)
+        self.assertIsNone(p.query_selector("#book .stf__parent"))
+        ctx.close()
 
 
 class T25_Depth(unittest.TestCase):

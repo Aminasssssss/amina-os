@@ -62,7 +62,7 @@ In scope: a home page with introduction and language selector; education; comple
 | FR-10 | A one-page CV ("recruiter view") is available in all four languages and prints cleanly to A4. | Should |
 | FR-11 | A privacy statement explains what is stored, what is not collected and how photos are handled. | Must |
 | FR-12 | Unknown addresses show a 404 page in all four languages with links back home. | Should |
-| FR-13 | The diary section turns its pages like a real book (drag, swipe or buttons) and shows the page number; with reduced motion it is a plain grid of pages. | Could |
+| FR-13 | The diary section turns its pages like a real book (drag, swipe or buttons) and shows the page number. It waits closed on the desk until it reaches the middle of the screen, then lifts, opens and riffles its pages once; any click, touch or key stops this intro. With reduced motion it is a plain grid of pages. | Could |
 | FR-14 | Korean (`/ko/`) is a complete fourth language with the same content as the other three (CR-01). | Must |
 
 ## 8. Non-functional requirements
@@ -164,5 +164,6 @@ Changes driven by the student's own review between iterations are recorded in do
 |---|---|---|---|---|---|
 | CR-01 | 6 Dec 2026 | Instructor (reported by Amina) | Add one more language besides Kazakh, Russian and English: Korean or a European language | Korean: it supports Amina's plan for a master's degree in Korea; Hangul uses system fonts, so no extra download (ADR 0008) | FR-14, B-16; `content/ko.json`; all tests now loop over four languages |
 | CR-02 | 6 Dec 2026 | Amina (product owner) | The diary should open with pages that really turn, and the whole site should have more depth and effort, in her own style | Real page-turn library in HTML mode (ADR 0007); depth effects as progressive enhancement (ADR 0011) | FR-13, B-17, B-18; tests T23, T25 |
+| CR-04 | 6 Dec 2026 | Amina (product owner) | The diary should play an opening animation when it reaches the middle of the screen: the first page opens and the pages riffle; more animation and 3D details like top specialists use | Intro sequence with the page-turn library; section titles that rise out of a mask; magnetic buttons; cross-page view transitions; all progressive enhancement (ADR 0012) | FR-13 updated; tests T26, T27 |
 | CR-03 | 6 Dec 2026 | Amina, after the instructor's comment that the site should show real effort | Senior-level engineering quality | Linters, unit tests, CI/CD with gated FTP deploy, Lighthouse audit, web manifest, schema.org data, ADRs | B-19; NFR-05, NFR-06 measures |
 

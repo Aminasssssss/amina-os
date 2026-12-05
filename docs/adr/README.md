@@ -16,3 +16,4 @@ Format: Michael Nygard's ADR template. A decision is never edited after it is ac
 | [0009](0009-responsive-images.md) | Responsive WebP images generated at build time | Accepted |
 | [0010](0010-ci-and-ftp-deploy.md) | GitHub Actions for tests, FTP deploy only after tests pass | Accepted |
 | [0011](0011-depth-effects-progressive.md) | 3D effects as progressive enhancement | Accepted |
+| [0012](0012-diary-intro-and-motion-polish.md) | Diary intro sequence and motion polish | Accepted |
