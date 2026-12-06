@@ -31,3 +31,17 @@ Author names and commit dates are unchanged; only commit hashes changed. The pro
 **Fifth pass (after the seventh review).** A face in the foreground of `soul-stage.jpg` and small faces in `stage.jpg` and `cardigan.jpg` were blurred. A full-size check of all 46 images then found faint reflected faces in `soul-booth.jpg` and a guest's side face in `soul-room.jpg`, which were blurred too. The earlier versions of all five were replaced in every commit (D-36). The hashes above are the ones after all five passes.
 
 **Checks after the cleanup:** no commit contains `soul-strips.jpg`; the first commit's `prototype/media/pizza.jpg` is byte-identical to the blurred `src/media/pizza.jpg`; `git log --all -i -G'<ID>'` finds no commit; test T05 now scans every tracked text file for the ID format in any letter case (D-30); all tests pass.
+
+**Third pass (6 Dec 2026, after the first push).** Every commit message carried two trailer lines added by the coding tool (`Co-Authored-By:` and a session link), so GitHub showed the commits as written by two authors. Amina is the only author of this work, so the two lines were removed from all 43 commit messages with `git filter-branch`; nothing else in the commits changed. The hashes changed again, and the ones quoted in the documents were updated:
+
+| After the second pass | Now | Commit |
+|---|---|---|
+| `a55d482` | `6a9f2a6` | Import amina.os v3 prototype (single-file artifact from the first vibe-coding session) |
+| `8a72b22` | `0de67f7` | Add Higgsfield SOUL CAMP section with Hixwood demo video |
+| `11dc665` | `841a160` | Add 3D interactions: opening diary, tiled photo poster, standing folders, holo cards |
+| `03627ad` | `42d7ed7` | Self-host OFL fonts with Kazakh Cyrillic fallbacks |
+| `ef309f7` | `adef2e0` | Record defects D-01..D-03 found in the first visual check |
+| `6db8e8a` | `301d166` | Report builder: title page, contents, compressed screenshots |
+| `b1e4a79` | `435038f` | Record full test run: 32 tests pass |
+| `a20f877` | `ee61d2b` | Fix WCAG AA color contrast and keyboard access to the film strip (D-04, D-05) |
+| `441131d` | `2f25f5b` | Split prototype into content JSON, Jinja templates, CSS, JS and tests |
