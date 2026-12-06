@@ -31,7 +31,7 @@ Brand and technology names (amina.os, Hixwood, Enactus KBTU, Python, FastAPI and
 
 | Item | Where | Source and owner | Other people | Decision |
 |---|---|---|---|---|
-| 31 personal photos (`river`, `hanbok`, `locks`, `park`, `mosaic`, `mosaic2`, `orange`, `polka`, `chair`, `green`, `bows`, `autumn`, `painting`, `umbrella`, `olive`, `amina`, `lake`, `floral`, `levis`, `amber`, `sunny`, `cardigan`, `wallpaper`, `gingham`, `yellowcafe`, `car`, `beanie`, `rug`, `exit`, `stage`, `stage-face`) | hero, camera roll, posters, sims, CV | Amina, own photos | Only strangers in the background, not recognizable (the café staff and guests in `yellowcafe.jpg` are blurred, D-31) | Public |
+| 31 personal photos (`river`, `hanbok`, `locks`, `park`, `mosaic`, `mosaic2`, `orange`, `polka`, `chair`, `green`, `bows`, `autumn`, `painting`, `umbrella`, `olive`, `amina`, `lake`, `floral`, `levis`, `amber`, `sunny`, `cardigan`, `wallpaper`, `gingham`, `yellowcafe`, `car`, `beanie`, `rug`, `exit`, `stage`, `stage-face`) | hero, camera roll, posters, sims, CV | Amina, own photos | Strangers in the background only; their faces are blurred in `yellowcafe.jpg`, `olive.jpg`, `green.jpg`, `beanie.jpg` and `painting.jpg` (D-31, D-34) | Public |
 | `pizza.jpg` (Pizza Pitch) | on stage, camera roll | Amina | One person next to Amina, two people behind | Faces of the other people blurred; can be restored if the person gives permission |
 | 7 childhood photos (`kid-*`) | lore | Amina's family archive | Other children and an adult in `kid-cake`, `kid-lilac`, `kid-penguin`, `kid-tiara`, `kid-yellow` | Other faces blurred; Amina is the subject |
 | SOUL CAMP photos (`soul-booth`, `soul-stage`, `soul-bag`, `soul-room`, `soul-generate`) | SOUL CAMP | Amina, taken at the event | Booth screen with small faces; crowd seen from behind | Booth screen blurred; crowd not recognizable. One photo with prize winners on stage was left out because it could suggest that Amina won a prize. The photo strip with friends was left out (no permission). |
@@ -58,6 +58,7 @@ Brand and technology names (amina.os, Hixwood, Enactus KBTU, Python, FastAPI and
 | Phone number, home address, date of birth | Private, omitted | nowhere |
 | Exact class schedule, tutoring hours | Private, omitted | nowhere |
 | Teammates' surnames, family members, friends | Omitted | not on the site |
+| Third-party data named on the site | Public mention, to confirm | The ML-Process-Optimizer project says it used real Tengizchevroil sensor data. Amina to confirm the data and the company name may be mentioned publicly (no NDA); otherwise the text says "real industrial sensor data" |
 | Company internal details (clients, revenue, code) | Omitted from the site text | only public-level descriptions of work projects. Exception to confirm: the stage photo `stage.jpg` shows Amina's pitch slide at AI & Digital Bridge 2026 with the growth figures (MRR) she presented publicly on stage. Amina to confirm the company is fine with this; otherwise the figures are blurred |
 
 Test T05 (`test_no_private_identifiers`) scans every published HTML file for the student ID, phone patterns and GPA.
@@ -67,7 +68,7 @@ Test T05 (`test_no_private_identifiers`) scans every published HTML file for the
 | Risk | What could go wrong | Controls in this site |
 |---|---|---|
 | Oversharing | Personal photos, schedule or location details help strangers find Amina; childhood photos reused out of context | Only city level location; no schedule; no phone or address; privacy note explains removal requests; photos chosen by Amina |
-| Photos of other people | Publishing someone's face without consent | Faces blurred in 7 photos; crowd photos from behind; a photo with friends left out; restore only after permission |
+| Photos of other people | Publishing someone's face without consent | Faces blurred in 12 photos (7 with known people from the start, 5 personal photos with bystanders: D-31, D-34); crowd photos from behind; a photo with friends left out; restore only after permission |
 | Copyright | Using fonts, images or video without a license | OFL fonts with license file; own photos; team's own video and art; no stock images; reference designs from Pinterest only inspired the layout, nothing copied |
 | False claims | AI text invents numbers, awards or roles | Every claim comes from Amina's own statements or files; SOUL CAMP wording says "finalist", not "winner"; numbers on the SOUL CAMP funnel come from the team's research and are labeled as such; work items are described without confidential details |
 | Bias in generated text | AI writes stereotyped or exaggerated text, or Kazakh text that sounds unnatural | Amina reviews Kazakh, Russian and English, a native speaker is asked to review Korean; neutral professional tone on the CV; no gendered assumptions in UI text |

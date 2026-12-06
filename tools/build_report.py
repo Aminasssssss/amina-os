@@ -163,7 +163,7 @@ def demo():
         "- Security headers in .htaccess depend on the host; the Content Security Policy is also set in a meta tag on every page.",
         "- HSTS is not enabled (free certificate is installed by hand; see report section 7).",
         "- The contact form prepares an email in the visitor's mail app; it does not send from the server.",
-        "- Faces of other people in 7 photos are blurred until they give permission.",
+        "- Faces of other people in 12 photos are blurred until they give permission.",
         "- Automated tests run in Chromium; Safari and phone checks are manual (report section 6).",
     ]
     (OUT / "04_Demo.txt").write_text("\n".join(lines) + "\n")

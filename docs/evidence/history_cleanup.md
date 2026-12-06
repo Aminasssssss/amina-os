@@ -24,6 +24,8 @@ Author names and commit dates are unchanged; only commit hashes changed. The pro
 
 **Second pass (after the fourth review).** The first pass searched only for the upper-case ID. The fourth review found the ID in lower case inside an example subdomain in an old version of the deployment guide. A second `git filter-repo` pass replaced every case of it, and also turned the placeholder left in the old privacy test into a working ID pattern (`\d{2}[A-Z]\d{6}`), so old commits still run their tests. 
 
-**Third pass (after the fifth review).** The fifth review found that the background faces of café staff and guests in `yellowcafe.jpg` were fairly clear. They were blurred, and the earlier version was replaced in every commit in the same way as in the first pass. The hashes above are the ones after all three passes.
+**Third pass (after the fifth review).** The fifth review found that the background faces of café staff and guests in `yellowcafe.jpg` were fairly clear. They were blurred, and the earlier version was replaced in every commit in the same way as in the first pass.
+
+**Fourth pass (after the sixth review).** The sixth review, followed by a check of all 37 photos by eye on one contact sheet, found recognisable bystanders in `olive.jpg`, `green.jpg`, `beanie.jpg` and `painting.jpg`. Their faces were blurred and the earlier versions replaced in every commit (D-34). The hashes above are the ones after all four passes.
 
 **Checks after the cleanup:** no commit contains `soul-strips.jpg`; the first commit's `prototype/media/pizza.jpg` is byte-identical to the blurred `src/media/pizza.jpg`; `git log --all -i -G'<ID>'` finds no commit; test T05 now scans every tracked text file for the ID format in any letter case (D-30); all tests pass.

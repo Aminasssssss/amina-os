@@ -112,7 +112,14 @@
     function apply(s) { s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,' + s.y.toFixed(1) + 'px,' + s.d + 'px) rotate(' + s.r.toFixed(2) + 'deg)'; }
     function layout() {
       var W = desk.clientWidth, H = desk.clientHeight, m = W < 700;
-      S.forEach(function (s) { var px = +(m ? s.el.dataset.mx : s.el.dataset.x), py = +(m ? s.el.dataset.my : s.el.dataset.y); s.x = px / 100 * W - s.el.offsetWidth / 2; s.y = py / 100 * H - s.el.offsetHeight / 2; s.vx = s.vy = 0; s.r = +s.el.dataset.r || 0; apply(s); });
+      /* on phones the headline sits under the photos: keep every photo above it, also on short screens */
+      var txt = desk.parentNode.querySelector('.hero-txt'), limit = m && txt ? txt.getBoundingClientRect().top - desk.getBoundingClientRect().top - 8 : Infinity;
+      S.forEach(function (s) {
+        var px = +(m ? s.el.dataset.mx : s.el.dataset.x), py = +(m ? s.el.dataset.my : s.el.dataset.y), h = s.el.offsetHeight;
+        s.x = px / 100 * W - s.el.offsetWidth / 2; s.y = py / 100 * H - h / 2;
+        if (s.y + h > limit) s.y = Math.max(-h * .2, limit - h);
+        s.vx = s.vy = 0; s.r = +s.el.dataset.r || 0; apply(s);
+      });
     }
     function bounds(s) {
       var W = desk.clientWidth, H = desk.clientHeight, w = s.el.offsetWidth, h = s.el.offsetHeight, minX = -w * .35, maxX = W - w * .65, minY = -h * .2, maxY = H - h * .55;

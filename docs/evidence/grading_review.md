@@ -1,4 +1,4 @@
-# Second independent review: grading against the TSIS #01 slides (6 Dec 2026)
+# RV2: second independent review, grading against the TSIS #01 slides (6 Dec 2026)
 
 A separate Claude agent instance, which had not seen how the work was produced, read the 55-page TSIS #01 slides, the repository, the draft PDFs and the built site (read-only), checked 14 claims against code and site, and checked the work task by task (T1-T8) against the slides.
 
@@ -21,7 +21,7 @@ Its main conclusion: the biggest open item was deployment (no public URL yet), f
 | Not deployed; reflection, user test, Safari/phone tests, language review, checkpoint feedback empty | docs/06, docs/08 | Student-only | Amina does these; nothing is written for her |
 | Git history is compressed into two days; strong engineering extras must be explained at the demo | git log | Noted | Commit dates and order are kept as they are; Amina prepares to explain the architecture. (Later, the history was cleaned for privacy only: D-29, D-30, D-31) |
 
-# Third independent review (6 Dec 2026, after the fixes above)
+# RV3: third independent review (6 Dec 2026, after the fixes above)
 
 A new agent instance, which had not seen how the work was produced (it could read the record of the second review above), repeated the grading. Its main conclusion again: deployment and the student-only items are the largest open items.
 
@@ -39,7 +39,7 @@ A new agent instance, which had not seen how the work was produced (it could rea
 | Final commit hash on the title pages will go stale | Noted | PDFs are rebuilt last, after the launch commit (TSIS_TASK step 7) |
 | Deployment, reflection, user test, language review, checkpoint feedback, own evaluations, course list, teammates' permission | Student-only | Left for Amina |
 
-# Fourth independent review (6 Dec 2026)
+# RV4: fourth independent review (6 Dec 2026)
 
 A new agent instance repeated the check. Main conclusion: deployment and the student-only items are the largest open items; one serious repository problem remained.
 
@@ -56,7 +56,7 @@ A new agent instance repeated the check. Main conclusion: deployment and the stu
 | Old ~90 MB zip copies may still hold the old history | Noted | Amina deletes older copies of `amina-os.zip` and uses only the newest |
 | Deployment, reflection, tests with people, language review, checkpoint feedback, own evaluations, course list, teammates' permission | Student-only | Left for Amina |
 
-# Fifth independent review (6 Dec 2026)
+# RV5: fifth independent review (6 Dec 2026)
 
 A new agent instance repeated the check (it could read the earlier records). Main conclusion: deployment and the student-only items are the largest open items. Privacy across the whole history passed (ID in any case, GPA, phone, unblurred photos).
 
@@ -69,3 +69,16 @@ A new agent instance repeated the check (it could read the earlier records). Mai
 | Acceptance criteria printed as run-on text; wireframes too small in the PDF | Accepted | Lists render as lists; wireframes shown one under the other |
 | RV2 record said "history left as it is", which contradicts the cleanup; iteration 3 dates; ID collisions R1/R-01/review numbers | Accepted | Wording corrected; dates 4-6 Dec; reviews renamed RV2-RV5 with an ID note in docs/07 |
 | Stage photo figures, teammates' permission, plan used, course list, own evaluations, deployment and tests with people | Student-only | Left for Amina |
+
+# RV6: sixth independent review (6 Dec 2026)
+
+A new agent instance repeated the check, asked to look only for problems the assistant can still fix. Privacy of the ID, GPA, phone and the earlier photos passed across all commits.
+
+| Finding | Decision | Action |
+|---|---|---|
+| Bystanders recognisable in `olive.jpg` and `green.jpg`, borderline in `beanie.jpg` | Accepted | Blurred, plus `painting.jpg` found in a full photo review; history cleaned (D-34) |
+| "7 photos blurred" out of date | Accepted | Now 12 everywhere (docs/02, docs/06, 04_Demo) |
+| "R2" left in docs/07; review headings without RV IDs | Accepted | Fixed |
+| Third-party company name in a project description not classified | Accepted, needs Amina | Row added to docs/02 for Amina to confirm (no NDA) |
+| Photo cards covering the hero headline on phones | Accepted | Fixed (D-35) |
+| Mac model named in the Claude Code task | Accepted | Removed |

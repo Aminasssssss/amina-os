@@ -1,6 +1,6 @@
 # Task for Claude Code: publish and launch TSIS #01 (amina.os)
 
-You run on Amina's Mac (macOS Ventura, Apple M2). The repository is in `~/Downloads/amina-os` (unzipped, it already has a `.git` folder with the full history). Read `AGENTS.md` first and follow it.
+You run on Amina's Mac. The repository is in `~/Downloads/amina-os` (unzipped, it already has a `.git` folder with the full history). Read `AGENTS.md` first and follow it.
 
 ## Rules
 - Never force-push. Never rewrite existing commits. Never delete files outside this repository.
