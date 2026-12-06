@@ -25,7 +25,7 @@ All visible text is stored per language in `content/kk.json`, `content/ru.json`,
 
 Brand and technology names (amina.os, Hixwood, Enactus KBTU, Python, FastAPI and similar) stay in Latin letters in every language on purpose; test T01 allows only a fixed list of such strings to be identical to English.
 
-**Translation review.** Kazakh and Russian texts were drafted with AI assistance and must be read by Amina before release (risk R-01). Review status: Russian: to be confirmed by Amina; Kazakh: confirmed by Amina on 6 Dec 2026. Korean was drafted with AI assistance in polite 해요체 style and should be read by a native speaker (manual test M-07).
+**Translation review.** Kazakh and Russian texts were drafted with AI assistance and must be read by Amina before release (risk R-01). Review status: Russian: confirmed by Amina on 6 Dec 2026; Kazakh: confirmed by Amina on 6 Dec 2026. Korean was drafted with AI assistance in polite 해요체 style and should be read by a native speaker (manual test M-07).
 
 ## 2. Photos, icons and external items
 

@@ -161,7 +161,7 @@ def demo():
         "Known limitations:",
         "- Hosted on a free InfinityFree subdomain: can be slow at peak times; non-browser clients get a JavaScript cookie check.",
         "- Security headers in .htaccess depend on the host; the Content Security Policy is also set in a meta tag on every page.",
-        "- HSTS is not enabled (free certificate is installed by hand; see report section 7).",
+        "- HSTS is not enabled: the free subdomain uses the host's system-wide certificate, which the site owner cannot manage (see report sections 7 and 8).",
         "- The contact form prepares an email in the visitor's mail app; it does not send from the server.",
         "- Faces of other people in 16 photos are blurred until they give permission.",
         "- Automated tests run in Chromium; Safari and phone checks are manual (report section 6).",
