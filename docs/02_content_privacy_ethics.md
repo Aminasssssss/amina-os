@@ -35,7 +35,7 @@ Brand and technology names (amina.os, Hixwood, Enactus KBTU, Python, FastAPI and
 | `pizza.jpg` (Pizza Pitch) | on stage, camera roll | Amina | One person next to Amina, two people behind | Faces of the other people blurred; can be restored if the person gives permission |
 | 7 childhood photos (`kid-*`) | lore | Amina's family archive | Other children and an adult in `kid-cake`, `kid-lilac`, `kid-penguin`, `kid-tiara`, `kid-yellow` | Other faces blurred; Amina is the subject |
 | SOUL CAMP photos (`soul-booth`, `soul-stage`, `soul-bag`, `soul-room`, `soul-generate`) | SOUL CAMP | Amina, taken at the event | Booth screen with small faces; crowd seen from behind | Booth screen blurred; crowd not recognizable. One photo with prize winners on stage was left out because it could suggest that Amina won a prize. The photo strip with friends was left out (no permission). |
-| Hixwood demo video, pixel dinosaur, poster frame | SOUL CAMP | Team 12 (Elvira, Amina, Aitalina), from the team's pitch deck | No people | Public; teammates named by first name only, as on the final slide |
+| Hixwood demo video, pixel dinosaur, poster frame | SOUL CAMP | Team 12 (Elvira, Amina, Aitalina), from the team's pitch deck | No people | Public; teammates named by first name only, as on the final slide, with their permission (confirmed by Amina on 6 Dec 2026) |
 | Icons and stickers (stars, gems, plumbob, folder clips, player buttons) | everywhere | drawn in inline SVG for this site | none | Own work |
 | Fonts | everywhere | Fontsource, SIL OFL 1.1 | none | Licensed, see `src/fonts/LICENSES.md` |
 | Certificates and documents | none published | | | The participant certificate visible in `pizza.jpg` is not readable at web size; no scans of certificates, diplomas or IDs are published |
@@ -58,8 +58,8 @@ Brand and technology names (amina.os, Hixwood, Enactus KBTU, Python, FastAPI and
 | Phone number, home address, date of birth | Private, omitted | nowhere |
 | Exact class schedule, tutoring hours | Private, omitted | nowhere |
 | Teammates' surnames, family members, friends | Omitted | not on the site |
-| Third-party data named on the site | Public mention, to confirm | The ML-Process-Optimizer project says it used real Tengizchevroil sensor data. Amina to confirm the data and the company name may be mentioned publicly (no NDA); otherwise the text says "real industrial sensor data" |
-| Company internal details (clients, revenue, code) | Omitted from the site text | only public-level descriptions of work projects. Exception to confirm: the stage photo `stage.jpg` shows Amina's pitch slide at AI & Digital Bridge 2026 with the growth figures (MRR) she presented publicly on stage. Amina to confirm the company is fine with this; otherwise the figures are blurred |
+| Third-party data named on the site | Public mention, confirmed | The ML-Process-Optimizer project says it used real Tengizchevroil sensor data. Amina confirmed on 6 Dec 2026 that she has permission to name the company and the data publicly. |
+| Company internal details (clients, revenue, code) | Omitted from the site text | only public-level descriptions of work projects. Exception, confirmed: the stage photo `stage.jpg` shows Amina's pitch slide at AI & Digital Bridge 2026 with the growth figures (MRR) she presented publicly on stage. Amina confirmed on 6 Dec 2026 that she has permission to publish it. |
 
 Test T05 (`test_no_private_identifiers`) scans every published HTML file for the student ID, phone patterns and GPA.
 
@@ -79,3 +79,5 @@ Test T05 (`test_no_private_identifiers`) scans every published HTML file for the
 The contact section offers a copy-to-clipboard email address, LinkedIn and GitHub links, and a form that only prepares an email in the visitor's own mail app. No phone number, no address and no server-side form. The email address is not written as plain text in the HTML, which reduces scraping by spam bots.
 
 **Repository history.** Before the first push the git history was cleaned so that no unblurred original photo, the unpublished photo-booth strips, the student ID or GPA exist in any commit (defect D-29, `docs/evidence/history_cleanup.md`).
+
+**Permissions recorded (6 Dec 2026).** Amina confirmed that she has consent from everyone concerned for: the teammates' first names in the SOUL CAMP section (Team 12), the Tengizchevroil mention in the ML-Process-Optimizer project, and the growth figures visible on the pitch slide in `stage.jpg`.

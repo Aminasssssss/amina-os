@@ -94,3 +94,5 @@ A new agent instance repeated the check, asked to look only for problems the ass
 # Update from Amina after RV7
 
 Amina listed her other completed courses (Machine Learning, Web Development) and a fifth current course (Fundamentals of Business for Information Systems). They were added in all four languages; the study section now shows five current courses (3 + 2) and three completed courses in one row, so the layout stays even. The course descriptions are kept short and general because only the course names were given.
+
+On 6 Dec 2026 Amina confirmed consent for the teammates' names, the Tengizchevroil mention and the stage-photo figures; docs/02 records it, and these items are closed.

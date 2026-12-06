@@ -63,7 +63,7 @@ Automatic: set the secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and the 
 By hand:
 
 1. Build with `--base-url` set to the HTTPS subdomain.
-2. InfinityFree dashboard → account → **SSL Certificates** → install the free certificate for the subdomain.
+2. HTTPS needs no setup: InfinityFree covers free subdomains with its system-wide certificate. Check that `https://<subdomain>` shows the lock icon.
 3. **File Manager** → `htdocs` → upload everything from `dist/`, including the hidden `.htaccess` file (or upload `release.zip` with "Upload & Unzip").
 4. Run `python3 tests/deployed_check.py https://YOURNAME.free.nf`.
 

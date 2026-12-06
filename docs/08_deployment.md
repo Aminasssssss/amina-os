@@ -5,7 +5,7 @@
 1. Sign up at https://www.infinityfree.com (free). Do not buy any host or domain.
 2. **Create Account** → choose a free subdomain, for example `aminaz.free.nf` (a name-based subdomain; a subdomain made from the student ID would publish the ID).
 3. Wait until the account is **Active**.
-4. **SSL Certificates** → request the free certificate for the subdomain → install it. Open `https://<subdomain>` to confirm the lock icon.
+4. HTTPS: InfinityFree free subdomains no longer accept custom SSL certificates; they are covered automatically by the host's system-wide certificate (message shown on the SSL Certificates page on 6 Dec 2026). Open `https://<subdomain>` to confirm the lock icon.
 5. On the computer: `python3 tools/build.py --base-url https://<subdomain>` and make `release.zip` from the contents of `dist/` (the zip must contain `index.html`, `.htaccess`, `manifest.webmanifest`, `kk/`, `ru/`, `en/`, `ko/`, `assets/`, `media/`, `icons/` at its top level).
 6. **File Manager** → open `htdocs` → delete the default `index2.html` → **Upload & Unzip** `release.zip` (or upload the files one folder at a time). Check that `.htaccess` is in `htdocs`.
 7. Open `https://<subdomain>/` in a private window. If you see "500 Internal Server Error", delete the `<IfModule mod_headers.c>` block from `.htaccess` (risk R-03) and record it in the hosting limitations.
@@ -41,6 +41,7 @@ After the first manual upload works, later releases can go through `.github/work
 - Free plans can be slow at peak times and have daily hit limits; the site has no server code and works as plain files.
 - Some `.htaccess` directives may be ignored on free plans; the CSP is also set in a `<meta>` tag on every page, so the main protection does not depend on headers. `frame-ancestors` (anti-clickjacking) works only as a header.
 - No custom domain (allowed by the task; not bought).
+- The HTTPS certificate is the host's system-wide certificate for free subdomains; the site owner cannot replace or manage it.
 - Plain FTP only (no FTPS/SFTP on the free plan), so the automatic deploy sends the FTP password unencrypted; the FTP account is used for nothing else, and the HTTPS file manager remains the default way to upload.
 - Lighthouse scores measured locally (`docs/evidence/lighthouse/scores.md`) are an upper bound; the live host is slower and adds a cookie check on the first visit.
 - Email from the contact form relies on the visitor's mail app (design decision DD-03).
