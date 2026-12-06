@@ -1,0 +1,96 @@
+test_cv_and_back (test_browser.T07_Navigation.test_cv_and_back) ... ok
+test_nav_links (test_browser.T07_Navigation.test_nav_links) ... ok
+test_keeps_section_and_remembers (test_browser.T08_LanguageSwitching.test_keeps_section_and_remembers) ... ERROR
+test_section_kept_after_scrolling (test_browser.T08_LanguageSwitching.test_section_kept_after_scrolling)
+Review finding R1: the section on screen is kept even when the URL has no hash. ... ok
+test_switch_on_every_page (test_browser.T08_LanguageSwitching.test_switch_on_every_page) ... ok
+test_language_menu_visible_on_phone (test_browser.T09_Responsive.test_language_menu_visible_on_phone) ... ok
+test_no_horizontal_scroll (test_browser.T09_Responsive.test_no_horizontal_scroll) ... ok
+test_clean_load (test_browser.T10_NoFailedRequests.test_clean_load) ... ok
+test_valid_submit_builds_mailto (test_browser.T11_ContactForm.test_valid_submit_builds_mailto) ... ok
+test_validate_function_cases (test_browser.T11_ContactForm.test_validate_function_cases) ... ok
+test_validation_messages_in_each_language (test_browser.T11_ContactForm.test_validation_messages_in_each_language) ... ok
+test_axe (test_browser.T12_Accessibility.test_axe) ... ok
+test_axe_animated (test_browser.T12_Accessibility.test_axe_animated)
+Review finding M1: also audit the animated page that visitors see (no test mode, no reduced motion). ... ok
+test_boot_closes_with_any_key (test_browser.T14_Keyboard.test_boot_closes_with_any_key)
+Review finding A4: Tab first, then Escape, still closes the intro overlay. ... ok
+test_keyboard (test_browser.T14_Keyboard.test_keyboard) ... ok
+test_reduced (test_browser.T15_ReducedMotion.test_reduced) ... ok
+test_no_js (test_browser.T16_NoJavaScript.test_no_js) ... FAIL
+test_404 (test_browser.T17_NotFound.test_404) ... FAIL
+test_print (test_browser.T18_PrintCV.test_print) ... ok
+test_email (test_browser.T19_EmailNotPlainInHtml.test_email) ... ok
+test_weight (test_browser.T20_FirstLoadWeight.test_weight) ... ok
+test_pause (test_browser.T22_Camcorder.test_pause) ... ok
+test_desktop_all_languages (test_browser.T23_Flipbook.test_desktop_all_languages) ... ok
+test_phone (test_browser.T23_Flipbook.test_phone) ... ok
+test_desktop (test_browser.T25_Depth.test_desktop) ... ok
+test_reduced (test_browser.T25_Depth.test_reduced) ... ok
+test_click_stops_intro (test_browser.T26_DiaryIntro.test_click_stops_intro) ... ok
+test_waits_then_opens (test_browser.T26_DiaryIntro.test_waits_then_opens) ... ok
+test_reduced (test_browser.T27_Polish.test_reduced) ... ok
+test_titles_and_magnet (test_browser.T27_Polish.test_titles_and_magnet) ... ok
+
+======================================================================
+ERROR: test_keeps_section_and_remembers (test_browser.T08_LanguageSwitching.test_keeps_section_and_remembers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aminazhumatayeva/Downloads/amina-os/tests/test_browser.py", line 106, in test_keeps_section_and_remembers
+    p.wait_for_url(re.compile(r".*/ru/index\.html#projects$"))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aminazhumatayeva/Library/Python/3.14/lib/python/site-packages/playwright/sync_api/_generated.py", line 9766, in wait_for_url
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for_url(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        )
+        ^
+    )
+    ^
+  File "/Users/aminazhumatayeva/Library/Python/3.14/lib/python/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/aminazhumatayeva/Library/Python/3.14/lib/python/site-packages/playwright/_impl/_page.py", line 585, in wait_for_url
+    return await self._main_frame.wait_for_url(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aminazhumatayeva/Library/Python/3.14/lib/python/site-packages/playwright/_impl/_frame.py", line 266, in wait_for_url
+    async with self.expect_navigation(
+               ~~~~~~~~~~~~~~~~~~~~~~^
+        url=url, waitUntil=waitUntil, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/Users/aminazhumatayeva/Library/Python/3.14/lib/python/site-packages/playwright/_impl/_event_context_manager.py", line 33, in __aexit__
+    await self._future
+  File "/Users/aminazhumatayeva/Library/Python/3.14/lib/python/site-packages/playwright/_impl/_frame.py", line 242, in continuation
+    event = await waiter.result()
+            ^^^^^^^^^^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Timeout 30000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "re.compile('.*/ru/index\\.html#projects$')" until 'load'
+============================================================
+
+======================================================================
+FAIL: test_no_js (test_browser.T16_NoJavaScript.test_no_js)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aminazhumatayeva/Downloads/amina-os/tests/test_browser.py", line 463, in test_no_js
+    self.assertTrue(p.is_visible("#diaryPage"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_404 (test_browser.T17_NotFound.test_404)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aminazhumatayeva/Downloads/amina-os/tests/test_browser.py", line 478, in test_404
+    self.assertEqual(r.status, 404)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 200 != 404
+
+----------------------------------------------------------------------
+Ran 30 tests in 289.961s
+
+FAILED (failures=2, errors=1)

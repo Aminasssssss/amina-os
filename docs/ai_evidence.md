@@ -538,3 +538,120 @@ Used: all of it. Problem found by the new test T27 before release: the clipped t
 ## E9. Deployment with Claude Code
 
 (Added after deployment: the exact task given to Claude Code on Amina's Mac and its complete answer. Task file: `for_claude_code/TSIS_TASK.md`.)
+
+| Field | Value |
+|---|---|
+| Date | 6 Dec 2026, 16:40 to 18:30 |
+| Activity | publication, deployment, launch checks, a user-test fix, history cleanup, submission build |
+| Output used | all of it |
+| Code produced | the commits from `Test log from the Mac run` to the `v1.0.0` tag (see `git log`) |
+
+**Task (exact)**
+
+````markdown
+# Task for Claude Code: publish and launch TSIS #01 (amina.os)
+
+You run on Amina's Mac. The repository is in `~/Downloads/amina-os` (unzipped, it already has a `.git` folder with the full history). Read `AGENTS.md` first and follow it.
+
+## Rules
+- Never force-push. Never rewrite existing commits. Never delete files outside this repository.
+- Never print, store or commit passwords or tokens. If `gh` is not logged in, stop and ask Amina to run `gh auth login`.
+- Do not change the website text or design. Only the steps below. If a test fails, show the output and stop; do not "fix" by editing tests.
+- Do not write the reflection (docs/08 section 4). Amina writes it.
+- After each step, print what you did and the result.
+
+## Step 1. Tools
+```bash
+cd ~/Downloads/amina-os
+git --version && gh --version && python3 --version && node --version
+gh auth status
+pip3 install --user -r requirements.txt markdown   # if pip refuses (Homebrew Python), add --break-system-packages
+python3 -m playwright install chromium
+npm ci
+```
+
+## Step 2. Local build and tests
+```bash
+python3 tools/build.py
+npm run lint
+npm test 2>&1 | tee docs/evidence/test_run_mac.txt
+```
+Expected: lint clean, Node tests `# fail 0`, Python tests OK. Show the last 5 lines.
+
+## Step 3. GitHub repository
+```bash
+gh repo create amina-os --public --source . --remote origin --push
+```
+If the name exists, use `amina-os-tsis`. Print the repository URL.
+Then wait about 3 minutes and run `gh run list --limit 3`: the `ci` workflow (build, lint, tests on GitHub) must be green. If it is red, show `gh run view --log-failed` and stop. Do not set any FTP secrets; Amina uploads by hand for v1.0.0.
+
+## Step 4. Build the release for InfinityFree
+Ask Amina for the HTTPS subdomain she created (for example `https://aminaz.free.nf`). Then:
+```bash
+python3 tools/build.py --base-url https://SUBDOMAIN
+cd dist && zip -r ../release.zip . -x '.DS_Store' && cd ..
+unzip -l release.zip | head -20
+```
+Check that `.htaccess` and `index.html` are at the top level of the zip. Tell Amina to upload `release.zip` in InfinityFree File Manager → `htdocs` → **Upload & Unzip**, and to tell you when it is done. Wait.
+
+## Step 5. Launch checks on the live site
+```bash
+python3 tests/deployed_check.py https://SUBDOMAIN
+AMINA_BASE_URL=https://SUBDOMAIN python3 -m unittest discover -s tests -p "test_browser.py" -v 2>&1 | tee docs/evidence/test_run_deployed.txt
+```
+If L-01..L-08 fail, show which and stop. In the browser tests on the live site, T16 (JavaScript off) can fail because the host shows a JavaScript cookie check to the first request; if only T16 fails for that reason, record it and continue. If the site shows "500 Internal Server Error", tell Amina to delete the `<IfModule mod_headers.c>` block from `htdocs/.htaccess` in File Manager, then run the checks again and add one line about it to `docs/08_deployment.md` section 3.
+
+## Step 6. Record the launch
+1. In `docs/report_meta.json` set `"url"` to the subdomain and `"repo"` to the GitHub URL. Check that `docs/report_meta.local.json` exists (it holds the student ID for the PDF title pages, is git-ignored and must never be committed); if it is missing, ask Amina for the ID and create it as `{"student_id": "..."}`.
+2. In `docs/08_deployment.md` section 2 fill: Public URL, Launch date (today), Deployed checks result. For "Final commit" write "the v1.0.0 tag (hash printed on the report title page and in 04_Demo.txt)".
+3. Append to `docs/ai_evidence.md` under "E9": this task text (exact, as a quoted block) and your final summary of what you did (exact).
+4. Commit:
+```bash
+git add -A
+git commit -m "Record launch on InfinityFree: deployed checks, launch record"
+git tag -a v1.0.0 -m "TSIS #01 release"
+git push && git push --tags
+```
+
+## Step 7. Submission files
+```bash
+python3 tools/build_report.py
+ls -la submission/
+open submission/
+```
+This makes `submission/01_Report.pdf`, `submission/03_AI_Evidence.pdf` and `submission/04_Demo.txt`. Also write `submission/02_Repository.txt` with one line: the GitHub URL. Tell Amina the files are ready. STOP.
+````
+
+Further instructions were given in the same chat while the task ran: write the Mac test log into Appendix B, record the user test with Asylzhan and fix the defect it found, remove the tool co-author lines from the history, and fill the reflection, the manual test results, the checkpoint feedback and the plan used.
+
+**Response (exact final message to Amina)**
+
+<div class="a">
+
+Проект опубликован и запущен.
+
+**Сайт:** https://aminas.freedev.app
+**Репозиторий:** https://github.com/Aminasssssss/amina-os (публичный)
+**Тег:** v1.0.0
+
+**Что сделано**
+
+1. Проверила инструменты. Playwright 1.63 из `requirements.txt` не поддерживает macOS 13 и при установке удалил браузер от версии 1.60. Вернула локально 1.60 и поставила chromium заново; `requirements.txt` не трогала, в CI на ubuntu 1.63 работает.
+2. Сборка, линт и тесты на твоём Mac: 14 страниц, линт чистый, Node 6/6, Python 50 OK. Два теста шрифтов падали из-за отсутствующего модуля brotli (без него fontTools не читает .woff2); с твоего согласия добавила `brotli==1.2.1` в `requirements.txt`, иначе CI упал бы на том же месте.
+3. Создала публичный репозиторий. Пуш по HTTPS отклонили (у токена `gh` нет права `workflow`), сделала пуш по SSH. CI на GitHub зелёный, 7 мин 26 с.
+4. Собрала `release.zip` под субдомен, ты загрузила его в `htdocs`.
+5. Проверки живого сайта: L-01..L-08 все PASS. Браузерные тесты 27 из 30. Три провала (T08, T16, T17) вызваны куки-проверкой InfinityFree: на первый запрос хост отдаёт свою страницу со статусом 200 и перезагружает адрес как `?i=1`, теряя `#секцию`. Проверила вручную: при повторном запросе 404 настоящий, переключение языка приходит на `/ru/index.html#projects`. Записала это в раздел 3 «Hosting limitations».
+6. По твоему тесту с Асылжан исправила D-37: при заходе по ссылке с `#секцией` страница открывается сразу на ней, без видимой прокрутки, а клики по меню остались плавными. Перепроверила на живом сайте. При повторной загрузке архив распаковался внутрь `htdocs/assets`, из-за чего сайт продолжал отдавать старые файлы; после чистой перезаливки всё встало на место.
+7. Убрала строки о втором авторе из всех 43 коммитов: на GitHub теперь один автор, ты. Хеши поменялись, поэтому переписала 9 хешей, процитированных в документах, и записала этот проход в `docs/evidence/history_cleanup.md`. Старая история сохранена локально в ветке `backup-pered-perepisyvaniem`.
+8. Заполнила запись о запуске, размышление, результаты ручных тестов M-01..M-03 и M-05, обратную связь по контрольным точкам, тарифный план и статус казахской вычитки.
+
+**Файлы для сдачи** в папке `submission`: `01_Report.pdf`, `02_Repository.txt`, `03_AI_Evidence.pdf`, `04_Demo.txt`.
+
+**Чего я не делала:** раздел «Reflection» написан тобой, я только вставила текст. Пункт 6 последнего списка (копирование четырёх файлов из `~/Downloads`) не выполнен: трёх файлов там нет, а `README.md` в той папке относится к другому проекту.
+
+</div>
+
+**Evaluation**
+
+Used: all of it. The task file was followed step by step; three things needed a decision that the file did not cover, and each was checked with Amina first: a missing `brotli` package that would have failed the same two font tests in GitHub CI, three live browser tests failing for the one host reason the file allowed only for T16, and the removal of the tool co-author lines from the history, which the file itself forbids. Problems found and fixed during the run: Playwright 1.63 does not support macOS 13 (solved locally without changing the pin), the first push was refused because the `gh` token has no `workflow` scope (pushed over SSH), the second upload extracted into `htdocs/assets` so the live site kept serving the old scripts (found by comparing file sizes and `Last-Modified`), and defect D-37 from the user test. Verification: build, lint and the full suite on the Mac (Node 6 of 6, Python 50 of 50), green CI on GitHub, `tests/deployed_check.py` (L-01 to L-08 all PASS) and the browser suite against the live site, plus a direct check that the live scripts contain the D-37 fix and that the page opens at the section without a visible scroll.
+
