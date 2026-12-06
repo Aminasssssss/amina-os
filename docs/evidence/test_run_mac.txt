@@ -1,0 +1,82 @@
+
+> test
+> npm run test:unit && python3 -m unittest discover -s tests -v
+
+
+> test:unit
+> node --test tests/js/*.test.js
+
+✔ valid input has no errors (1.045625ms)
+✔ empty fields are all required (0.098292ms)
+✔ email format (0.128458ms)
+✔ message length boundaries 10 and 1000 (0.0665ms)
+✔ HTML-like text is accepted as plain text and encoded in the link (0.109542ms)
+✔ mail body uses CRLF line breaks (0.056125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.752125
+test_cv_and_back (test_browser.T07_Navigation.test_cv_and_back) ... ok
+test_nav_links (test_browser.T07_Navigation.test_nav_links) ... ok
+test_keeps_section_and_remembers (test_browser.T08_LanguageSwitching.test_keeps_section_and_remembers) ... ok
+test_section_kept_after_scrolling (test_browser.T08_LanguageSwitching.test_section_kept_after_scrolling)
+Review finding R1: the section on screen is kept even when the URL has no hash. ... ok
+test_switch_on_every_page (test_browser.T08_LanguageSwitching.test_switch_on_every_page) ... ok
+test_language_menu_visible_on_phone (test_browser.T09_Responsive.test_language_menu_visible_on_phone) ... ok
+test_no_horizontal_scroll (test_browser.T09_Responsive.test_no_horizontal_scroll) ... ok
+test_clean_load (test_browser.T10_NoFailedRequests.test_clean_load) ... ok
+test_valid_submit_builds_mailto (test_browser.T11_ContactForm.test_valid_submit_builds_mailto) ... ok
+test_validate_function_cases (test_browser.T11_ContactForm.test_validate_function_cases) ... ok
+test_validation_messages_in_each_language (test_browser.T11_ContactForm.test_validation_messages_in_each_language) ... ok
+test_axe (test_browser.T12_Accessibility.test_axe) ... ok
+test_axe_animated (test_browser.T12_Accessibility.test_axe_animated)
+Review finding M1: also audit the animated page that visitors see (no test mode, no reduced motion). ... ok
+test_boot_closes_with_any_key (test_browser.T14_Keyboard.test_boot_closes_with_any_key)
+Review finding A4: Tab first, then Escape, still closes the intro overlay. ... ok
+test_keyboard (test_browser.T14_Keyboard.test_keyboard) ... ok
+test_reduced (test_browser.T15_ReducedMotion.test_reduced) ... ok
+test_no_js (test_browser.T16_NoJavaScript.test_no_js) ... ok
+test_404 (test_browser.T17_NotFound.test_404) ... ok
+test_print (test_browser.T18_PrintCV.test_print) ... ok
+test_email (test_browser.T19_EmailNotPlainInHtml.test_email) ... ok
+test_weight (test_browser.T20_FirstLoadWeight.test_weight) ... ok
+test_pause (test_browser.T22_Camcorder.test_pause) ... ok
+test_desktop_all_languages (test_browser.T23_Flipbook.test_desktop_all_languages) ... ok
+test_phone (test_browser.T23_Flipbook.test_phone) ... ok
+test_desktop (test_browser.T25_Depth.test_desktop) ... ok
+test_reduced (test_browser.T25_Depth.test_reduced) ... ok
+test_click_stops_intro (test_browser.T26_DiaryIntro.test_click_stops_intro) ... ok
+test_waits_then_opens (test_browser.T26_DiaryIntro.test_waits_then_opens) ... ok
+test_reduced (test_browser.T27_Polish.test_reduced) ... ok
+test_titles_and_magnet (test_browser.T27_Polish.test_titles_and_magnet) ... ok
+test_every_character_of_kk_and_ru_content_is_covered (test_fonts.T06_KazakhGlyphs.test_every_character_of_kk_and_ru_content_is_covered) ... ok
+test_kazakh_letters_in_all_cyrillic_fallbacks (test_fonts.T06_KazakhGlyphs.test_kazakh_letters_in_all_cyrillic_fallbacks) ... ok
+test_same_keys_and_no_untranslated (test_static.T01_ContentCompleteness.test_same_keys_and_no_untranslated) ... ok
+test_pages_exist (test_static.T02_BuildOutput.test_pages_exist) ... ok
+test_kazakh_letters_present (test_static.T03_LanguageMetadata.test_kazakh_letters_present) ... ok
+test_meta_per_language (test_static.T03_LanguageMetadata.test_meta_per_language) ... ok
+test_css_urls_resolve (test_static.T04_LinksAndAssets.test_css_urls_resolve) ... ok
+test_internal_refs_resolve (test_static.T04_LinksAndAssets.test_internal_refs_resolve) ... ok
+test_blank_targets_have_noopener (test_static.T05_SecurityStatic.test_blank_targets_have_noopener) ... ok
+test_csp_and_no_external_resources (test_static.T05_SecurityStatic.test_csp_and_no_external_resources) ... ok
+test_json_block_cannot_close_script (test_static.T05_SecurityStatic.test_json_block_cannot_close_script) ... ok
+test_no_private_identifiers (test_static.T05_SecurityStatic.test_no_private_identifiers)
+NFR-03: no student ID, phone number or GPA anywhere in the published files. ... ok
+test_no_private_identifiers_in_repository (test_static.T05_SecurityStatic.test_no_private_identifiers_in_repository)
+D-29/D-30: the student ID format (any letter case) must not appear in any tracked text file, ... ok
+test_no_secrets_or_raw_template_text (test_static.T05_SecurityStatic.test_no_secrets_or_raw_template_text) ... ok
+test_alt_present (test_static.T13_AltText.test_alt_present) ... ok
+test_build_checks (test_static.T21_ContentRules.test_build_checks) ... ok
+test_json_ld (test_static.T24_Metadata.test_json_ld) ... ok
+test_manifest (test_static.T24_Metadata.test_manifest) ... ok
+test_portfolio_sections (test_static.T28_RequiredContent.test_portfolio_sections) ... ok
+test_privacy_removal_and_contact (test_static.T28_RequiredContent.test_privacy_removal_and_contact) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 289.276s
+
+OK
