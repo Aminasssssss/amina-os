@@ -1,6 +1,6 @@
 # AI evidence
 
-Tool: Claude by Anthropic (claude.ai, agentic workspace; configured model `claude-opus-5-5`, the serving model is not shown by the platform), Claude Code for deployment. Prompts are copied exactly as Amina wrote them (Russian, informal, including slang). Each response is labelled honestly: "exact" means copied word for word from the chat; where a long working session produced many messages, the final message to Amina is given in full and the label says so; one input (E5) was tool output, not a typed prompt. Where a response also produced code, the code is in the commit named in the record. One phrase is redacted for privacy (E4). The evaluations were drafted with the assistant; Amina reviewed them on 6 Dec 2026 and agreed with them.
+Tool: Claude by Anthropic (claude.ai, agentic workspace; configured model `claude-opus-5-5`, the serving model is not shown by the platform), Claude Code for deployment. Prompts are copied exactly as Amina wrote them (Russian, informal, including slang). Each response is labelled honestly: "exact" means copied word for word from the chat; where a long working session produced many messages, the final message to Amina is given in full and the label says so; one input (E5) was tool output, not a typed prompt. Where a response also produced code, the code is in the commit named in the record. One phrase is redacted for privacy (E4). The evaluations were drafted with the assistant; Amina reviewed them on 6 Dec 2026 and agreed with them. Swear words in the prompts are masked with asterisks; nothing else in the prompts is changed.
 
 ## E0. Initial prompt and first version of the portfolio
 
@@ -64,7 +64,7 @@ Used: the section list (experience, projects with filters, achievements, stack, 
 
 **Prompt (exact; follow-up after the first version in E0)**
 
-<div class="q">ну бля не тот вайб что я хотела</div>
+<div class="q">ну б** не тот вайб что я хотела</div>
 
 **Response (exact; the rebuild reply was written in English in the chat)**
 
@@ -434,7 +434,7 @@ Used: 12 findings accepted (one partly), 3 corrected, 3 rejected with reasons (d
 
 <div class="q">нет если че он говорил что надо прям делать и стараться для жтого сайта понимаешь чтобы прям на уровне рил сениора было понимаешь
 
-и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались и прям эффекстно было потому что сейчас на уровне садика как будто он открывается вообще многие вещи не такие эффектные и так 3d и прям старательно не выглядят неужели в твоей памяти нет как делали классные проекты другие люди и какие методы и промпты делали чтобы ты блять классно тоже мне сделал а так все нрав все идеи и тд ну просто не так супер сделано все как я представляла
+и еще дневник может как то реалистично открываться чтобы типа прям листы как в мультиках перелистывались и прям эффекстно было потому что сейчас на уровне садика как будто он открывается вообще многие вещи не такие эффектные и так 3d и прям старательно не выглядят неужели в твоей памяти нет как делали классные проекты другие люди и какие методы и промпты делали чтобы ты б*** классно тоже мне сделал а так все нрав все идеи и тд ну просто не так супер сделано все как я представляла
 
 и еще он говорил чтобы мы еще на каком то допол языке делали кроме kaz rus eng корейский либо какой то европейский
 
