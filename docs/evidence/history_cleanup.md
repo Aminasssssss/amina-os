@@ -13,14 +13,14 @@ Author names and commit dates are unchanged; only commit hashes changed. The pro
 
 | Old | New | Commit |
 |---|---|---|
-| `6cdfa32` | `54fdb28` | Import amina.os v3 prototype (single-file artifact from the first vibe-coding session) |
-| `254f618` | `92c46c8` | Add Higgsfield SOUL CAMP section with Hixwood demo video |
-| `f8bc7f5` | `caef32c` | Add 3D interactions: opening diary, tiled photo poster, standing folders, holo cards |
-| `419af3a` | `55d27a4` | Self-host OFL fonts with Kazakh Cyrillic fallbacks |
-| `90e7996` | `947a6f7` | Record defects D-01..D-03 found in the first visual check |
-| `2e48bca` | `f8d5cc9` | Report builder: title page, contents, compressed screenshots |
-| `2a6d10e` | `4b2a177` | Record full test run: 32 tests pass |
-| `8ebefda` | `dd20c85` | Fix WCAG AA color contrast and keyboard access to the film strip (D-04, D-05) |
+| `6cdfa32` | `fbab9ad` | Import amina.os v3 prototype (single-file artifact from the first vibe-coding session) |
+| `254f618` | `9508262` | Add Higgsfield SOUL CAMP section with Hixwood demo video |
+| `f8bc7f5` | `15dc490` | Add 3D interactions: opening diary, tiled photo poster, standing folders, holo cards |
+| `419af3a` | `9fd3e41` | Self-host OFL fonts with Kazakh Cyrillic fallbacks |
+| `90e7996` | `497dd4b` | Record defects D-01..D-03 found in the first visual check |
+| `2e48bca` | `fbfd044` | Report builder: title page, contents, compressed screenshots |
+| `2a6d10e` | `05dbbb3` | Record full test run: 32 tests pass |
+| `8ebefda` | `e793149` | Fix WCAG AA color contrast and keyboard access to the film strip (D-04, D-05) |
 
 **Second pass (after the fourth review).** The first pass searched only for the upper-case ID. The fourth review found the ID in lower case inside an example subdomain in an old version of the deployment guide. A second `git filter-repo` pass replaced every case of it, and also turned the placeholder left in the old privacy test into a working ID pattern (`\d{2}[A-Z]\d{6}`), so old commits still run their tests. 
 
