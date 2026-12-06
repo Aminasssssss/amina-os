@@ -157,11 +157,14 @@ In scope: a home page with introduction and language selector; education; comple
 
 | Checkpoint | What was prepared | Teacher feedback | What changed after it |
 |---|---|---|---|
-| #01 Requirements approval | This document: scope, public/private content, stories, criteria, backlog | (Amina fills in) | (Amina fills in) |
-| #02 Design approval | docs/03_design.md: sitemap, wireframes, UML, architecture, language plan | (Amina fills in) | (Amina fills in) |
-| #03 Prototype review | Iteration 0 and 1 pages, repository structure, risk list | (Amina fills in) | (Amina fills in) |
-| #04 Quality review | Traceability, executed tests, defect log, agentic review | (Amina fills in) | (Amina fills in) |
-| #05 Launch review | Public URL, final evidence, reflection, demo | (Amina fills in) | (Amina fills in) |
+| #01 Requirements approval | This document: scope, public/private content, stories, criteria, backlog | No written feedback recorded for this checkpoint | - |
+| #02 Design approval | docs/03_design.md: sitemap, wireframes, UML, architecture, language plan | No written feedback recorded for this checkpoint | - |
+| #03 Prototype review | Iteration 0 and 1 pages, repository structure, risk list | No written feedback recorded for this checkpoint | - |
+| #04 Quality review | Traceability, executed tests, defect log, agentic review | No written feedback recorded for this checkpoint | - |
+| #05 Launch review | Public URL, final evidence, reflection, demo | No written feedback recorded for this checkpoint | - |
+
+Feedback the instructor gave in class (checkpoint number not recorded): add one more language besides Kazakh, Russian and English (Korean or a European language), and make the site show real effort at a professional level. What changed: CR-01 (Korean) and CR-03 (quality gates).
+
 
 Changes driven by the student's own review between iterations are recorded in docs/defects.md and in the commit history.
 

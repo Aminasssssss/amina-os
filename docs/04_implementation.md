@@ -2,7 +2,7 @@
 
 ## 1. Tool
 
-Vibe-coding platform: **Claude by Anthropic (claude.ai web app, agentic mode with a cloud workspace)**. The configured model for the TSIS session was `claude-opus-5-5` (the serving model can differ; the platform shows only the configured name). Deployment steps on Amina's Mac use **Claude Code**. Plan used: (Amina fills in: free or paid Claude plan).
+Vibe-coding platform: **Claude by Anthropic (claude.ai web app, agentic mode with a cloud workspace)**. The configured model for the TSIS session was `claude-opus-5-5` (the serving model can differ; the platform shows only the configured name). Deployment steps on Amina's Mac use **Claude Code**. Plan used: the free Claude plan; usage limits made the work slower (see the reflection).
 
 ## 2. Initial prompts and first usable outputs
 

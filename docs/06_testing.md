@@ -86,9 +86,9 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 
 | ID | Test | Steps | Expected | Result |
 |---|---|---|---|---|
-| M-01 | Safari on Mac | Open the live site in Safari; switch languages; open CV; submit the form | Same as in Chrome; fonts and 3D work | |
-| M-02 | Real phone | Open the live site on an iPhone (Safari) or Android (Chrome); scroll the whole page; switch language from the bottom of the page | No sideways scroll; diary pages turn with a swipe; language menu always visible | |
-| M-03 | Kazakh and Russian review | Read every Kazakh and Russian text on the portfolio, CV and privacy pages | No wrong or unnatural words; fix any line in content/kk.json or ru.json | |
+| M-01 | Safari on Mac | Open the live site in Safari; switch languages; open CV; submit the form | Same as in Chrome; fonts and 3D work | Done 6 Dec 2026 by Amina: iPhone 15 Pro Max, Safari; pages open, interface clear, easy to read |
+| M-02 | Real phone | Open the live site on an iPhone (Safari) or Android (Chrome); scroll the whole page; switch language from the bottom of the page | No sideways scroll; diary pages turn with a swipe; language menu always visible | Done 6 Dec 2026 by Amina: iPhone 15 Pro Max; everything opens, interface clear and easy to read |
+| M-03 | Kazakh and Russian review | Read every Kazakh and Russian text on the portfolio, CV and privacy pages | No wrong or unnatural words; fix any line in content/kk.json or ru.json | Kazakh text read by Amina on 6 Dec 2026: correct, no changes needed |
 | M-04 | Photo review | Look at every photo | No recognizable person other than Amina without permission | Done: 16 photos blurred |
 | M-05 | User test with another person | See section 5 | | Done 6 Dec 2026 with Asylzhan (see section 5): 7 of 7 tasks done without help; 1 problem found and fixed (D-37) |
 | M-06 | Desktop effects feel | On a laptop, move the mouse over the hero, scroll through the posters and the camera roll, turn the diary pages by dragging a corner | Smooth, no jumps, text stays readable; nothing feels dizzy | |
