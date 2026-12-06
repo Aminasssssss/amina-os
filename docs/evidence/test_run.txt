@@ -1,31 +1,48 @@
-# Test run 2026-12-06 11:31 UTC
+# Test run on Amina's Mac, 6 Dec 2026, 16:54
 
-## npm run lint
-lint: clean (ESLint, Stylelint, html-validate)
+$ npm run lint
 
-## Node unit tests
-# Subtest: valid input has no errors
-ok 1 - valid input has no errors
-# Subtest: empty fields are all required
-ok 2 - empty fields are all required
-# Subtest: email format
-ok 3 - email format
-# Subtest: message length boundaries 10 and 1000
-ok 4 - message length boundaries 10 and 1000
-# Subtest: HTML-like text is accepted as plain text and encoded in the link
-ok 5 - HTML-like text is accepted as plain text and encoded in the link
-# Subtest: mail body uses CRLF line breaks
-ok 6 - mail body uses CRLF line breaks
-# tests 6
-# suites 0
-# pass 6
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 64.177096
+> lint
+> npm run lint:js && npm run lint:css && npm run lint:html
 
-## Python suite (unittest + Playwright + axe-core)
+
+> lint:js
+> eslint .
+
+
+> lint:css
+> stylelint "src/css/*.css"
+
+
+> lint:html
+> html-validate "dist/**/*.html"
+
+
+lint: clean
+
+$ npm test
+
+> test
+> npm run test:unit && python3 -m unittest discover -s tests -v
+
+
+> test:unit
+> node --test tests/js/*.test.js
+
+✔ valid input has no errors (1.045625ms)
+✔ empty fields are all required (0.098292ms)
+✔ email format (0.128458ms)
+✔ message length boundaries 10 and 1000 (0.0665ms)
+✔ HTML-like text is accepted as plain text and encoded in the link (0.109542ms)
+✔ mail body uses CRLF line breaks (0.056125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.752125
 test_cv_and_back (test_browser.T07_Navigation.test_cv_and_back) ... ok
 test_nav_links (test_browser.T07_Navigation.test_nav_links) ... ok
 test_keeps_section_and_remembers (test_browser.T08_LanguageSwitching.test_keeps_section_and_remembers) ... ok
@@ -83,6 +100,6 @@ test_portfolio_sections (test_static.T28_RequiredContent.test_portfolio_sections
 test_privacy_removal_and_contact (test_static.T28_RequiredContent.test_privacy_removal_and_contact) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 413.979s
+Ran 50 tests in 289.276s
 
 OK
