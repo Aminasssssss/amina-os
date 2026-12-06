@@ -74,7 +74,7 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | AC-06.4 no broken links or assets | NFR-05 | T04, T10, L-04 | Pass (local) |
 | AC-06.5 four-language 404 | FR-12 | T17, L-05 | Pass (local) |
 | AC-06.6 CSP, no third parties | NFR-04 | T05, L-06, L-07 | Pass (local) |
-| AC-07.1 other faces blurred | NFR-03 | M-04 (manual photo review) | Pass (all photos reviewed; faces of other people blurred in 12) |
+| AC-07.1 other faces blurred | NFR-03 | M-04 (manual photo review) | Pass (all photos reviewed; faces of other people blurred in 16) |
 | AC-07.2 removal contact in privacy page | FR-11 | T28 (removal section and address on the privacy page in every language), M-04 | Pass |
 | NFR-01 reduced motion | NFR-01 | T15, T25, T27 | Pass |
 | FR-13 page-turn diary and intro | FR-13 | T14, T23, T26 | Pass |
@@ -89,7 +89,7 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | M-01 | Safari on Mac | Open the live site in Safari; switch languages; open CV; submit the form | Same as in Chrome; fonts and 3D work | |
 | M-02 | Real phone | Open the live site on an iPhone (Safari) or Android (Chrome); scroll the whole page; switch language from the bottom of the page | No sideways scroll; diary pages turn with a swipe; language menu always visible | |
 | M-03 | Kazakh and Russian review | Read every Kazakh and Russian text on the portfolio, CV and privacy pages | No wrong or unnatural words; fix any line in content/kk.json or ru.json | |
-| M-04 | Photo review | Look at every photo | No recognizable person other than Amina without permission | Done: 12 photos blurred |
+| M-04 | Photo review | Look at every photo | No recognizable person other than Amina without permission | Done: 16 photos blurred |
 | M-05 | User test with another person | See section 5 | | |
 | M-06 | Desktop effects feel | On a laptop, move the mouse over the hero, scroll through the posters and the camera roll, turn the diary pages by dragging a corner | Smooth, no jumps, text stays readable; nothing feels dizzy | |
 | M-07 | Korean review | A native Korean speaker reads the /ko/ pages | Natural, polite text; fix lines in content/ko.json | |

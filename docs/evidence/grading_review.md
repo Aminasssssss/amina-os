@@ -82,3 +82,11 @@ A new agent instance repeated the check, asked to look only for problems the ass
 | Third-party company name in a project description not classified | Accepted, needs Amina | Row added to docs/02 for Amina to confirm (no NDA) |
 | Photo cards covering the hero headline on phones | Accepted | Fixed (D-35) |
 | Mac model named in the Claude Code task | Accepted | Removed |
+
+# RV7: seventh independent review (6 Dec 2026)
+
+| Finding | Decision | Action |
+|---|---|---|
+| Recognisable woman in the foreground of `soul-stage.jpg`; small faces in `stage.jpg` and `cardigan.jpg` | Accepted | Blurred; a full-size check of all 46 images then found two more (`soul-booth.jpg` reflection, `soul-room.jpg`); history cleaned; count now 16 (D-36) |
+| "All 37 photos" overstated the D-34 check (44 photos in total, thumbnail size) | Accepted | Wording corrected; all 46 images re-checked at full size |
+| Narrow columns split words ("hig h") and an inline bullet list in the evidence PDF | Accepted | Cells wrap only between words; lists render as lists |

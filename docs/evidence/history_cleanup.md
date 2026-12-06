@@ -26,6 +26,8 @@ Author names and commit dates are unchanged; only commit hashes changed. The pro
 
 **Third pass (after the fifth review).** The fifth review found that the background faces of café staff and guests in `yellowcafe.jpg` were fairly clear. They were blurred, and the earlier version was replaced in every commit in the same way as in the first pass.
 
-**Fourth pass (after the sixth review).** The sixth review, followed by a check of all 37 photos by eye on one contact sheet, found recognisable bystanders in `olive.jpg`, `green.jpg`, `beanie.jpg` and `painting.jpg`. Their faces were blurred and the earlier versions replaced in every commit (D-34). The hashes above are the ones after all four passes.
+**Fourth pass (after the sixth review).** The sixth review, followed by a check of the 37 non-childhood photos by eye on one contact sheet, found recognisable bystanders in `olive.jpg`, `green.jpg`, `beanie.jpg` and `painting.jpg`. Their faces were blurred and the earlier versions replaced in every commit (D-34).
+
+**Fifth pass (after the seventh review).** A face in the foreground of `soul-stage.jpg` and small faces in `stage.jpg` and `cardigan.jpg` were blurred. A full-size check of all 46 images then found faint reflected faces in `soul-booth.jpg` and a guest's side face in `soul-room.jpg`, which were blurred too. The earlier versions of all five were replaced in every commit (D-36). The hashes above are the ones after all five passes.
 
 **Checks after the cleanup:** no commit contains `soul-strips.jpg`; the first commit's `prototype/media/pizza.jpg` is byte-identical to the blurred `src/media/pizza.jpg`; `git log --all -i -G'<ID>'` finds no commit; test T05 now scans every tracked text file for the ID format in any letter case (D-30); all tests pass.

@@ -18,9 +18,10 @@
 | RV4 | 6 Dec 2026 | Fourth review (grading) | new separate Claude agent instance (read-only) | Same task; could read the earlier records | 10 findings: 7 accepted and fixed, 1 accepted pending Amina's decision (stage photo), 1 noted, 1 group left to Amina (`docs/evidence/grading_review.md`) |
 | RV5 | 6 Dec 2026 | Fifth review (grading) | new separate Claude agent instance (read-only) | Same task; could read the earlier records | 9 findings in the repository: 7 accepted and fixed, 2 left to Amina (`docs/evidence/grading_review.md`) |
 | RV6 | 6 Dec 2026 | Sixth review (grading) | new separate Claude agent instance (read-only) | Look only for what the assistant can still fix | 6 findings: 5 accepted and fixed, 1 accepted pending Amina's confirmation (`docs/evidence/grading_review.md`) |
+| RV7 | 6 Dec 2026 | Seventh review (grading) | new separate Claude agent instance (read-only) | Look only for what the assistant can still fix | 3 findings, all accepted and fixed (`docs/evidence/grading_review.md`) |
 | E9 | after deploy | Deployment and deployed checks | Claude Code on Amina's Mac | Create the GitHub repository, push, run deployed checks | To be added by Amina |
 
-IDs: E0-E9 are exchanges with the assistant; RV2-RV6 are the grading reviews by separate agent instances (the first review, the agentic code review, is E6). Finding IDs inside the code review (R1, S1, A1, M1, ...) belong to that review only; risks in docs/01 use the form R-01.
+IDs: E0-E9 are exchanges with the assistant; RV2-RV7 are the grading reviews by separate agent instances (the first review, the agentic code review, is E6). Finding IDs inside the code review (R1, S1, A1, M1, ...) belong to that review only; risks in docs/01 use the form R-01.
 
 The exact prompts and the responses (exact, or labelled where summarised) with Amina's evaluation are in `03_AI_Evidence.pdf`.
 

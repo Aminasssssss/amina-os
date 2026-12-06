@@ -22,6 +22,7 @@ Tool: Claude by Anthropic (claude.ai, agentic workspace; configured model `claud
 Первая версия **amina.os** готова. Портфолио сделано как dreamy рабочий стол: пастельное небо, окна в стиле Windows, пиксельный шрифт для интерфейса и курсивная антиква для заголовков.
 
 **Что внутри:**
+
 - **Бейдж на ленте** с твоим фото. Его можно потянуть мышкой, и он качается обратно на пружине.
 - **«Choose an action for Amina»** как в Sims: кнопки ведут к разделам, а «Sleep» выдает шутку.
 - **about_me.txt** в окне Notepad: кто ты, твой характер и откуда ты пришла.
@@ -34,6 +35,7 @@ Tool: Claude by Anthropic (claude.ai, agentic workspace; configured model `claud
 Работы, которые мы делали вместе, сюда не попали, как ты просила.
 
 **Что я не смогла и что взяла сама:**
+
 - Instagram-рилс не открылся: Instagram закрыт для меня. Ориентировалась на 5 видео и Pinterest.
 - Должность «Full-stack & ML Developer, 2025 - now», «Tech Lead 3 проектов» и описание Tech Lead взяла из твоего старого резюме. Проверь, что все верно.
 - По Mastercard Data Quest не указала результат. Если было место, напиши.
@@ -71,11 +73,13 @@ Used: the section list (experience, projects with filters, achievements, stack, 
 The assistant first asked two multiple-choice questions (exact wording, shown as buttons in the chat):
 
 **Вайб.** «Понятно, мимо. Мой вариант вышел слишком мультяшным: плоский пастельный «рабочий стол». По твоим референсам вижу два направления, какое ближе?»
+
 - **Микс A + B (Recommended):** Бумажный коллаж как основа + ярко-розовые постеры и Y2K-окна как акценты
 - **A. Бумажный скрапбук:** Настоящие текстуры: папки, конверты, скотч, полароиды, бейдж, чеки, скрепки, стикеры, как доски в Pinterest
 - **B. Y2K pink magazine:** Ярко-розовые постеры, крупный жирный текст поверх flash-фото, сетка из букв, вырезанные звезды, розовые Windows Media Player и Paint
 
 **Что не так** (several answers allowed). «Что именно не зашло в первой версии?»
+
 - **Цвета:** Пастельный голубо-сиреневый градиент
 - **Слишком мультяшно:** Плоские окна и кнопки, нет реальных фото-объектов и текстур
 - **Шрифты:** Пиксельный шрифт и курсивная антиква
@@ -99,6 +103,7 @@ I rebuilt the portfolio from scratch, and now each block is taken directly from 
 | Mailbox Service style contacts, with a yellow «forever learning» ticker below | Mailbox, Forever young |
 
 **The main weak spot is the photos.** I only have your one selfie, so it repeats in the hero, the player, the grid poster, the star band and the Sims scene. For that Higgsfield Soul vibe, send 5-7 photos:
+
 - **Hero:** full-height, flash, editorial
 - **Sims scene:** full-length (a mirror selfie works)
 - **Grid poster and star band:** any aesthetic shots, on a laptop or in an interior
@@ -133,6 +138,7 @@ Used: the full layout idea of the prototype (each section copies one object from
 Я добавила в твоё портфолио amina.os раздел про хакатон Higgsfield SOUL CAMP. Ссылка та же, обновление уже видно по ней.
 
 **Что в разделе:**
+
 - **Заголовок и текст:** заголовок «100 girls. one final. Hixwood.». Под ним текст: IT GIRLS 2026 в Алматы, ты вышла в финал в тех-направлении из 100 участниц и защитила проект на сцене, построен на Higgsfield Supercomputer.
 - **Плашки:** «finalist · tech track», «Team 12 · Elvira, Amina, Aitalina» и «built on Higgsfield Supercomputer».
 - **Фото-лента:** в стиле полосок из фотобудки IT GIRLS, с твоими фото и пиксельным динозавриком из питча.
@@ -144,6 +150,7 @@ Used: the full layout idea of the prototype (each section copies one object from
 Также добавила ссылку «soul camp» в меню, строку в списке выступлений («finalist, tech track · Hixwood») и упоминание в бегущей строке. Номера разделов после него сдвинулись на один.
 
 **Проверь две вещи:**
+
 - **Фото со сцены с чеками на 3 000 000** я не добавила. Иначе можно подумать, что ты выиграла, а ты говорила только про финал. Если ты на нём есть и хочешь его оставить, скажи.
 - **Имена Эльвиры и Айталины** я взяла со слайда «See you». Если не хочешь их публиковать, уберу.
 
@@ -178,12 +185,14 @@ Used: the SOUL CAMP section. Problems found and handled in the response: a photo
 <div class="a">
 
 3D версия уже опубликована по той же ссылке:
+
 - **Дневник:** обложка «DEAR DIARY» открывается как настоящая книга, когда доскроллишь до неё. Клик закрывает и открывает обратно. На внутренней стороне обложки «this diary belongs to Amina ♡».
 - **The projects issue:** фото разрезано на 128 квадратиков. При появлении они переворачиваются волной, под курсором приподнимаются, а постер наклоняется за мышкой. Буквы PROJECTS OF MY DREAMS висят над фото.
 - **Папки:** сначала лежат на столе и встают по очереди. При наведении передняя часть отгибается к тебе. Вкладки фильтров стали объёмными. После переключения фильтра папки встают заново.
 - **Билеты олимпиад:** голографический блеск и наклон за курсором. Карточки Enactus и других тоже наклоняются.
 
 Теперь про ТСИС. Я дочитала PDF до конца. Дедлайн 6 декабря в 23:59, то есть меньше двух дней. Сайт в таком виде фулку не даст: преподаватель прямо пишет, что сайт без доказательств инженерной работы считается незаконченным. Ещё нужно:
+
 - **Языки:** весь сайт на казахском, русском и английском, с переключателем на каждой странице.
 - **Хостинг:** InfinityFree, бесплатный поддомен с HTTPS.
 - **Репозиторий:** README и AGENTS.md.
@@ -285,6 +294,7 @@ axe-core 4.10.2, first run of T12 (11 pages x 2 widths), grouped by colors:
 <div class="a">
 
 Diagnosis and fix applied by the assistant:
+
 - `{{ t.ui.copy }}` in Jinja2 resolves to the Python dict method `dict.copy`, not to the JSON key. Renamed the key to `ui.copy_label` in kk/ru/en and in the template (D-01).
 - The ticket note used class `tn`, the same class as the then/now photo frame (`.tn{aspect-ratio:3/5;background:#fff;...}`). Renamed it to `tk-n` (D-02). This bug already existed in the prototype.
 - Passenger field now spans both columns of the pass (D-03).
@@ -341,6 +351,7 @@ Return the full review as Markdown (a table of findings plus short notes). Your 
 I didn't change any files and didn't run the build. The `dist/` JS, CSS and `.htaccess` are byte-identical to `src/`, so I reviewed `src/` and confirmed in `dist/` where it mattered. I couldn't test anything that depends on InfinityFree (whether the redirect and headers actually take effect), so those points are marked unverified.
 
 **Overall:** the security basics are solid.
+
 - No `innerHTML`, `insertAdjacentHTML`, `eval` or `document.write` anywhere in `src/js`.
 - `js_json()` escapes `<`, `>` and `&`, and a test covers it.
 - Every `target="_blank"` link has `rel="noopener noreferrer"`, also tested.
@@ -373,6 +384,7 @@ The real problems are in behaviour that the tests skip: the no-JS form, the live
 ## Notes
 
 **Checked and fine:**
+
 - The JSON block can't close its `<script>`, and T05 checks this.
 - The email isn't in plain HTML (T19).
 - No external resources.
@@ -383,6 +395,7 @@ The real problems are in behaviour that the tests skip: the no-JS form, the live
 - Form errors use `aria-invalid` and `aria-describedby`, and focus moves to the first error (AC-03.1).
 
 **Smaller items, not in the table:**
+
 - The root page has no `<h1>`, and the 404 page has three (one per language). Low priority.
 - The language links use `aria-current="true"`; `aria-current="page"` is more precise.
 - `#film` always has `tabindex="0"`, but it only scrolls with reduced motion, so in normal mode it is a Tab stop that does nothing.
@@ -391,6 +404,7 @@ The real problems are in behaviour that the tests skip: the no-JS form, the live
 - `test_browser.py:2` refers to `docs/traceability.md`, which isn't in `docs/`. New docs files were appearing while I worked, so this may already be in progress (unverified).
 
 **Suggestions the student could reasonably reject:**
+
 - **S2, HSTS:** AC-06.1 only asks for the redirect. On a free shared subdomain where SSL is turned on by hand, HSTS can lock visitors out if the certificate lapses. Deferring it is defensible.
 - **S3, dropping `'unsafe-inline'` for styles:** this means rewriting about 50 style attributes, mostly CSS variables. `script-src` is already strict and no user content reaches the page, so the real-world gain is small. Making the CSP a single source is the cheap part and worth doing.
 - **A5, `touch-action`:** the throwable polaroids are a core part of the design (DD-05). Keeping them on touch is a valid product choice, since visitors can still scroll by touching the background.
@@ -438,6 +452,7 @@ English meaning: the instructor said the site must show real effort, at a real s
 Всё готово. Превью обновлено по прежней ссылке. Там сайт для ТСИС на четырёх языках: ҚАЗ, РУС, ENG и новый KOR. Твой amina.os я не трогала.
 
 **Эффекты.** Всё в твоей эстетике, без лишнего декора:
+
 - **Дневник** теперь настоящая книга. Страницы гнутся и перелистываются, как в мультиках: можно тянуть за уголок, свайпать или жать стрелки, внизу видно номер страницы. Когда доскроллишь, обложка открывается сама.
 - **Плёнка в «camera roll»** изгибается как лента на катушке: кадры по краям отворачиваются и темнеют.
 - **Полароиды на главном экране** лежат на разной высоте, и стол чуть наклоняется за мышкой.
@@ -449,6 +464,7 @@ English meaning: the instructor said the site must show real effort, at a real s
 **Корейский** сделан полностью, со всеми теми же текстами, что и в остальных языках. Сайт использует корейские шрифты, которые уже стоят на телефоне или компьютере, поэтому ничего лишнего не грузится.
 
 **Уровень сеньора:**
+
 - Скорость сайта на телефоне выросла с 71 до 98 по Lighthouse. Доступность, best practices и SEO по 100.
 - Проверки кода (линтеры) проходят чисто, все тесты тоже: 43 на Python и 6 на Node.
 - В репозитории есть автоматическая проверка на GitHub при каждом push. Есть и автодеплой на InfinityFree, который запускается только после того, как прошли все тесты.
@@ -500,6 +516,7 @@ English meaning: when the diary is in the middle of the screen, there should be 
 Если кликнуть, тапнуть или нажать клавишу во время анимации, она сразу останавливается, и дальше листаешь сама. Проигрывается один раз. Посмотреть по кадрам можно в `en_diary_intro_sequence_desktop.png`.
 
 **Что ещё добавила, в твоём стиле:**
+
 - **Заголовки секций** выезжают снизу из-под «маски», когда до них доскроллишь.
 - **Кнопки** слегка тянутся за мышкой, как магнит.
 - **Переход между страницами:** при смене языка или открытии CV страница плавно перетекает, меню остаётся на месте. Работает в Chrome и в новом Safari, в других браузерах страница просто открывается как обычно.
