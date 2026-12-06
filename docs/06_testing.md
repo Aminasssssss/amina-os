@@ -90,13 +90,14 @@ Tools: Python `unittest`, Playwright 1.x with Chromium (desktop 1280 px, tablet 
 | M-02 | Real phone | Open the live site on an iPhone (Safari) or Android (Chrome); scroll the whole page; switch language from the bottom of the page | No sideways scroll; diary pages turn with a swipe; language menu always visible | |
 | M-03 | Kazakh and Russian review | Read every Kazakh and Russian text on the portfolio, CV and privacy pages | No wrong or unnatural words; fix any line in content/kk.json or ru.json | |
 | M-04 | Photo review | Look at every photo | No recognizable person other than Amina without permission | Done: 16 photos blurred |
-| M-05 | User test with another person | See section 5 | | |
+| M-05 | User test with another person | See section 5 | | Done 6 Dec 2026 with Asylzhan (see section 5): 7 of 7 tasks done without help; 1 problem found and fixed (D-37) |
 | M-06 | Desktop effects feel | On a laptop, move the mouse over the hero, scroll through the posters and the camera roll, turn the diary pages by dragging a corner | Smooth, no jumps, text stays readable; nothing feels dizzy | |
 | M-07 | Korean review | A native Korean speaker reads the /ko/ pages | Natural, polite text; fix lines in content/ko.json | |
 
 ## 5. Manual user test with another person (template)
 
-Tester: ____________ (name or role, with permission)  Date: ________  Device: ________  Language: ________
+Tester: Asylzhan Zhumatayeva (Amina's sister, agreed to be named)  Date: 6 Dec 2026  Device: Huawei laptop  Language: Russian
+Total time: about 10 minutes for all tasks including writing notes (time per task was not measured).
 
 Tasks (the tester thinks aloud, Amina only watches and takes notes):
 1. Open the site and choose your language. Who is this person and what does she do?
@@ -109,15 +110,15 @@ Tasks (the tester thinks aloud, Amina only watches and takes notes):
 
 | Task | Done without help? | Time | Problems seen | Fix |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
-| 7 | | | | |
+| 1 Choose language, who is Amina | Yes | not measured | None. Described her correctly: Bilim-Innovation Lyceum, then KBTU, works as a developer, exchange semester in Ostrava, plans a master's in Korea | - |
+| 2 Where she studies and studied | Yes | not measured | None | - |
+| 3 Find an ML project | Yes | not measured | None (found the Tengizchevroil anomaly-detection project) | - |
+| 4 Switch language in the projects section | Yes | not measured | The language changed and was kept, but the page then scrolled by itself to the section, which felt like being thrown back | D-37: arrive at the section without a visible scroll |
+| 5 Save the CV as PDF | Yes | not measured | None | - |
+| 6 Form with a wrong, then a correct email | Yes | not measured | None: the wrong email showed a warning, the correct one worked | - |
+| 7 What the site stores | Yes | not measured | None: found the privacy page; understood that the site collects nothing about the visitor and that everything is explained there | - |
 
-Tester comments: ______________________________
+Tester comments (translated from Russian): "Captivating from the first second, the photos fall in so nicely. Very creative; everything about Amina is easy to find and understand."
 
 ## 6. Defects and corrections
 

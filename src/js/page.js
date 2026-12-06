@@ -1,6 +1,7 @@
 /* Script for the CV and privacy pages: email assembly, print button, language memory. */
 (function () {
   'use strict';
+  if (location.hash) { var de0 = document.documentElement; de0.style.scrollBehavior = 'auto'; addEventListener('load', function () { setTimeout(function () { de0.style.scrollBehavior = ''; }, 400); }); }
   document.documentElement.classList.add('js');
   var T;
   try { T = JSON.parse(document.getElementById('i18n').textContent); } catch (e) { T = {}; }

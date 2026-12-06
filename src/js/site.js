@@ -4,6 +4,7 @@
    - The contact form is set up first because it is the most important feature. */
 (function () {
   'use strict';
+  if (location.hash) { var de0 = document.documentElement; de0.style.scrollBehavior = 'auto'; addEventListener('load', function () { setTimeout(function () { de0.style.scrollBehavior = ''; }, 400); }); }
   var root = document.documentElement;
   root.classList.add('js');
   var T;
