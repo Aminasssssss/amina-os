@@ -90,3 +90,7 @@ A new agent instance repeated the check, asked to look only for problems the ass
 | Recognisable woman in the foreground of `soul-stage.jpg`; small faces in `stage.jpg` and `cardigan.jpg` | Accepted | Blurred; a full-size check of all 46 images then found two more (`soul-booth.jpg` reflection, `soul-room.jpg`); history cleaned; count now 16 (D-36) |
 | "All 37 photos" overstated the D-34 check (44 photos in total, thumbnail size) | Accepted | Wording corrected; all 46 images re-checked at full size |
 | Narrow columns split words ("hig h") and an inline bullet list in the evidence PDF | Accepted | Cells wrap only between words; lists render as lists |
+
+# Update from Amina after RV7
+
+Amina listed her other completed courses (Machine Learning, Web Development) and a fifth current course (Fundamentals of Business for Information Systems). They were added in all four languages; the study section now shows five current courses (3 + 2) and three completed courses in one row, so the layout stays even. The course descriptions are kept short and general because only the course names were given.

@@ -134,6 +134,10 @@
     {
       "color": "#CDEEE8",
       "icon": "db"
+    },
+    {
+      "color": "#F3E2B5",
+      "icon": "biz"
     }
   ],
   "frames": [

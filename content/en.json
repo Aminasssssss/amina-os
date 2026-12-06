@@ -216,6 +216,10 @@
       {
         "name": "Basics of Information Systems",
         "tags": "IS concepts · team app project"
+      },
+      {
+        "name": "Fundamentals of Business for Information Systems",
+        "tags": "business basics for IS"
       }
     ],
     "done_title_html": "completed <em>courses</em>",
@@ -223,6 +227,16 @@
       {
         "name": "Computer Networks",
         "tags": "network models · addressing · Packet Tracer · Wireshark",
+        "stamp": "PASSED"
+      },
+      {
+        "name": "Machine Learning",
+        "tags": "machine learning foundations",
+        "stamp": "PASSED"
+      },
+      {
+        "name": "Web Development",
+        "tags": "web development foundations",
         "stamp": "PASSED"
       }
     ],

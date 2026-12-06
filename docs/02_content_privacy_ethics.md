@@ -10,7 +10,7 @@ All visible text is stored per language in `content/kk.json`, `content/ru.json`,
 | Navigation and UI | 11 section links, CV link, language menu label, skip link, buttons, toasts, player and video labels | ✓ | ✓ | ✓ | ✓ | written for the site |
 | Hero and lore | headline, role, 6 polaroid captions and alt texts, then/now slider, 6 childhood captions | ✓ | ✓ | ✓ | ✓ | Amina |
 | Diary | 8 turning pages: cover, inside cover, 6 paragraphs on two lined pages, photo collage, next-chapter link, signature, back cover; page-turn labels and counter | ✓ | ✓ | ✓ | ✓ | Amina |
-| Education | KBTU (major, years, exchange), Bilim-Innovation Lyceum (2019 to 2024), 4 current courses, 1 completed course, 3 learning portfolio items | ✓ | ✓ | ✓ | ✓ | Amina's earlier statements |
+| Education | KBTU (major, years, exchange), Bilim-Innovation Lyceum (2019 to 2024), 5 current courses (fall 2026), 3 completed courses (Computer Networks, Machine Learning, Web Development), 3 learning portfolio items | ✓ | ✓ | ✓ | ✓ | Amina's earlier statements |
 | Camera roll | 31 captions and alt texts | ✓ | ✓ | ✓ | ✓ | Amina's photos |
 | Work | 4 work items, 3 member cards | ✓ | ✓ | ✓ | ✓ | Amina |
 | On stage | setlist (6), olympiad tickets (4), note | ✓ | ✓ | ✓ | ✓ | Amina |

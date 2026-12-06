@@ -1,4 +1,4 @@
-# Code review: amina-os (TSIS #01), commit 05dbbb3
+# Code review: amina-os (TSIS #01), commit b1e4a79
 
 I didn't change any files and didn't run the build. The `dist/` JS, CSS and `.htaccess` are byte-identical to `src/`, so I reviewed `src/` and confirmed in `dist/` where it mattered. I couldn't test anything that depends on InfinityFree (whether the redirect and headers actually take effect), so those points are marked unverified.
 
