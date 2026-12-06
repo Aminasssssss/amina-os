@@ -13,15 +13,17 @@ Author names and commit dates are unchanged; only commit hashes changed. The pro
 
 | Old | New | Commit |
 |---|---|---|
-| `6cdfa32` | `ebbcbd3` | Import amina.os v3 prototype (single-file artifact from the first vibe-coding session) |
-| `254f618` | `3c50294` | Add Higgsfield SOUL CAMP section with Hixwood demo video |
-| `f8bc7f5` | `9c26ac2` | Add 3D interactions: opening diary, tiled photo poster, standing folders, holo cards |
-| `419af3a` | `95b5dce` | Self-host OFL fonts with Kazakh Cyrillic fallbacks |
-| `90e7996` | `970d9d8` | Record defects D-01..D-03 found in the first visual check |
-| `2e48bca` | `98f3c2d` | Report builder: title page, contents, compressed screenshots |
-| `2a6d10e` | `50eb4d6` | Record full test run: 32 tests pass |
-| `8ebefda` | `a10b16b` | Fix WCAG AA color contrast and keyboard access to the film strip (D-04, D-05) |
+| `6cdfa32` | `54fdb28` | Import amina.os v3 prototype (single-file artifact from the first vibe-coding session) |
+| `254f618` | `92c46c8` | Add Higgsfield SOUL CAMP section with Hixwood demo video |
+| `f8bc7f5` | `caef32c` | Add 3D interactions: opening diary, tiled photo poster, standing folders, holo cards |
+| `419af3a` | `55d27a4` | Self-host OFL fonts with Kazakh Cyrillic fallbacks |
+| `90e7996` | `947a6f7` | Record defects D-01..D-03 found in the first visual check |
+| `2e48bca` | `f8d5cc9` | Report builder: title page, contents, compressed screenshots |
+| `2a6d10e` | `4b2a177` | Record full test run: 32 tests pass |
+| `8ebefda` | `dd20c85` | Fix WCAG AA color contrast and keyboard access to the film strip (D-04, D-05) |
 
-**Second pass (after the fourth review).** The first pass searched only for the upper-case ID. The fourth review found the ID in lower case inside an example subdomain in an old version of the deployment guide. A second `git filter-repo` pass replaced every case of it, and also turned the placeholder left in the old privacy test into a working ID pattern (`\d{2}[A-Z]\d{6}`), so old commits still run their tests. The hashes above are the ones after both passes.
+**Second pass (after the fourth review).** The first pass searched only for the upper-case ID. The fourth review found the ID in lower case inside an example subdomain in an old version of the deployment guide. A second `git filter-repo` pass replaced every case of it, and also turned the placeholder left in the old privacy test into a working ID pattern (`\d{2}[A-Z]\d{6}`), so old commits still run their tests. 
+
+**Third pass (after the fifth review).** The fifth review found that the background faces of café staff and guests in `yellowcafe.jpg` were fairly clear. They were blurred, and the earlier version was replaced in every commit in the same way as in the first pass. The hashes above are the ones after all three passes.
 
 **Checks after the cleanup:** no commit contains `soul-strips.jpg`; the first commit's `prototype/media/pizza.jpg` is byte-identical to the blurred `src/media/pizza.jpg`; `git log --all -i -G'<ID>'` finds no commit; test T05 now scans every tracked text file for the ID format in any letter case (D-30); all tests pass.

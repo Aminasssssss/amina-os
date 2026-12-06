@@ -56,9 +56,9 @@ Used: the section list (experience, projects with filters, achievements, stack, 
 | Field | Value |
 |---|---|
 | Date | 18 Nov 2026 |
-| Activity | design (redesign; the code refactoring into content, templates, CSS and JS is in E4, commit `62de41d`) |
+| Activity | design (redesign; the code refactoring into content, templates, CSS and JS is in E4, commit `3fe361c`) |
 | Output used | prototype v3 layout |
-| Code produced | commit ebbcbd3 (prototype/index.html) |
+| Code produced | commit 54fdb28 (prototype/index.html) |
 
 **Prompt (exact; follow-up after the first version in E0)**
 
@@ -119,7 +119,7 @@ Used: the full layout idea of the prototype (each section copies one object from
 | Date | 4 Dec 2026, 21:14 |
 | Activity | implementation |
 | Output used | SOUL CAMP section |
-| Code produced | commit 3c50294 |
+| Code produced | commit 92c46c8 |
 
 **Prompt (exact)**
 
@@ -162,7 +162,7 @@ Used: the SOUL CAMP section. Problems found and handled in the response: a photo
 | Date | 4 Dec 2026, 22:17 |
 | Activity | implementation |
 | Output used | 3D diary, tiles, folders, holo cards |
-| Code produced | commit 9c26ac2 |
+| Code produced | commit caef32c |
 
 **Prompt (exact)**
 
@@ -213,7 +213,7 @@ Used: all four 3D effects. Problems: the first test showed the opening state onl
 | Date | 4 Dec 2026, 22:21-22:44 |
 | Activity | planning |
 | Output used | architecture and backlog |
-| Code produced | commits 95b5dce to 970d9d8 |
+| Code produced | commits 55d27a4 to 947a6f7 |
 
 **Prompt (exact)**
 
@@ -259,7 +259,7 @@ Used: the plan and the trilingual architecture (DD-01..DD-05). Problems: the ass
 | Date | 4-5 Dec 2026 |
 | Activity | testing, debugging |
 | Output used | fixes D-01..D-07 |
-| Code produced | commits 970d9d8, a10b16b |
+| Code produced | commits 947a6f7, dd20c85 |
 
 **Input (exact): tool output given to the assistant as the prompt**
 
@@ -314,11 +314,11 @@ Used: the fixes. Problems: two of the 'defects' were test-infrastructure issues 
 | Date | 5 Dec 2026 |
 | Activity | review |
 | Tool | separate Claude agent instance, read-only instruction |
-| Reviewed commit | 50eb4d6 |
+| Reviewed commit | 4b2a177 |
 
 **Prompt (exact)**
 
-<div class="q">You are a senior reviewer doing an agentic code review of a student&#x27;s static personal website (Software Engineering TSIS #01). The repository is at /home/claude/tsis/amina-os (git commit 50eb4d6). STRICTLY READ-ONLY: do not create, modify or delete any file anywhere, do not run git commands that change state, do not install packages. You may read files, grep, run `python3 tools/build.py` ONLY IF you first copy the repo to a temp dir (prefer not to build at all; dist/ already exists and is current), and you may open dist/ files.
+<div class="q">You are a senior reviewer doing an agentic code review of a student&#x27;s static personal website (Software Engineering TSIS #01). The repository is at /home/claude/tsis/amina-os (git commit 4b2a177). STRICTLY READ-ONLY: do not create, modify or delete any file anywhere, do not run git commands that change state, do not install packages. You may read files, grep, run `python3 tools/build.py` ONLY IF you first copy the repo to a temp dir (prefer not to build at all; dist/ already exists and is current), and you may open dist/ files.
 
 Context to read first: AGENTS.md (conventions), docs/01_requirements.md (FR/NFR/AC), docs/03_design.md. Code: content/*.json (kk, ru, en, site), src/templates/*.html (Jinja2), src/js/site.js, src/js/page.js, src/js/root.js, src/css/site.css, src/htaccess.txt, tools/build.py, tests/*.py.
 
@@ -336,7 +336,7 @@ Return the full review as Markdown (a table of findings plus short notes). Your 
 
 <div class="a">
 
-### Code review: amina-os (TSIS #01), commit 50eb4d6
+### Code review: amina-os (TSIS #01), commit 4b2a177
 
 I didn't change any files and didn't run the build. The `dist/` JS, CSS and `.htaccess` are byte-identical to `src/`, so I reviewed `src/` and confirmed in `dist/` where it mattered. I couldn't test anything that depends on InfinityFree (whether the redirect and headers actually take effect), so those points are marked unverified.
 
@@ -414,7 +414,7 @@ Used: 12 findings accepted (one partly), 3 corrected, 3 rejected with reasons (d
 | Date | 6 Dec 2026, 00:58 to 01:16 |
 | Activity | change requests, implementation, testing, review |
 | Output used | Korean pages (CR-01), StPageFlip diary, curved film, desk parallax, poster triptych, glossy passes, linters, Node unit tests, CI/CD workflows, web manifest, schema.org data, ADRs, Lighthouse tool |
-| Code produced | commits after `98f3c2d` (see `git log`) |
+| Code produced | commits after `f8d5cc9` (see `git log`) |
 
 **Prompts (exact, in order; several were sent while the work was running)**
 
