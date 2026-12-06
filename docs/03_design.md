@@ -10,9 +10,13 @@ Source: `docs/diagrams/sitemap.mmd` (Mermaid). Every language folder has the sam
 
 Low-fidelity wireframes for the portfolio page: desktop (900 px drawing of a 1280 px screen) and mobile (390 px). Source: `docs/wireframes/make_wireframes.py`.
 
-| Desktop | Mobile |
-|---|---|
-| ![Desktop wireframe](wireframes/desktop.png) | ![Mobile wireframe](wireframes/mobile.png) |
+**Desktop (1280 px):**
+
+![Desktop wireframe](wireframes/desktop.png)
+
+**Phone (390 px):**
+
+<img src="wireframes/mobile.png" alt="Mobile wireframe" style="width:45%">
 
 Main layout rules: two columns on desktop become one column below 980 px; the language menu stays visible at the top right on every width; the menu scrolls sideways on phones; the diary is a flipbook: a two-page spread on desktop and single pages on phones (8 pages in total); with reduced motion or without JavaScript its pages are shown as a grid.
 

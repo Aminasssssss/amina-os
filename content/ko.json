@@ -190,7 +190,7 @@
   },
   "education": {
     "label": "02 · 학업",
-    "title_html": "내가 <em>공부하는</em> 곳",
+    "title_html": "제가 <em>공부하는</em> 곳",
     "kbtu_kicker": "대학교 · 2024–2028",
     "kbtu_name": "카자흐-영국 기술대학교 (KBTU)",
     "kbtu_degree": "학사, 정보시스템",
@@ -772,7 +772,7 @@
   },
   "plans": {
     "label": "10 · 다음 정류장",
-    "title_html": "내가 <em>가는</em> 곳",
+    "title_html": "제가 <em>가는</em> 곳",
     "intro": "앞으로 몇 년의 계획: 해외에서 공부하고, AI를 더 깊이 배우고, 계속 제품을 출시하기.",
     "board": "출발",
     "cols": [

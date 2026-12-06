@@ -19,7 +19,7 @@ Its main conclusion: the biggest open item was deployment (no public URL yet), f
 | Only one completed course; hobbies not labelled as such; menu labels "next" and "mail" unclear | Content | Accepted | Hobbies: Amina listed them; added to the creative section and the CV in four languages; English menu says "plans" and "contact" (D-28). Completed courses: waiting for Amina's list |
 | Teammates named on the site without recorded permission | SOUL CAMP chip | Open | Amina to confirm her teammates agree |
 | Not deployed; reflection, user test, Safari/phone tests, language review, checkpoint feedback empty | docs/06, docs/08 | Student-only | Amina does these; nothing is written for her |
-| Git history is compressed into two days; strong engineering extras must be explained at the demo | git log | Noted | History is left as it is (no rewriting); Amina prepares to explain the architecture |
+| Git history is compressed into two days; strong engineering extras must be explained at the demo | git log | Noted | Commit dates and order are kept as they are; Amina prepares to explain the architecture. (Later, the history was cleaned for privacy only: D-29, D-30, D-31) |
 
 # Third independent review (6 Dec 2026, after the fixes above)
 
@@ -33,7 +33,7 @@ A new agent instance, which had not seen how the work was produced (it could rea
 | Stale numbers (37 tests in iteration 2, D-14..D-22, Lighthouse 98, "GitHub repository", `release.zip` kept with the submission, iteration 3 "released", "three languages" in test docstrings, ADR 0003 claim about the slides) | Accepted | Corrected; the Lighthouse number inside an exact quote is kept and explained with a note |
 | AC-06.2 and AC-07.2 mapped to tests that do not check them | Accepted | New test T28 checks every required content item and the privacy removal section in all languages |
 | Descriptive project tags shown in English on all language pages | Accepted | Translated per language (`projects.tag_names`) |
-| Korean hero mixed informal 나는 with polite endings | Accepted | Korean made consistently polite (저는, 제); "내 메일 앱" (my mail app) corrected to the visitor's mail app |
+| Korean hero mixed informal 나는 with polite endings | Accepted | Korean made polite (저는, 제); "내 메일 앱" (my mail app) corrected to the visitor's mail app; three titles were still informal and were fixed later (RV4, D-33) |
 | E1 printed a raw tool call; no separate refactoring exchange | Accepted | E1 questions formatted as text; E1 relabelled as redesign, refactoring linked to E4 and its commit |
 | `axe_report.json` contained only `{}` | Accepted | The report now records tool, rules, pages, widths and the (empty) list of violations |
 | Final commit hash on the title pages will go stale | Noted | PDFs are rebuilt last, after the launch commit (TSIS_TASK step 7) |
@@ -46,7 +46,7 @@ A new agent instance repeated the check. Main conclusion: deployment and the stu
 | Finding | Decision | Action |
 |---|---|---|
 | Student ID still in the repository in lower case (docs/08 example subdomain, and its history); the cleanup record claimed otherwise | Accepted | Removed; second history pass; repository-wide case-insensitive scan in T05; record corrected (D-30) |
-| One informal Korean form left (내가) | Accepted | 제가 |
+| One informal Korean form left (내가) | Accepted | 제가 (two more were found by RV5, D-33) |
 | "Requirements before code" contradicted by git order | Accepted | docs/01 now states the real order |
 | Screenshots, wireframes, DD-01 and one review row out of date | Accepted | Screenshots retaken, wireframes regenerated, texts corrected |
 | Deploy workflow would fail on the release tag without secrets | Accepted | Job skipped until `SITE_URL` is set |
@@ -55,3 +55,17 @@ A new agent instance repeated the check. Main conclusion: deployment and the stu
 | Grade estimates and "full-mark" titles read as optimising for the grader | Accepted | Percentages removed from the review records; exchange title neutral |
 | Old ~90 MB zip copies may still hold the old history | Noted | Amina deletes older copies of `amina-os.zip` and uses only the newest |
 | Deployment, reflection, tests with people, language review, checkpoint feedback, own evaluations, course list, teammates' permission | Student-only | Left for Amina |
+
+# Fifth independent review (6 Dec 2026)
+
+A new agent instance repeated the check (it could read the earlier records). Main conclusion: deployment and the student-only items are the largest open items. Privacy across the whole history passed (ID in any case, GPA, phone, unblurred photos).
+
+| Finding | Decision | Action |
+|---|---|---|
+| Photo table in the report PDF cut off at the right edge | Accepted | Table cells wrap; only short IDs stay on one line (D-32) |
+| Background faces fairly clear in `yellowcafe.jpg` | Accepted | Blurred, also in history (D-31) |
+| Korean titles with 내가 contradict the RV4 claim | Accepted | Fixed (D-33) |
+| AI-evidence PDF title promised "complete responses" | Accepted | Title says exact or labelled where summarised |
+| Acceptance criteria printed as run-on text; wireframes too small in the PDF | Accepted | Lists render as lists; wireframes shown one under the other |
+| RV2 record said "history left as it is", which contradicts the cleanup; iteration 3 dates; ID collisions R1/R-01/review numbers | Accepted | Wording corrected; dates 4-6 Dec; reviews renamed RV2-RV5 with an ID note in docs/07 |
+| Stage photo figures, teammates' permission, plan used, course list, own evaluations, deployment and tests with people | Student-only | Left for Amina |

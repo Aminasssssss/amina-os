@@ -80,22 +80,27 @@ In scope: a home page with introduction and language selector; education; comple
 ## 9. User stories and acceptance criteria
 
 **US-01 Recruiter, first look.** As a recruiter, I want to understand who Amina is and switch to my language, so that I can decide quickly if she fits.
+
 - AC-01.1 Given I open the root address, when the page loads, then I see an introduction in four languages and four language buttons.
 - AC-01.2 Given I am on the portfolio page, when I use a menu link, then the page scrolls to that section.
 
 **US-02 Recruiter, CV.** As a recruiter, I want a short CV page, so that I can save it and share it with my team.
+
 - AC-02.1 Given I am on the portfolio, when I click "CV" or "recruiter view", then the CV opens in the same language.
 - AC-02.2 Given I am on the CV, when I print or save it as PDF, then the toolbar is hidden and all sections are included.
 
 **US-03 Visitor, contact.** As a possible employer or teammate, I want to write to Amina from the site, so that I do not have to copy the address by hand.
+
 - AC-03.1 Given I submit the form with empty fields, when I press the button, then each empty field shows an error in the page language and focus moves to the first error.
 - AC-03.2 Given I enter an invalid email or a message shorter than 10 characters, when I submit, then I see the matching error message.
 - AC-03.3 Given all fields are valid, when I submit, then an email with my topic, message and address is prepared in my mail app and a confirmation is shown.
 
 **US-04 Phone visitor.** As a visitor on a phone, I want the site to fit my screen, so that I can read it without zooming or scrolling sideways.
+
 - AC-04.1 Given a screen 360 px wide, when I open any page, then there is no horizontal scroll and the language menu is visible.
 
 **US-05 Kazakh or Russian speaker.** As a Kazakh or Russian speaker, I want the whole site in my language, so that I understand everything.
+
 - AC-05.1 Given any page, when I choose Kazakh or Russian, then all essential content, menus, buttons, form messages and page metadata are in that language.
 - AC-05.2 Given a page in a language, when it loads, then the html lang attribute, title and description match that language and the page uses UTF-8.
 - AC-05.3 Given I switch language on any page, when the new page opens, then I stay on the same page and section, and the root address remembers my choice.
@@ -103,6 +108,7 @@ In scope: a home page with introduction and language selector; education; comple
 - AC-05.5 Given I use only a keyboard, when I press Tab, then the first stop is "skip to content", focus is visible, and the diary cover opens with Enter.
 
 **US-06 Instructor.** As the instructor, I want the deployed site to be complete and safe, so that I can grade it.
+
 - AC-06.1 Given the public URL, when I open it with http, then I am redirected to https.
 - AC-06.2 Given the site, when I look for education, subjects, achievements, activities, projects, plans, contact and privacy, then each one is present in all four languages.
 - AC-06.3 Given the published files, when they are scanned, then they contain no student ID, phone number, grades or secrets.
@@ -111,6 +117,7 @@ In scope: a home page with introduction and language selector; education; comple
 - AC-06.6 Given any page, when it loads, then a Content Security Policy is active and no third-party server is contacted.
 
 **US-07 Visitor who appears in a photo.** As a person in one of the photos, I want my face hidden or a way to ask for removal, so that my privacy is respected.
+
 - AC-07.1 Given a photo with other recognizable people, when it is published, then their faces are blurred.
 - AC-07.2 Given the privacy page, when I read it, then I see how to ask for removal.
 
@@ -145,7 +152,7 @@ In scope: a home page with introduction and language selector; education; comple
 | 0 | 18 Nov 2026 | First vibe-coded portfolio from Amina's references | English one-file page, published as a private web page |
 | 1 | 4 Dec 2026 | Add the SOUL CAMP final and 3D effects after Amina's feedback | Hixwood section, opening diary, 3D tiles and folders |
 | 2 | 4-5 Dec 2026 | Meet TSIS requirements: three languages, missing content, privacy, accessibility, tests | Static multi-page site; 32 automated tests passing at the end of the iteration (37 after the review fixes in iteration 3) |
-| 3 | 5-6 Dec 2026 | Agentic review, deployment, launch evidence | Review done and fixed; release v1.0.0 on InfinityFree planned after iteration 4 (launch record in docs/08) |
+| 3 | 4-6 Dec 2026 | Agentic review, deployment, launch evidence | Review done and fixed; release v1.0.0 on InfinityFree planned after iteration 4 (launch record in docs/08) |
 | 4 | 6 Dec 2026 | Change request CR-01 (Korean), Amina's feedback on effects, senior-level quality gates | Korean pages, flipbook diary, depth effects, CI/CD, linters, Lighthouse |
 
 | Checkpoint | What was prepared | Teacher feedback | What changed after it |

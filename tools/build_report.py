@@ -26,7 +26,7 @@ h1 { font-size: 19pt; margin: 0 0 8pt; page-break-before: always; } h1.first { p
 h2 { font-size: 14pt; margin: 16pt 0 6pt; page-break-after: avoid; } h3 { font-size: 12pt; page-break-after: avoid; }
 p, li { text-align: left; } table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.6pt; }
 tr { page-break-inside: avoid; } th, td { border: 1px solid #666; padding: 3pt 5pt; vertical-align: top; text-align: left; }
-th { background: #eee; } td:first-child { white-space: nowrap; } code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+th { background: #eee; } td { overflow-wrap: anywhere; } td.id { white-space: nowrap; overflow-wrap: normal; } code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
 pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; white-space: pre-wrap; word-break: break-word; border: 1px solid #aaa; padding: 6pt; background: #fafafa; }
 img { max-width: 100%; max-height: 225mm; } figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; } figcaption { font-size: 9.5pt; color: #333; }
 td img { max-height: 160mm; }
@@ -62,6 +62,8 @@ def md(path):
     text = text.replace('<div class="a">', '<div class="a" markdown="1">')
     out = markdown.markdown(text, extensions=["tables", "fenced_code", "md_in_html"])
     out = re.sub(r"<script\b", "&lt;script", out)  # nothing in a document should ever run
+    # short IDs in the first column (FR-01, D-12, AC-05.3, CR-04, E7) must not break over two lines
+    out = re.sub(r"<tr>\s*<td>((?:[A-Z]{1,4}-?\d{1,3}(?:\.\d{1,2})?[a-z]?(?:\.\.[A-Z]{1,4}-?\d{1,3})?)|[A-Z]{1,4}\d{1,2})</td>", r'<tr>\n<td class="id">\1</td>', out)
     out = out.replace("<h1>", "<h1>", 1)
     return embed_images(out, path.parent)
 
@@ -137,7 +139,7 @@ def report():
 
 def evidence():
     p = DOCS / "ai_evidence.md"
-    doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{title('AI evidence: exact prompts, complete responses and evaluation')}{md(p)}</body></html>"
+    doc = f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{title('AI evidence: exact prompts, responses (exact, or labelled where summarised) and evaluation')}{md(p)}</body></html>"
     pdf(doc, OUT / "03_AI_Evidence.pdf")
 
 
